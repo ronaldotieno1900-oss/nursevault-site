@@ -263,6 +263,63 @@
   const NCK_EXPLAIN_URL = "https://ai.nursevault.co.ke";
   const NCK_BANK_API_URL = "https://nck.nursevault.co.ke";
   const VERIFY_URL = "https://verify.nursevault.co.ke";
+  // Built-in product catalog (same ids/keys as verify PRODUCT_FILE_MAP). Lets upload UI work even if /admin/products fails.
+  const AB_PRODUCT_CATALOG = [
+    {id:201,price:200,key:'flashcards/respiratory.zip',filename:'Respiratory Flashcards.zip'},
+    {id:101,price:60,key:'drug-cards/beta-blockers.zip',filename:'Beta-Blockers Drug Cards.zip'},
+    {id:102,price:120,key:'drug-cards/ACE Inhibitors & ARBs.zip',filename:'ACE Inhibitors & ARBs Drug Cards.zip'},
+    {id:103,price:60,key:'drug-cards/Calcium Channel Blockers.zip',filename:'Calcium Channel Blockers Drug Cards.zip'},
+    {id:116,price:100,key:'drug-cards/Diuretics.zip',filename:'Diuretics Drug Cards.zip'},
+    {id:104,price:60,key:'drug-cards/Penicillins.zip',filename:'Penicillins Drug Cards.zip'},
+    {id:105,price:60,key:'drug-cards/Cephalosporins.zip',filename:'Cephalosporins Drug Cards.zip'},
+    {id:106,price:60,key:'drug-cards/Macrolides & Other Antibiotics.zip',filename:'Macrolides & Other Antibiotics Drug Cards.zip'},
+    {id:107,price:70,key:'drug-cards/Quinolones, Aminoglycosides & Tetracyclines.zip',filename:'Quinolones Aminoglycosides & Tetracyclines Drug Cards.zip'},
+    {id:108,price:90,key:'drug-cards/nsaids.zip',filename:'NSAIDs Drug Cards.zip'},
+    {id:109,price:100,key:'drug-cards/opioids.zip',filename:'Opioids Drug Cards.zip'},
+    {id:110,price:80,key:'drug-cards/Antidiabetics.zip',filename:'Antidiabetics Drug Cards.zip'},
+    {id:111,price:50,key:'drug-cards/Respiratory.zip',filename:'Respiratory Drug Cards.zip'},
+    {id:112,price:50,key:'drug-cards/Gastrointestinal.zip',filename:'Gastrointestinal Drug Cards.zip'},
+    {id:113,price:60,key:'drug-cards/CNS.zip',filename:'CNS Drug Cards.zip'},
+    {id:114,price:120,key:'drug-cards/Anticoagulants & Antipletlets.zip',filename:'Anticoagulants & Antiplatelets Drug Cards.zip'},
+    {id:115,price:600,key:'drug-cards/Complete Bundle.zip',filename:'Complete Bundle Drug Cards.zip'},
+    {id:1011,price:40,key:'drug-cards/subclasses/beta-blockers--cardioselective.zip',filename:'Beta-Blockers - Cardioselective (beta-1) Drug Cards.zip'},
+    {id:1012,price:30,key:'drug-cards/subclasses/beta-blockers--non-selective-mixed.zip',filename:'Beta-Blockers - Non-selective and mixed (alpha--beta-) Drug Cards.zip'},
+    {id:1021,price:60,key:'drug-cards/subclasses/ace-inhibitors-and-arbs--ace-inhibitors.zip',filename:'ACE Inhibitors and ARBs - ACE inhibitors Drug Cards.zip'},
+    {id:1022,price:60,key:'drug-cards/subclasses/ace-inhibitors-and-arbs--arbs.zip',filename:'ACE Inhibitors and ARBs - ARBs (angiotensin receptor blockers) Drug Cards.zip'},
+    {id:1031,price:40,key:'drug-cards/subclasses/calcium-channel-blockers--dihydropyridines.zip',filename:'Calcium Channel Blockers - Dihydropyridines Drug Cards.zip'},
+    {id:1032,price:30,key:'drug-cards/subclasses/calcium-channel-blockers--non-dihydropyridines.zip',filename:'Calcium Channel Blockers - Non-dihydropyridines Drug Cards.zip'},
+    {id:1161,price:30,key:'drug-cards/subclasses/diuretics--loop-diuretics.zip',filename:'Diuretics - Loop diuretics Drug Cards.zip'},
+    {id:1162,price:20,key:'drug-cards/subclasses/diuretics--thiazides.zip',filename:'Diuretics - Thiazide and thiazide-like Drug Cards.zip'},
+    {id:1163,price:30,key:'drug-cards/subclasses/diuretics--potassium-sparing.zip',filename:'Diuretics - Potassium-sparing Drug Cards.zip'},
+    {id:1164,price:20,key:'drug-cards/subclasses/diuretics--osmotic-and-ca-inhibitors.zip',filename:'Diuretics - Osmotic and carbonic anhydrase inhibitors Drug Cards.zip'},
+    {id:1041,price:30,key:'drug-cards/subclasses/penicillins--narrow-spectrum.zip',filename:'Penicillins - Narrow-spectrum penicillins Drug Cards.zip'},
+    {id:1042,price:30,key:'drug-cards/subclasses/penicillins--broad-spectrum.zip',filename:'Penicillins - Broad-spectrum penicillins Drug Cards.zip'},
+    {id:1051,price:30,key:'drug-cards/subclasses/cephalosporins--first-second-generation.zip',filename:'Cephalosporins - 1st and 2nd generation Drug Cards.zip'},
+    {id:1052,price:30,key:'drug-cards/subclasses/cephalosporins--third-fourth-generation.zip',filename:'Cephalosporins - 3rd and 4th generation Drug Cards.zip'},
+    {id:1061,price:30,key:'drug-cards/subclasses/macrolides-and-other-antibiotics--macrolides.zip',filename:'Macrolides and Other Antibiotics - Macrolides Drug Cards.zip'},
+    {id:1062,price:30,key:'drug-cards/subclasses/macrolides-and-other-antibiotics--related-antibiotics.zip',filename:'Macrolides and Other Antibiotics - Related antibiotics Drug Cards.zip'},
+    {id:1071,price:20,key:'drug-cards/subclasses/quinolones-aminoglycosides-and-tetracyclines--aminoglycosides.zip',filename:'Quinolones, Aminoglycosides and Tetracyclines - Aminoglycosides Drug Cards.zip'},
+    {id:1072,price:20,key:'drug-cards/subclasses/quinolones-aminoglycosides-and-tetracyclines--tetracyclines.zip',filename:'Quinolones, Aminoglycosides and Tetracyclines - Tetracyclines Drug Cards.zip'},
+    {id:1073,price:30,key:'drug-cards/subclasses/quinolones-aminoglycosides-and-tetracyclines--quinolones.zip',filename:'Quinolones, Aminoglycosides and Tetracyclines - Quinolones Drug Cards.zip'},
+    {id:1081,price:30,key:'drug-cards/subclasses/nsaids--salicylate-propionic.zip',filename:'NSAIDs - Salicylate and propionic acids Drug Cards.zip'},
+    {id:1082,price:40,key:'drug-cards/subclasses/nsaids--acetic-acid-fenamate.zip',filename:'NSAIDs - Acetic acid and fenamate NSAIDs Drug Cards.zip'},
+    {id:1083,price:20,key:'drug-cards/subclasses/nsaids--cox-2.zip',filename:'NSAIDs - COX-2 selective and preferential Drug Cards.zip'},
+    {id:1091,price:30,key:'drug-cards/subclasses/opioids--weak-opioids.zip',filename:'Opioids - Weak opioids Drug Cards.zip'},
+    {id:1092,price:50,key:'drug-cards/subclasses/opioids--strong-opioids.zip',filename:'Opioids - Strong opioids Drug Cards.zip'},
+    {id:1093,price:20,key:'drug-cards/subclasses/opioids--partial-agonists-antagonists.zip',filename:'Opioids - Partial agonists and antagonists Drug Cards.zip'},
+    {id:1101,price:50,key:'drug-cards/subclasses/antidiabetics--oral-antidiabetics.zip',filename:'Antidiabetics - Oral antidiabetics Drug Cards.zip'},
+    {id:1102,price:30,key:'drug-cards/subclasses/antidiabetics--insulins.zip',filename:'Antidiabetics - Insulins Drug Cards.zip'},
+    {id:1111,price:30,key:'drug-cards/subclasses/respiratory--bronchodilators.zip',filename:'Respiratory - Bronchodilators Drug Cards.zip'},
+    {id:1112,price:20,key:'drug-cards/subclasses/respiratory--preventers.zip',filename:'Respiratory - Preventers and anti-inflammatory Drug Cards.zip'},
+    {id:1121,price:20,key:'drug-cards/subclasses/gastrointestinal--acid-suppression.zip',filename:'Gastrointestinal - Acid suppression Drug Cards.zip'},
+    {id:1122,price:30,key:'drug-cards/subclasses/gastrointestinal--antiemetics-bowel.zip',filename:'Gastrointestinal - Antiemetics and bowel agents Drug Cards.zip'},
+    {id:1131,price:40,key:'drug-cards/subclasses/cns--anticonvulsants-sedatives.zip',filename:'CNS - Anticonvulsants and sedatives Drug Cards.zip'},
+    {id:1132,price:20,key:'drug-cards/subclasses/cns--antidepressants.zip',filename:'CNS - Antidepressants Drug Cards.zip'},
+    {id:1141,price:30,key:'drug-cards/subclasses/anticoagulants-and-antiplatelets--parenteral-anticoagulants.zip',filename:'Anticoagulants and Antiplatelets - Parenteral anticoagulants Drug Cards.zip'},
+    {id:1142,price:40,key:'drug-cards/subclasses/anticoagulants-and-antiplatelets--oral-anticoagulants.zip',filename:'Anticoagulants and Antiplatelets - Oral anticoagulants Drug Cards.zip'},
+    {id:1143,price:50,key:'drug-cards/subclasses/anticoagulants-and-antiplatelets--antiplatelets.zip',filename:'Anticoagulants and Antiplatelets - Antiplatelets Drug Cards.zip'}
+  ];
+
 
   // Stubs so topic/group helpers work without the full SPA
   let catalog = [];
@@ -3913,91 +3970,145 @@ function pxBtnsHTML(){
 }
 
 
+
   // ---------- Drug cards / product zips (verify Worker R2) ----------
+  function abProductCatalogMerged() {
+    const byId = {};
+    (AB_PRODUCT_CATALOG || []).forEach(function (p) {
+      byId[p.id] = {
+        id: p.id,
+        key: p.key,
+        filename: p.filename,
+        priceKES: p.price,
+        exists: null,
+        size: null,
+        uploaded: null,
+      };
+    });
+    (abState.products || []).forEach(function (p) {
+      byId[p.id] = Object.assign({}, byId[p.id] || {}, p);
+    });
+    return Object.keys(byId).map(Number).sort(function (a, b) { return a - b; }).map(function (id) { return byId[id]; });
+  }
+
   async function abLoadProducts() {
     const key = abGetKey();
     const api = (typeof VERIFY_URL === "string" && VERIFY_URL) ? VERIFY_URL.replace(/\/$/, "") : "";
-    abState.productsStatus = !api ? "VERIFY_URL missing." : !key ? "Unlock admin first." : "Loading…";
-    abState.products = null;
+    if (!key) {
+      abState.productsStatus = "Unlock admin first (same ADMIN_KEY as AI/NCK). Also set that secret on the verify Worker.";
+      abState.products = [];
+      if (abState.tab === "products") renderAdminBank();
+      return;
+    }
+    if (!api) {
+      abState.productsStatus = "VERIFY_URL missing.";
+      if (abState.tab === "products") renderAdminBank();
+      return;
+    }
+    abState.productsStatus = "Loading R2 status…";
     if (abState.tab === "products") renderAdminBank();
-    if (!api || !key) return;
     try {
       const res = await fetch(api + "/admin/products", {
         headers: { Authorization: "Bearer " + key },
       });
       const j = await res.json().catch(function () { return {}; });
-      if (!res.ok) throw new Error(j.error || ("HTTP " + res.status));
+      if (!res.ok) {
+        const hint = j.code === "NO_ADMIN_KEY"
+          ? " Add ADMIN_KEY on Cloudflare → verify Worker → Secrets."
+          : (j.code === "BAD_KEY" ? " Unlock again with the key that matches verify Worker." : "");
+        throw new Error((j.error || ("HTTP " + res.status)) + hint);
+      }
       abState.products = j.products || [];
-      abState.productsStatus = (j.count != null ? j.count : abState.products.length) + " products in the verify map.";
+      const missing = abState.products.filter(function (p) { return !p.exists; }).length;
+      abState.productsStatus = abState.products.length + " products · " + missing + " missing zip in R2.";
     } catch (e) {
-      abState.productsStatus = "Could not load: " + (e.message || e);
       abState.products = [];
+      abState.productsStatus = "R2 status unavailable: " + (e.message || e) + " You can still pick a product below and try upload.";
     }
     if (abState.tab === "products") renderAdminBank();
   }
 
   function abProductsHTML() {
-    const list = abState.products || [];
-    const rows = list.length
+    const list = abProductCatalogMerged();
+    const pick = abState.productPick;
+    const filter = (abState.productFilter || "").trim().toLowerCase();
+    const shown = filter
+      ? list.filter(function (p) {
+          return String(p.id).indexOf(filter) >= 0
+            || (p.filename || "").toLowerCase().indexOf(filter) >= 0
+            || (p.key || "").toLowerCase().indexOf(filter) >= 0;
+        })
+      : list;
+
+    const uploadBox =
+      '<div class="ab-box">' +
+        "<h3>Upload a drug-card zip</h3>" +
+        '<p class="ab-hint">1) Choose product · 2) Choose <code>.zip</code> · 3) Upload. Overwrites the file at that product\'s R2 key.</p>' +
+        '<div class="ab-row">' +
+          '<div><label>Product</label><select id="abProdSelect" onchange="abProductPick(Number(this.value))">' +
+            '<option value="">Select product…</option>' +
+            list.map(function (p) {
+              const sel = pick && pick.id === p.id ? " selected" : "";
+              return '<option value="' + p.id + '"' + sel + '>' + p.id + " — " + abEsc(p.filename) + "</option>";
+            }).join("") +
+          "</select></div>" +
+          '<div><label>Zip file</label><input type="file" id="abProdFile" accept=".zip,application/zip" /></div>' +
+        "</div>" +
+        (pick
+          ? '<p class="ab-hint">Will write to <code>' + abEsc(pick.key) + "</code> · KES " + (pick.priceKES != null ? pick.priceKES : pick.price || "") + "</p>"
+          : "") +
+        '<div class="ab-acts">' +
+          '<button type="button" class="nck-btn" onclick="abProductUpload()">Upload to R2</button>' +
+          '<button type="button" class="nck-btn-ghost" onclick="abLoadProducts()">Refresh R2 status</button>' +
+        "</div>" +
+        '<p class="ab-status" id="abProdStatus"></p>' +
+        '<p class="ab-status">' + abEsc(abState.productsStatus || "") + "</p>" +
+      "</div>";
+
+    const rows = shown.length
       ? '<table class="ab-table"><thead><tr>' +
           "<th>Id</th><th>File</th><th>R2 key</th><th>Price</th><th>In R2</th><th></th>" +
         "</tr></thead><tbody>" +
-        list.map(function (p) {
+        shown.map(function (p) {
+          const status = p.exists === true
+            ? '<span class="ab-pill">yes' + (p.size != null ? " · " + Math.round(p.size / 1024) + " KB" : "") + "</span>"
+            : (p.exists === false
+              ? '<span class="ab-pill warn">missing</span>'
+              : '<span class="ab-hint">—</span>');
           return "<tr>" +
             "<td><code>" + p.id + "</code></td>" +
             "<td>" + abEsc(p.filename) + "</td>" +
             '<td><code style="font-size:.75rem">' + abEsc(p.key) + "</code></td>" +
-            "<td>KES " + p.priceKES + "</td>" +
-            "<td>" + (p.exists
-              ? '<span class="ab-pill">yes · ' + Math.round((p.size || 0) / 1024) + " KB</span>"
-              : '<span class="ab-pill warn">missing</span>') + "</td>" +
-            "<td>" +
-              '<button type="button" class="nck-btn-ghost" onclick="abProductPick(' + p.id + ')">Upload zip</button> ' +
-              (p.exists
-                ? '<button type="button" class="nck-btn-ghost" onclick="abProductDelete(' + p.id + ')">Delete from R2</button>'
-                : "") +
-            "</td>" +
+            "<td>KES " + (p.priceKES != null ? p.priceKES : "") + "</td>" +
+            "<td>" + status + "</td>" +
+            '<td><button type="button" class="nck-btn-ghost" onclick="abProductPick(' + p.id + ')">Select</button></td>' +
           "</tr>";
         }).join("") +
         "</tbody></table>"
-      : '<p class="ab-hint">' + abEsc(abState.productsStatus || "No products loaded.") + "</p>";
-
-    const pick = abState.productPick;
-    const uploadBox = pick
-      ? '<div class="ab-box">' +
-          "<h3>Upload for product " + pick.id + "</h3>" +
-          '<p class="ab-hint">Writes to <code>' + abEsc(pick.key) + "</code> · " + abEsc(pick.filename) +
-          ". Overwrites the existing object if any.</p>" +
-          "<label>Zip file</label>" +
-          '<input type="file" id="abProdFile" accept=".zip,application/zip" />' +
-          '<div class="ab-acts">' +
-            '<button type="button" class="nck-btn" onclick="abProductUpload()">Upload to R2</button>' +
-            '<button type="button" class="nck-btn-ghost" onclick="abState.productPick=null;renderAdminBank()">Cancel</button>' +
-          "</div>" +
-          '<p class="ab-status" id="abProdStatus"></p>' +
-        "</div>"
-      : "";
+      : '<p class="ab-hint">No products match the filter.</p>';
 
     return (
       '<div class="ab-box">' +
         "<h3>Drug cards &amp; product zips</h3>" +
-        '<p class="ab-hint">Upload packs into the <b>verify</b> Worker R2 bucket without opening the Cloudflare R2 console. ' +
-        "Product id and key must already exist in <code>PRODUCT_FILE_MAP</code>. New products still need a code change for id, price, and catalog <code>ready</code>.</p>" +
-        '<div class="ab-acts">' +
-          '<button type="button" class="nck-btn-ghost" onclick="abLoadProducts()">Refresh</button>' +
-        "</div>" +
-        '<p class="ab-status">' + abEsc(abState.productsStatus || "") + "</p>" +
+        '<p class="ab-hint">Upload packs into the <b>verify</b> Worker R2 bucket. The product must already exist in the map (id + key). ' +
+        "New products still need a code change for id, price, and catalog <code>ready</code>.</p>" +
+        '<label>Filter</label><input type="text" id="abProdFilter" value="' + abEsc(abState.productFilter || "") +
+          '" placeholder="Search id, name, or key…" oninput="abState.productFilter=this.value;renderAdminBank()" />' +
       "</div>" +
       uploadBox +
-      '<div class="ab-box">' + rows + "</div>"
+      '<div class="ab-box"><h4 style="margin:0 0 10px">All products (' + list.length + ")</h4>" + rows + "</div>"
     );
   }
 
   function abProductPick(id) {
-    const p = (abState.products || []).find(function (x) { return x.id === id; });
+    const p = abProductCatalogMerged().find(function (x) { return x.id === id; });
     if (!p) return;
     abState.productPick = p;
     renderAdminBank();
+    setTimeout(function () {
+      const el = document.getElementById("abProdFile");
+      if (el) el.focus();
+    }, 0);
   }
 
   async function abProductUpload() {
@@ -4006,18 +4117,17 @@ function pxBtnsHTML(){
     const pick = abState.productPick;
     const input = document.getElementById("abProdFile");
     const status = document.getElementById("abProdStatus");
-    if (!api || !key) {
-      if (status) status.textContent = "Unlock admin and check VERIFY_URL.";
-      return;
-    }
-    if (!pick || !input || !input.files || !input.files[0]) {
-      if (status) status.textContent = "Choose a zip first.";
-      return;
-    }
+    function say(msg) { if (status) status.textContent = msg; }
+
+    if (!key) { say("Unlock admin first."); return; }
+    if (!api) { say("VERIFY_URL missing."); return; }
+    if (!pick || !pick.id) { say("Select a product from the list or dropdown."); return; }
+    if (!input || !input.files || !input.files[0]) { say("Choose a .zip file."); return; }
+
     const fd = new FormData();
     fd.append("id", String(pick.id));
     fd.append("file", input.files[0], input.files[0].name);
-    if (status) status.textContent = "Uploading…";
+    say("Uploading " + input.files[0].name + " → " + pick.key + " …");
     try {
       const res = await fetch(api + "/admin/product-upload", {
         method: "POST",
@@ -4025,12 +4135,17 @@ function pxBtnsHTML(){
         body: fd,
       });
       const j = await res.json().catch(function () { return {}; });
-      if (!res.ok) throw new Error(j.error || ("HTTP " + res.status));
-      if (status) status.textContent = "Done: " + (j.message || j.key || "uploaded");
-      abState.productPick = null;
+      if (!res.ok) {
+        const extra = j.code === "NO_ADMIN_KEY"
+          ? " Set ADMIN_KEY on the verify Worker secret settings."
+          : "";
+        throw new Error((j.error || ("HTTP " + res.status)) + extra);
+      }
+      say("Uploaded. " + (j.message || (j.key + " · " + Math.round((j.size || 0) / 1024) + " KB")));
+      input.value = "";
       await abLoadProducts();
     } catch (e) {
-      if (status) status.textContent = "Upload failed: " + (e.message || e);
+      say("Upload failed: " + (e.message || e));
     }
   }
 
@@ -4057,7 +4172,6 @@ function pxBtnsHTML(){
       renderAdminBank();
     }
   }
-
 
 function pxHTML(){
   pxCss();
