@@ -1,8 +1,8 @@
-/* NurseVault offline shell (v4)
+/* NurseVault offline shell (v5)
    Opens the site quickly and keeps it working when the network is weak.
    Payments, login, downloads and AI still need internet.
    Change CACHE below whenever you want every visitor to refresh their saved copy. */
-const CACHE = "nursevault-shell-v4";
+const CACHE = "nursevault-shell-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -52,6 +52,10 @@ function offlinePage() {
   return caches.match("./index.html").then((r) => r || caches.match("./"));
 }
 
+const BASE = new URL("./", self.location).pathname;           // "/" on nursevault.co.ke
+const ADMIN_RE = new RegExp("^" + BASE + "admin(\\.html|/.*)?$");   // /admin, /admin.html, /admin/...
+function isHome(url) { return url.pathname === BASE || url.pathname === BASE + "index.html"; }
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -64,12 +68,16 @@ self.addEventListener("fetch", (event) => {
   // fonts are other origins and always go straight to the network (never saved).
   if (url.origin !== self.location.origin) return;
 
+  // Admin is protected by Cloudflare Access. Never intercept, cache or replace it from here, so
+  // the login always happens on the network and the admin page never ends up in the saved copy.
+  if (ADMIN_RE.test(url.pathname)) return;
+
   // Page loads: network first so updates show up; if it is slow (4s) or offline, use the saved copy.
   if (req.mode === "navigate") {
     event.respondWith((async () => {
       const network = fetch(req).then(async (res) => {
         const copy = await clean(res.clone());
-        if (res.ok) caches.open(CACHE).then((c) => { save(c, "./index.html", copy); save(c, "./", copy.clone ? copy.clone() : copy); }).catch(() => {});
+        if (res.ok && isHome(url)) caches.open(CACHE).then((c) => { save(c, "./index.html", copy); save(c, "./", copy.clone ? copy.clone() : copy); }).catch(() => {});
         return res;
       });
       const timeout = new Promise((resolve) => setTimeout(() => resolve(null), NAV_TIMEOUT_MS));
