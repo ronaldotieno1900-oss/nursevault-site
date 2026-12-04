@@ -17,6 +17,11 @@
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 
+# Admin page: keep out of search engines.
+# Real protection = Cloudflare Access on /admin.html (see notes) plus the Worker ADMIN_KEY checks.
+/admin.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
 # Question banks and catalogs: short cache (still public until moved behind a Worker)
 /nck-bank*.json
   Cache-Control: public, max-age=300

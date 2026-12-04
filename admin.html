@@ -70,8 +70,7 @@
       font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
       border: 1px solid rgba(255,255,255,.22); color: rgba(251,248,240,.9);
     }
-    .admin-bank-page { display: block !important; padding: 8px 0 40px; min-height: 60vh; }
-  .admin-bank-page{padding:44px 0 70px;min-height:60vh;}
+    .admin-bank-page { display: block !important; padding: 30px 0 64px; min-height: 60vh; }
   .admin-bank-page .ab-box{background:var(--surface,#fff);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 16px;}
   .admin-bank-page label{display:block;font-weight:600;font-size:.85rem;margin:0 0 6px;color:var(--ink);}
   .admin-bank-page input[type=text],.admin-bank-page input[type=password],.admin-bank-page select,.admin-bank-page textarea{
@@ -157,7 +156,6 @@
     .pill{background:rgba(255,255,255,.08);letter-spacing:.02em;}
 
     /* Page header */
-    .admin-bank-page{padding:30px 0 64px !important;}
     .page-crumb{font-size:.8rem;letter-spacing:.02em;margin-bottom:10px;}
     .page-crumb a{text-decoration:none;font-weight:600;}
     .page-crumb a:hover{text-decoration:underline;}
@@ -334,9 +332,13 @@
   const AB_KEY = "nv_admin_key";
   let abState = { questions: [], status: "", tab: "overview", banks: null, banksStatus: "", products: null, productsStatus: "", productPick: null };
 
-  function abGetKey(){ try { return sessionStorage.getItem(AB_KEY) || ""; } catch(e){ return ""; } }
-  function abSetKey(k){ try { sessionStorage.setItem(AB_KEY, k || ""); } catch(e){} }
-  function abClearKey(){ try { sessionStorage.removeItem(AB_KEY); } catch(e){} }
+  // Admin key lives in memory only (never in sessionStorage/localStorage), so an injected
+  // script can't read it from storage. Reloading the page requires unlocking again.
+  let abMemKey = "";
+  function abGetKey(){ return abMemKey; }
+  function abSetKey(k){ abMemKey = String(k || ""); }
+  function abClearKey(){ abMemKey = ""; }
+  try { sessionStorage.removeItem(AB_KEY); } catch(e){}  // purge any key saved by older versions
 
   function openAdminBankPage(){
     renderAdminBank();
