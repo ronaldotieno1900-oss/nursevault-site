@@ -53,7 +53,7 @@ function offlinePage() {
 }
 
 const BASE = new URL("./", self.location).pathname;           // "/" on nursevault.co.ke
-const ADMIN_RE = new RegExp("^" + BASE + "admin(\\.html|/.*)?$");   // /admin, /admin.html, /admin/...
+const ADMIN_RE = new RegExp("^" + BASE + "admin(\\.html|[/-].*)?$");  // /admin, /admin.html, /admin-app.js, /admin/...
 function isHome(url) { return url.pathname === BASE || url.pathname === BASE + "index.html"; }
 
 self.addEventListener("fetch", (event) => {

@@ -17,9 +17,21 @@
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 
-# Admin page: keep out of search engines.
-# Real protection = Cloudflare Access on /admin.html (see notes) plus the Worker ADMIN_KEY checks.
+# Admin: kept out of search engines, and given a STRICT script policy (no 'unsafe-inline').
+# Pages serves admin.html at the clean URL /admin, so both paths need the rules.
+# These rules ADD a second Content-Security-Policy to the site-wide one above. Browsers enforce
+# every policy they receive, so the stricter script-src 'self' wins on these pages.
+# Real access control = Cloudflare Access on /admin, /admin.html and /admin-* plus the Worker ADMIN_KEY checks.
+/admin
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://accounts.nursevault.co.ke https://ai.nursevault.co.ke https://nck.nursevault.co.ke https://verify.nursevault.co.ke https://*.ronaldotieno1900.workers.dev; frame-src 'none'; worker-src 'self' blob: https://cdnjs.cloudflare.com; media-src 'self' blob:
+
 /admin.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://accounts.nursevault.co.ke https://ai.nursevault.co.ke https://nck.nursevault.co.ke https://verify.nursevault.co.ke https://*.ronaldotieno1900.workers.dev; frame-src 'none'; worker-src 'self' blob: https://cdnjs.cloudflare.com; media-src 'self' blob:
+
+# The admin scripts (/admin-app.js, /admin-px.js, /admin-events.js)
+/admin-*.js
   X-Robots-Tag: noindex, nofollow, noarchive
 
 # Question banks and catalogs: short cache (still public until moved behind a Worker)
