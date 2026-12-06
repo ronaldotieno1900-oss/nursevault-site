@@ -1,8 +1,8 @@
-/* NurseVault offline shell (v5)
+/* NurseVault offline shell (v6)
    Opens the site quickly and keeps it working when the network is weak.
    Payments, login, downloads and AI still need internet.
    Change CACHE below whenever you want every visitor to refresh their saved copy. */
-const CACHE = "nursevault-shell-v5";
+const CACHE = "nursevault-shell-v6";
 const SHELL = [
   "./",
   "./index.html",

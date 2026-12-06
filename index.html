@@ -24,17 +24,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=9b45f478">
 
-<script>
-  (function(){
-    window.__splashStart = Date.now(); // marks when the splash screen appeared, so it's shown for a decent minimum even on a fast/cached load
-    try{
-      var saved = localStorage.getItem('nv-theme');
-      if (saved === 'light' || saved === 'dark') {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    }catch(e){ /* private mode / storage blocked — fall back to System */ }
-  })();
-</script>
+<script src="nv-boot.js?v=7c7c43a5"></script>
+  <script src="nv-events.js?v=157c48ff"></script>
 
 </head>
 <body>
@@ -62,24 +53,24 @@
       <a href="#/nck-prep">NCK Prep</a>
       <a href="#/drug-cards">Drug Cards</a>
       <a href="#about">About</a>
-      <button type="button" class="nav-link" onclick="toggleSupport()" aria-haspopup="dialog" aria-controls="support-sidebar">Support</button>
+      <button type="button" class="nav-link" data-on-click="toggleSupport()" aria-haspopup="dialog" aria-controls="support-sidebar">Support</button>
     </nav>
     <div style="display:flex;align-items:center;gap:10px;">
       <a class="nav-cta" href="#/nck-prep">Start free practice <span aria-hidden="true">&#8599;</span></a>
-      <button class="search-btn" onclick="openSearch()" aria-label="Search resources" title="Search">
+      <button class="search-btn" data-on-click="openSearch()" aria-label="Search resources" title="Search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <span class="theme-label">Search</span>
       </button>
-      <button class="theme-btn" id="themeBtn" onclick="cycleTheme()" aria-label="Display mode">
+      <button class="theme-btn" id="themeBtn" data-on-click="cycleTheme()" aria-label="Display mode">
         <span class="theme-icon" id="themeIcon"></span>
       </button>
-      <button class="account-btn" id="accountBtn" onclick="openAccountModal()">Log in</button>
-      <button class="cart-btn" onclick="toggleCart()">
+      <button class="account-btn" id="accountBtn" data-on-click="openAccountModal()">Log in</button>
+      <button class="cart-btn" data-on-click="toggleCart()">
         <svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
         Cart
         <span id="cart-count" class="cart-count">0</span>
       </button>
-      <button class="support-btn" onclick="toggleSupport()" aria-haspopup="dialog" aria-controls="support-sidebar" aria-label="Support and settings">
+      <button class="support-btn" data-on-click="toggleSupport()" aria-haspopup="dialog" aria-controls="support-sidebar" aria-label="Support and settings">
         <span class="theme-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
         <span class="theme-label">Support</span>
       </button>
@@ -90,8 +81,8 @@
 <div id="welcome-back" role="status" data-tone="afternoon">
   <div class="wb-ic" id="wbIcon" aria-hidden="true"></div>
   <div class="wb-copy"><strong id="wbHead"></strong><span id="wbText"></span></div>
-  <button type="button" class="wb-go" onclick="dismissWelcome();continueStudying()">Continue studying</button>
-  <button type="button" class="wb-x" aria-label="Dismiss greeting" onclick="dismissWelcome()">&times;</button>
+  <button type="button" class="wb-go" data-on-click="dismissWelcome();continueStudying()">Continue studying</button>
+  <button type="button" class="wb-x" aria-label="Dismiss greeting" data-on-click="dismissWelcome()">&times;</button>
 </div>
 
 <section class="hero">
@@ -99,8 +90,8 @@
   <aside class="side-nav" id="categories">
     <div class="side-nav-title" id="catToggle" role="button" tabindex="0"
          aria-expanded="true" aria-controls="sideNavList"
-         onclick="toggleCategories()"
-         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCategories();}">
+         data-on-click="toggleCategories()"
+         data-on-keydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCategories();}">
       Categories
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
     </div>
@@ -109,7 +100,7 @@
 
   <div class="shell-main">
 
-<script>if(!document.body.dataset.page)document.body.dataset.page='home';</script>
+<script src="nv-page.js?v=2588f127"></script>
 
 <section class="fx fx-hero" id="fx-top" aria-labelledby="fx-h1">
   <div class="fx-in">
@@ -193,8 +184,8 @@
       <h1>Study materials that fit in your scrub pocket.</h1>
       <p class="lead">Drug cards, flashcards, and rapid-review guides made by a nurse who used them to get through clinicals — built for quick recall, not for reading cover to cover.</p>
       <div class="hero-cta">
-        <button class="btn-primary" onclick="selectSidebarCat('all')">See all resources</button>
-        <button class="btn-text" onclick="openSamplePreview(102,'ACE Inhibitors & ARBs')">Try a free sample</button>
+        <button class="btn-primary" data-on-click="selectSidebarCat('all')">See all resources</button>
+        <button class="btn-text" data-on-click="openSamplePreview(102,'ACE Inhibitors & ARBs')">Try a free sample</button>
       </div>
       <div class="hero-chips"><a href="#/drug-cards">Drug cards</a><a href="#/flashcards">Flashcards</a><a href="#/nck-prep">NCK Prep</a></div>
       <p class="hero-price">Pay with M-Pesa or card and download instantly.</p>
@@ -252,12 +243,12 @@
     </div>
     <div class="catalog-toolbar">
       <div class="catalog-filters" role="group" aria-label="Filter resources">
-        <button type="button" class="cat-filter" data-filter="all" onclick="setCatalogFilter('all')">All</button>
-        <button type="button" class="cat-filter active" data-filter="ready" onclick="setCatalogFilter('ready')">Ready now</button>
-        <button type="button" class="cat-filter" data-filter="soon" onclick="setCatalogFilter('soon')">Coming soon</button>
+        <button type="button" class="cat-filter" data-filter="all" data-on-click="setCatalogFilter('all')">All</button>
+        <button type="button" class="cat-filter active" data-filter="ready" data-on-click="setCatalogFilter('ready')">Ready now</button>
+        <button type="button" class="cat-filter" data-filter="soon" data-on-click="setCatalogFilter('soon')">Coming soon</button>
       </div>
       <label class="sr-only" for="catalogSort" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Sort</label>
-      <select id="catalogSort" class="catalog-sort" onchange="setCatalogSort(this.value)" aria-label="Sort resources">
+      <select id="catalogSort" class="catalog-sort" data-on-change="setCatalogSort(this.value)" aria-label="Sort resources">
         <option value="default">Default order</option>
         <option value="name">Name A–Z</option>
         <option value="price-asc">Price: low to high</option>
@@ -282,7 +273,7 @@
         <p class="desc">Start with free NCK practice and sample questions, plus 2 Care Plan Builder plans each month.</p>
         <ul><li>NCK practice and sample questions</li><li>2 Care Plan Builder plans each month</li></ul>
         <p class="extra">Drug Card packs are purchased separately.</p>
-        <button type="button" class="fx-btn ghost" onclick="openAccountModal()">Get started free</button>
+        <button type="button" class="fx-btn ghost" data-on-click="openAccountModal()">Get started free</button>
       </div>
       <div class="fx-plan">
         <small class="k">Weekly</small>
@@ -291,7 +282,7 @@
         <p class="desc">All ready NCK Prep topics and unlimited Care Plan Builder plans for 7 days.</p>
         <ul><li>All ready NCK Prep topics</li><li>Unlimited Care Plan Builder plans</li></ul>
         <p class="extra">Drug Card packs are purchased separately.</p>
-        <button type="button" class="fx-btn dark" onclick="startSubscription('weekly')">Choose weekly</button>
+        <button type="button" class="fx-btn dark" data-on-click="startSubscription('weekly')">Choose weekly</button>
       </div>
       <div class="fx-plan feat">
         <span class="fx-badge">Save KES 300</span>
@@ -302,7 +293,7 @@
         <p class="desc">The same paid access: all ready NCK Prep topics and unlimited Care Plan Builder plans.</p>
         <ul><li>All ready NCK Prep topics</li><li>Unlimited Care Plan Builder plans</li></ul>
         <p class="extra">Drug Card packs are purchased separately.</p>
-        <button type="button" class="fx-btn" onclick="startSubscription('monthly')">Choose monthly</button>
+        <button type="button" class="fx-btn" data-on-click="startSubscription('monthly')">Choose monthly</button>
       </div>
     </div>
     <p class="fx-plan-note"><b>Paid access renews manually.</b> No automatic billing when your 7- or 30-day period ends. Drug Cards are separate purchases, and availability is shown for each class.</p>
@@ -385,7 +376,7 @@
         <span class="fx-eyebrow">A little clarity</span>
         <h2 class="fx-h2" id="fx-faq-h">Good questions.<br>Clear answers.</h2>
         <p>Everything you want to know before you get started. Still have a question? I&rsquo;m here to help.</p>
-        <button type="button" class="fx-btn ghost" onclick="document.getElementById('fx-support').scrollIntoView({behavior:'smooth',block:'start'})">Talk to support <span aria-hidden="true">&#8599;</span></button>
+        <button type="button" class="fx-btn ghost" data-on-click="document.getElementById('fx-support').scrollIntoView({behavior:'smooth',block:'start'})">Talk to support <span aria-hidden="true">&#8599;</span></button>
       </div>
       <div>
         <div class="fx-qs">
@@ -427,7 +418,7 @@
       <small>Coming soon</small>
       <h3>NurseVault Shop</h3>
       <p>Scrubs, stethoscopes, lab coats &amp; more. Get one email when the shop opens.</p>
-      <button type="button" class="fx-btn ghost" onclick="openNotify('shop','NurseVault%20Shop')">Notify me <span aria-hidden="true">&#8599;</span></button>
+      <button type="button" class="fx-btn ghost" data-on-click="openNotify('shop','NurseVault%20Shop')">Notify me <span aria-hidden="true">&#8599;</span></button>
     </div>
   </div>
 </section>
@@ -538,15 +529,15 @@
       </div>
       <div class="fx-foot-col"><h4>Study</h4><a href="#/nck-prep">NCK Prep</a><a href="#/drug-cards">Drug Cards</a><a href="#/osce">OSCE checklists</a></div>
       <div class="fx-foot-col"><h4>Practise</h4><a href="#/tools">Ward tools</a><a href="#/careplan">Care Plan Builder</a><a href="#/nck-prep">Vault AI</a></div>
-      <div class="fx-foot-col"><h4>NurseVault</h4><a href="#about">About</a><a href="#" role="button" onclick="event.preventDefault();toggleSupport()">Support</a><a href="#subscribe">Plans &amp; pricing</a><a href="#/shop">Shop &middot; Coming soon</a></div>
+      <div class="fx-foot-col"><h4>NurseVault</h4><a href="#about">About</a><a href="#" role="button" data-on-click="event.preventDefault();toggleSupport()">Support</a><a href="#subscribe">Plans &amp; pricing</a><a href="#/shop">Shop &middot; Coming soon</a></div>
     </div>
     <div class="fx-foot-bottom">
       <span>&copy; 2026 NurseVault. All rights reserved.</span>
       <nav aria-label="Legal">
-        <a href="#" role="button" onclick="event.preventDefault();openLegal('privacy')">Privacy</a>
-        <a href="#" role="button" onclick="event.preventDefault();openLegal('terms')">Terms</a>
-        <a href="#" role="button" onclick="event.preventDefault();openLegal('refund')">Refunds &amp; delivery</a>
-        <a href="#" role="button" onclick="event.preventDefault();openLegal('contact')">Contact</a>
+        <a href="#" role="button" data-on-click="event.preventDefault();openLegal('privacy')">Privacy</a>
+        <a href="#" role="button" data-on-click="event.preventDefault();openLegal('terms')">Terms</a>
+        <a href="#" role="button" data-on-click="event.preventDefault();openLegal('refund')">Refunds &amp; delivery</a>
+        <a href="#" role="button" data-on-click="event.preventDefault();openLegal('contact')">Contact</a>
         <span>M-Pesa &middot; Card</span>
       </nav>
     </div>
@@ -560,7 +551,7 @@
   </div>
 </div>
 
-<div id="cart-overlay" onclick="toggleCart()"></div>
+<div id="cart-overlay" data-on-click="toggleCart()"></div>
 <div id="cart-sidebar" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
   <div class="cart-head pop-head">
     <div class="account-modal-top">
@@ -571,7 +562,7 @@
           <span class="account-brand-caption">YOUR STUDY SPACE</span>
         </span>
       </div>
-      <button type="button" class="pop-close" aria-label="Close cart" onclick="toggleCart()">×</button>
+      <button type="button" class="pop-close" aria-label="Close cart" data-on-click="toggleCart()">×</button>
     </div>
     <div class="account-intro">
       <p class="account-eyebrow">YOUR ORDER</p>
@@ -582,12 +573,12 @@
   <div id="cart-items"></div>
   <div class="cart-foot">
     <div class="cart-total-row"><span>Total</span><span id="cart-total">$0.00</span></div>
-    <button class="checkout-btn" onclick="checkout()">Proceed to checkout</button>
+    <button class="checkout-btn" data-on-click="checkout()">Proceed to checkout</button>
     <p class="account-device-note"><span aria-hidden="true">✓</span><span>Paid securely. Your downloads unlock as soon as payment is confirmed.</span></p>
   </div>
 </div>
 
-<div id="support-overlay" onclick="toggleSupport()"></div>
+<div id="support-overlay" data-on-click="toggleSupport()"></div>
 <div id="support-sidebar" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
   <div class="support-head pop-head">
     <div class="account-modal-top">
@@ -598,7 +589,7 @@
           <span class="account-brand-caption">YOUR STUDY SPACE</span>
         </span>
       </div>
-      <button type="button" class="pop-close" aria-label="Close support and settings" onclick="toggleSupport()">×</button>
+      <button type="button" class="pop-close" aria-label="Close support and settings" data-on-click="toggleSupport()">×</button>
     </div>
     <div class="account-intro">
       <p class="account-eyebrow">HELP &amp; SETTINGS</p>
@@ -616,7 +607,7 @@
           <div class="dl-name">Display mode</div>
           <div class="settings-sub">Currently: <span id="themeLabel2">Light</span></div>
         </div>
-        <button class="dl-btn" onclick="cycleTheme()">Change</button>
+        <button class="dl-btn" data-on-click="cycleTheme()">Change</button>
       </div>
     </div>
 
@@ -631,7 +622,7 @@
       </div>
       <div class="dl-row">
         <span class="dl-name">Frequently asked questions</span>
-        <button class="dl-btn" onclick="toggleSupport(); goToSection('faq');">View</button>
+        <button class="dl-btn" data-on-click="toggleSupport(); goToSection('faq');">View</button>
       </div>
       <div class="dl-row">
         <div>
@@ -649,7 +640,7 @@
           <div class="dl-name">Terms, privacy &amp; refund policy</div>
           <div class="settings-sub">Also linked at the bottom of every page</div>
         </div>
-        <button class="dl-btn" onclick="toggleSupport(); openLegal('terms');">View</button>
+        <button class="dl-btn" data-on-click="toggleSupport(); openLegal('terms');">View</button>
       </div>
     </div>
 
@@ -666,8 +657,8 @@
     <input type="email" id="checkout-email" class="email-input" placeholder="you@email.com" />
     <p class="modal-note">Card, M-Pesa or Airtel Money. Prices are charged in KES.</p>
     <div class="modal-actions">
-      <button class="btn-ghost" onclick="closeCheckout()">Close</button>
-      <button class="btn-solid" id="pay-btn" onclick="startPayment()">Complete payment</button>
+      <button class="btn-ghost" data-on-click="closeCheckout()">Close</button>
+      <button class="btn-solid" id="pay-btn" data-on-click="startPayment()">Complete payment</button>
     </div>
   </div>
 </div>
@@ -678,18 +669,18 @@
     <p class="modal-note" style="margin-bottom:16px;">Thanks for your order! Your downloads are ready below. A receipt was also sent to your email.</p>
     <div id="download-list"></div>
     <div class="modal-actions" style="margin-top:18px;">
-      <button class="btn-solid" onclick="closeSuccess()">Done</button>
+      <button class="btn-solid" data-on-click="closeSuccess()">Done</button>
     </div>
   </div>
 </div>
 
-<div id="legal-modal" onclick="if(event.target===this)closeLegal()">
+<div id="legal-modal" data-on-click="if(event.target===this)closeLegal()">
   <div class="modal-card legal-card" role="dialog" aria-modal="true" aria-label="Legal">
     <div class="account-tabs" role="tablist">
-      <button class="account-tab active" id="legal-tab-terms" role="tab" onclick="showLegal('terms')">Terms</button>
-      <button class="account-tab" id="legal-tab-privacy" role="tab" onclick="showLegal('privacy')">Privacy</button>
-      <button class="account-tab" id="legal-tab-refund" role="tab" onclick="showLegal('refund')">Refunds</button>
-      <button class="account-tab" id="legal-tab-contact" role="tab" onclick="showLegal('contact')">Contact</button>
+      <button class="account-tab active" id="legal-tab-terms" role="tab" data-on-click="showLegal('terms')">Terms</button>
+      <button class="account-tab" id="legal-tab-privacy" role="tab" data-on-click="showLegal('privacy')">Privacy</button>
+      <button class="account-tab" id="legal-tab-refund" role="tab" data-on-click="showLegal('refund')">Refunds</button>
+      <button class="account-tab" id="legal-tab-contact" role="tab" data-on-click="showLegal('contact')">Contact</button>
     </div>
     <div class="legal-docs">
       <div class="legal-doc active" id="legal-doc-terms">
@@ -776,7 +767,7 @@
         <p>These terms are governed by the <b>laws of Kenya</b>. If we have a disagreement, please contact us first so we can try to sort it out. If we cannot, the courts of Kenya will have jurisdiction.</p>
 
         <h4>15. Contact</h4>
-        <p>Email <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support%40nursevault.co.ke" target="_blank" rel="noopener">support@nursevault.co.ke</a> or message us on <a href="https://wa.me/254787589949" target="_blank" rel="noopener">WhatsApp</a>. See the <a href="#" onclick="event.preventDefault();showLegal('contact')">Contact tab</a> for details.</p>
+        <p>Email <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support%40nursevault.co.ke" target="_blank" rel="noopener">support@nursevault.co.ke</a> or message us on <a href="https://wa.me/254787589949" target="_blank" rel="noopener">WhatsApp</a>. See the <a href="#" data-on-click="event.preventDefault();showLegal('contact')">Contact tab</a> for details.</p>
       </div>
 
       <div class="legal-doc" id="legal-doc-privacy">
@@ -861,7 +852,7 @@
         <p>We may update this policy as NurseVault grows. We will change the "last updated" date above and, for important changes, tell you on the site or by email.</p>
 
         <h4>13. Contact</h4>
-        <p>Questions about your privacy? Email <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support%40nursevault.co.ke&su=Privacy%20question" target="_blank" rel="noopener">support@nursevault.co.ke</a> or see the <a href="#" onclick="event.preventDefault();showLegal('contact')">Contact tab</a>.</p>
+        <p>Questions about your privacy? Email <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support%40nursevault.co.ke&su=Privacy%20question" target="_blank" rel="noopener">support@nursevault.co.ke</a> or see the <a href="#" data-on-click="event.preventDefault();showLegal('contact')">Contact tab</a>.</p>
       </div>
 
       <div class="legal-doc" id="legal-doc-refund">
@@ -895,17 +886,17 @@
           <li><b>Wrong or unclear question or answer:</b> use the report button on the question, or <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support%40nursevault.co.ke&su=NurseVault%20%E2%80%94%20Content%20issue" target="_blank" rel="noopener">email us</a>.</li>
           <li><b>Privacy request or delete my data:</b> use "Delete my account" in your account panel, or <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support%40nursevault.co.ke&su=Privacy%20request" target="_blank" rel="noopener">email us</a>.</li>
           <li><b>Content or copyright concern:</b> <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support%40nursevault.co.ke&su=NurseVault%20%E2%80%94%20Content%20concern" target="_blank" rel="noopener">email us</a> with the details and we will review it promptly.</li>
-          <li><b>Quick answers:</b> many questions are covered in our <a href="#" onclick="event.preventDefault();closeLegal();goToSection('faq')">Frequently asked questions</a>.</li>
+          <li><b>Quick answers:</b> many questions are covered in our <a href="#" data-on-click="event.preventDefault();closeLegal();goToSection('faq')">Frequently asked questions</a>.</li>
         </ul>
         <p class="legal-note"><b>Reply time:</b> we usually reply within one to two working days. Messages sent on weekends and public holidays may take a little longer. We will never ask for your password, your card details or your M-Pesa PIN.</p>
       </div>
     </div>
-    <div class="legal-close"><button class="dl-btn" onclick="closeLegal()">Close</button></div>
+    <div class="legal-close"><button class="dl-btn" data-on-click="closeLegal()">Close</button></div>
   </div>
 </div>
 
 <div id="account-modal" role="dialog" aria-modal="true" aria-label="NurseVault account" aria-hidden="true" tabindex="-1"
-     onclick="if(event.target===this)closeAccountModal()" onkeydown="accountModalKeydown(event)">
+     data-on-click="if(event.target===this)closeAccountModal()" data-on-keydown="accountModalKeydown(event)">
   <div class="modal-card account-modal-card">
     <div class="account-modal-top">
       <div class="account-brand">
@@ -915,7 +906,7 @@
           <span class="account-brand-caption">YOUR STUDY SPACE</span>
         </span>
       </div>
-      <button type="button" class="account-close" aria-label="Close account window" onclick="closeAccountModal()">×</button>
+      <button type="button" class="account-close" aria-label="Close account window" data-on-click="closeAccountModal()">×</button>
     </div>
     <div class="account-intro">
       <p class="account-eyebrow" id="accountDialogEyebrow">ACCOUNT ACCESS</p>
@@ -925,31 +916,31 @@
     <div id="accountLoggedOutView">
       <div class="social-auth" id="socialAuthBlock">
         <div id="googleSignInBtn" class="google-btn-wrap" aria-label="Continue with Google"></div>
-        <button type="button" class="social-btn apple" id="appleSignInBtn" onclick="startAppleSignIn()">
+        <button type="button" class="social-btn apple" id="appleSignInBtn" data-on-click="startAppleSignIn()">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.365 1.43c0 1.14-.42 2.2-1.18 3.02-.8.86-2.12 1.52-3.24 1.43-.1-1.1.43-2.28 1.15-3.06.8-.88 2.2-1.52 3.27-1.39zM20.7 17.4c-.55 1.26-.82 1.82-1.53 2.94-.99 1.55-2.38 3.48-4.1 3.5-1.53.02-1.93-.99-4.02-.98-2.1.01-2.53 1-4.06.98-1.72-.02-3.04-1.76-4.03-3.3C1.2 17.4.2 13.55 1.95 10.9c1.12-1.7 2.9-2.7 4.55-2.7 1.7 0 2.77 1 4.18 1 1.37 0 2.2-1 4.2-1 1.5 0 3.1.82 4.22 2.24-3.7 2.02-3.1 7.28.6 9.0z"/></svg>
           Continue with Apple
         </button>
       </div>
       <div class="account-divider">or continue with email</div>
       <div class="account-tabs" role="tablist" aria-label="Account access">
-        <button type="button" class="account-tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="loginForm" tabindex="0" onclick="switchAccountTab('login')" onkeydown="accountTabKeydown(event,'login')">Log in</button>
-        <button type="button" class="account-tab" id="tabSignup" role="tab" aria-selected="false" aria-controls="signupForm" tabindex="-1" onclick="switchAccountTab('signup')" onkeydown="accountTabKeydown(event,'signup')">Create account</button>
+        <button type="button" class="account-tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="loginForm" tabindex="0" data-on-click="switchAccountTab('login')" data-on-keydown="accountTabKeydown(event,'login')">Log in</button>
+        <button type="button" class="account-tab" id="tabSignup" role="tab" aria-selected="false" aria-controls="signupForm" tabindex="-1" data-on-click="switchAccountTab('signup')" data-on-keydown="accountTabKeydown(event,'signup')">Create account</button>
       </div>
-      <form class="account-form active" id="loginForm" role="tabpanel" aria-labelledby="tabLogin" onsubmit="event.preventDefault(); doLogin();">
+      <form class="account-form active" id="loginForm" role="tabpanel" aria-labelledby="tabLogin" data-on-submit="event.preventDefault(); doLogin();">
         <label class="account-field" for="loginEmail">Email address
           <input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email" />
         </label>
         <div class="account-field"><label for="loginPassword">Password</label>
           <span class="account-password-wrap">
             <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password" />
-            <button type="button" class="account-password-toggle" aria-label="Show password" aria-pressed="false" onclick="toggleAccountPassword('loginPassword',this)">Show</button>
+            <button type="button" class="account-password-toggle" aria-label="Show password" aria-pressed="false" data-on-click="toggleAccountPassword('loginPassword',this)">Show</button>
           </span>
         </div>
-        <div class="account-forgot-row"><button type="button" class="forgot-link" onclick="switchAccountTab('forgot')">Forgot password?</button></div>
+        <div class="account-forgot-row"><button type="button" class="forgot-link" data-on-click="switchAccountTab('forgot')">Forgot password?</button></div>
         <p class="account-error" id="loginError" role="alert" aria-live="polite"></p>
         <button class="btn-solid" type="submit" id="loginSubmitBtn">Log In</button>
       </form>
-      <form class="account-form" id="signupForm" role="tabpanel" aria-labelledby="tabSignup" onsubmit="event.preventDefault(); doSignup();">
+      <form class="account-form" id="signupForm" role="tabpanel" aria-labelledby="tabSignup" data-on-submit="event.preventDefault(); doSignup();">
         <label class="account-field" for="signupName">Your name
           <input type="text" id="signupName" placeholder="e.g. Ronald Otieno" required maxlength="60" autocomplete="name" />
         </label>
@@ -959,15 +950,15 @@
         <div class="account-field"><label for="signupPassword">Create a password</label>
           <span class="account-password-wrap">
             <input type="password" id="signupPassword" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password" />
-            <button type="button" class="account-password-toggle" aria-label="Show password" aria-pressed="false" onclick="toggleAccountPassword('signupPassword',this)">Show</button>
+            <button type="button" class="account-password-toggle" aria-label="Show password" aria-pressed="false" data-on-click="toggleAccountPassword('signupPassword',this)">Show</button>
           </span>
         </div>
         <p class="account-hint">Use at least 8 characters. You can also sign up with Google or Apple above.</p>
         <p class="account-error" id="signupError" role="alert" aria-live="polite"></p>
         <button class="btn-solid" type="submit" id="signupSubmitBtn">Create Account</button>
-        <p class="account-legal-note">Please review our <a href="#" onclick="event.preventDefault();closeAccountModal(false);openLegal('terms')">Terms of Service</a> and <a href="#" onclick="event.preventDefault();closeAccountModal(false);openLegal('privacy')">Privacy Policy</a>.</p>
+        <p class="account-legal-note">Please review our <a href="#" data-on-click="event.preventDefault();closeAccountModal(false);openLegal('terms')">Terms of Service</a> and <a href="#" data-on-click="event.preventDefault();closeAccountModal(false);openLegal('privacy')">Privacy Policy</a>.</p>
       </form>
-      <form class="account-form" id="forgotForm" onsubmit="event.preventDefault(); doForgotPassword();">
+      <form class="account-form" id="forgotForm" data-on-submit="event.preventDefault(); doForgotPassword();">
         <p class="account-hint">Enter the email on your account. If it exists, we’ll send a reset link.</p>
         <label class="account-field" for="forgotEmail">Email address
           <input type="email" id="forgotEmail" placeholder="you@example.com" required autocomplete="email" />
@@ -975,25 +966,25 @@
         <p class="account-error" id="forgotError" role="alert" aria-live="polite"></p>
         <p class="account-hint" id="forgotSuccess" style="display:none;color:var(--green-dark);font-weight:600;"></p>
         <button class="btn-solid" type="submit" id="forgotSubmitBtn">Send reset link</button>
-        <button type="button" class="forgot-link" onclick="switchAccountTab('login')">← Back to log in</button>
+        <button type="button" class="forgot-link" data-on-click="switchAccountTab('login')">← Back to log in</button>
       </form>
-      <form class="account-form" id="resetForm" onsubmit="event.preventDefault(); doResetPassword();">
+      <form class="account-form" id="resetForm" data-on-submit="event.preventDefault(); doResetPassword();">
         <p class="account-hint">Choose a new password (at least 8 characters).</p>
         <div class="account-field"><label for="resetPassword">New password</label>
           <span class="account-password-wrap">
             <input type="password" id="resetPassword" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password" />
-            <button type="button" class="account-password-toggle" aria-label="Show password" aria-pressed="false" onclick="toggleAccountPassword('resetPassword',this)">Show</button>
+            <button type="button" class="account-password-toggle" aria-label="Show password" aria-pressed="false" data-on-click="toggleAccountPassword('resetPassword',this)">Show</button>
           </span>
         </div>
         <div class="account-field"><label for="resetPassword2">Confirm new password</label>
           <span class="account-password-wrap">
             <input type="password" id="resetPassword2" placeholder="Enter it again" required minlength="8" autocomplete="new-password" />
-            <button type="button" class="account-password-toggle" aria-label="Show password" aria-pressed="false" onclick="toggleAccountPassword('resetPassword2',this)">Show</button>
+            <button type="button" class="account-password-toggle" aria-label="Show password" aria-pressed="false" data-on-click="toggleAccountPassword('resetPassword2',this)">Show</button>
           </span>
         </div>
         <p class="account-error" id="resetError" role="alert" aria-live="polite"></p>
         <button class="btn-solid" type="submit" id="resetSubmitBtn">Update password</button>
-        <button type="button" class="forgot-link" onclick="switchAccountTab('login')">← Back to log in</button>
+        <button type="button" class="forgot-link" data-on-click="switchAccountTab('login')">← Back to log in</button>
       </form>
       <p class="account-device-note"><span aria-hidden="true">✦</span><span>NCK Prep practice progress is currently saved on this device.</span></p>
     </div>
@@ -1002,7 +993,7 @@
         <div class="dash-welcome">
           <p class="dash-hello" id="dashGreeting">Welcome back</p>
           <p class="dash-email" id="accountEmailLine"></p>
-          <form class="dash-name-row" onsubmit="event.preventDefault(); saveProfileName();">
+          <form class="dash-name-row" data-on-submit="event.preventDefault(); saveProfileName();">
             <label for="accountNameInput">Your name</label>
             <input type="text" id="accountNameInput" maxlength="60" autocomplete="name" placeholder="e.g. Ronald Otieno" />
             <button type="submit" id="accountNameBtn">Save</button>
@@ -1012,7 +1003,7 @@
           <p id="accountSyncLine" style="margin:8px 0 0;font-size:.75rem;color:var(--ink-50);"></p>
           <p id="accountVerifyNotice" style="display:none;margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#FFF6DD;color:#6B4E00;font-size:.82rem;line-height:1.45;">
             Please confirm your email — we sent you a link. It unlocks your free daily questions and subscriptions.
-            <button type="button" id="resendVerifyBtn" onclick="resendVerification()" style="margin-left:6px;background:none;border:0;padding:0;color:#173F35;font-weight:700;text-decoration:underline;cursor:pointer;">Resend link</button>
+            <button type="button" id="resendVerifyBtn" data-on-click="resendVerification()" style="margin-left:6px;background:none;border:0;padding:0;color:#173F35;font-weight:700;text-decoration:underline;cursor:pointer;">Resend link</button>
           </p>
         </div>
 
@@ -1020,7 +1011,7 @@
           <p class="dash-kicker">Continue studying</p>
           <h3 id="dashContinueTitle">Pick up where you left off</h3>
           <p id="dashContinueDesc">Browse drug cards, NCK Prep, or OSCE when you are ready.</p>
-          <button type="button" class="btn-solid dash-cta nck-run-cta" id="dashContinueBtn" onclick="dashContinueStudy()">Continue</button>
+          <button type="button" class="btn-solid dash-cta nck-run-cta" id="dashContinueBtn" data-on-click="dashContinueStudy()">Continue</button>
         </div>
 
         <div class="dash-stats" id="dashStats">
@@ -1033,11 +1024,11 @@
           <p class="dash-kicker" style="margin:0 0 8px">Email reminders</p>
           <p style="margin:0 0 10px;font-size:.82rem;color:var(--ink-70);line-height:1.45">We can email you about study progress, exam dates you saved, and subscription renewals. Confirm your email first.</p>
           <label style="display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;font-size:.88rem;cursor:pointer">
-            <input type="checkbox" id="prefMailStudy" checked onchange="saveEmailPrefs()" style="margin-top:3px">
+            <input type="checkbox" id="prefMailStudy" checked data-on-change="saveEmailPrefs()" style="margin-top:3px">
             <span><b>Study &amp; motivation</b><br><span style="color:var(--ink-70);font-size:.8rem">Progress nudges and exam-date reminders</span></span>
           </label>
           <label style="display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;font-size:.88rem;cursor:pointer">
-            <input type="checkbox" id="prefMailSub" checked onchange="saveEmailPrefs()" style="margin-top:3px">
+            <input type="checkbox" id="prefMailSub" checked data-on-change="saveEmailPrefs()" style="margin-top:3px">
             <span><b>Subscription expiry</b><br><span style="color:var(--ink-70);font-size:.8rem">Reminders when a few days remain</span></span>
           </label>
           <p id="emailPrefsStatus" style="margin:6px 0 0;font-size:.75rem;color:var(--ink-50)"></p>
@@ -1046,23 +1037,23 @@
         <div>
           <span class="dc-section-label" style="margin-top:0">Quick actions</span>
           <div class="dash-actions">
-            <button type="button" class="dash-action" style="--da:var(--coral)" onclick="closeAccountModal();location.hash='#/drug-cards'">
+            <button type="button" class="dash-action" style="--da:var(--coral)" data-on-click="closeAccountModal();location.hash='#/drug-cards'">
               <span class="da-ic" aria-hidden="true">🃏</span>
               <span><span class="da-t">Drug cards</span><span class="da-s">By body system</span></span>
             </button>
-            <button type="button" class="dash-action" style="--da:#20315C" onclick="closeAccountModal();location.hash='#/nck-prep'">
+            <button type="button" class="dash-action" style="--da:#20315C" data-on-click="closeAccountModal();location.hash='#/nck-prep'">
               <span class="da-ic" aria-hidden="true">📚</span>
               <span><span class="da-t">NCK Prep</span><span class="da-s">Practice &amp; progress</span></span>
             </button>
-            <button type="button" class="dash-action" style="--da:var(--blue)" onclick="closeAccountModal();location.hash='#/osce'">
+            <button type="button" class="dash-action" style="--da:var(--blue)" data-on-click="closeAccountModal();location.hash='#/osce'">
               <span class="da-ic" aria-hidden="true">✅</span>
               <span><span class="da-t">OSCE</span><span class="da-s">Checklists</span></span>
             </button>
-            <button type="button" class="dash-action" style="--da:var(--gold)" onclick="closeAccountModal();location.hash='#/tools'">
+            <button type="button" class="dash-action" style="--da:var(--gold)" data-on-click="closeAccountModal();location.hash='#/tools'">
               <span class="da-ic" aria-hidden="true">🛠️</span>
               <span><span class="da-t">Ward tools</span><span class="da-s">Calculators &amp; aids</span></span>
             </button>
-            <button type="button" class="dash-action" style="--da:var(--purple)" onclick="closeAccountModal();location.hash='#/careplan'">
+            <button type="button" class="dash-action" style="--da:var(--purple)" data-on-click="closeAccountModal();location.hash='#/careplan'">
               <span class="da-ic" style="--da:var(--purple)">📋</span>
               <span><span class="da-t">Care plans</span><span class="da-s">ADPIE builder & templates</span></span>
             </button>
@@ -1076,12 +1067,12 @@
         </div>
 
         <div class="dash-foot">
-          <button type="button" class="btn-solid nck-run-cta" onclick="closeAccountModal();goToSection('subscribe')">Subscribe</button>
-          <button type="button" class="btn-ghost" onclick="closeAccountModal()">Close</button>
-          <button type="button" class="btn-ghost nck-run-leave" onclick="doLogout()">Log out</button>
+          <button type="button" class="btn-solid nck-run-cta" data-on-click="closeAccountModal();goToSection('subscribe')">Subscribe</button>
+          <button type="button" class="btn-ghost" data-on-click="closeAccountModal()">Close</button>
+          <button type="button" class="btn-ghost nck-run-leave" data-on-click="doLogout()">Log out</button>
         </div>
         <div id="accountDeleteWrap" style="margin-top:14px;text-align:center;">
-          <button type="button" id="showDeleteBtn" onclick="toggleDeletePanel(true)" style="background:none;border:0;color:#8A5A52;font-size:.78rem;text-decoration:underline;cursor:pointer;">Delete my account</button>
+          <button type="button" id="showDeleteBtn" data-on-click="toggleDeletePanel(true)" style="background:none;border:0;color:#8A5A52;font-size:.78rem;text-decoration:underline;cursor:pointer;">Delete my account</button>
           <div id="accountDeletePanel" style="display:none;text-align:left;margin-top:10px;padding:14px;border:1px solid #E6C7C2;border-radius:10px;background:#FFF7F6;">
             <p style="margin:0 0 8px;font-weight:700;color:#8A1C12;font-size:.9rem;">Delete your account?</p>
             <p style="margin:0 0 10px;font-size:.8rem;line-height:1.5;color:#5b4540;">This permanently removes your account from our servers. It cannot be undone.
@@ -1093,8 +1084,8 @@
               <input type="email" id="deleteConfirmEmail" autocomplete="off" style="width:100%;box-sizing:border-box;margin:4px 0 8px;padding:10px;border:1px solid #D8C4C0;border-radius:8px;"></div>
             <p id="deleteErr" style="display:none;margin:0 0 8px;color:#8A1C12;font-size:.8rem;"></p>
             <div style="display:flex;gap:8px;">
-              <button type="button" id="confirmDeleteBtn" onclick="confirmDeleteAccount()" style="flex:1;padding:10px;border:0;border-radius:8px;background:#B3261E;color:#fff;font-weight:700;cursor:pointer;">Delete permanently</button>
-              <button type="button" onclick="toggleDeletePanel(false)" style="flex:1;padding:10px;border:1px solid #D8C4C0;border-radius:8px;background:#fff;cursor:pointer;">Cancel</button>
+              <button type="button" id="confirmDeleteBtn" data-on-click="confirmDeleteAccount()" style="flex:1;padding:10px;border:0;border-radius:8px;background:#B3261E;color:#fff;font-weight:700;cursor:pointer;">Delete permanently</button>
+              <button type="button" data-on-click="toggleDeletePanel(false)" style="flex:1;padding:10px;border:1px solid #D8C4C0;border-radius:8px;background:#fff;cursor:pointer;">Cancel</button>
             </div>
           </div>
         </div>
@@ -1104,19 +1095,19 @@
 </div>
 
 <script src="https://js.paystack.co/v2/inline.js"></script>
-<script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleSignIn()"></script>
-<script type="text/javascript" src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js" async defer onload="initAppleSignIn()"></script>
-<script src="app.js?v=d3d9d158"></script>
+<script src="https://accounts.google.com/gsi/client" async defer data-on-load="initGoogleSignIn()"></script>
+<script type="text/javascript" src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js" async defer data-on-load="initAppleSignIn()"></script>
+<script src="app.js?v=5938ef70"></script>
 
-<div id="preview-modal" onclick="if(event.target===this)closePreview()">
-  <div class="preview-card" role="dialog" aria-modal="true" aria-labelledby="previewTitle" onclick="event.stopPropagation()">
+<div id="preview-modal" data-on-click="if(event.target===this)closePreview()">
+  <div class="preview-card" role="dialog" aria-modal="true" aria-labelledby="previewTitle" data-on-click="event.stopPropagation()">
     <h3 id="previewTitle">Sample</h3>
     <p class="pv-sub" id="previewSub"></p>
     <div id="previewBody"></div>
     <p class="pv-note" id="previewNote">This is a free sample so you can see the style before you buy. Full decks unlock after payment.</p>
     <div class="pv-actions">
       <button type="button" class="btn-solid" id="previewPrimaryBtn">Add to cart</button>
-      <button type="button" class="btn-ghost" onclick="closePreview()">Close</button>
+      <button type="button" class="btn-ghost" data-on-click="closePreview()">Close</button>
     </div>
   </div>
 </div>
@@ -1125,14 +1116,14 @@
   <p>Install NurseVault on your phone for quick access to study materials and NCK Prep.</p>
   <div class="pwa-actions">
     <button type="button" class="pwa-yes" id="pwaInstallBtn">Install</button>
-    <button type="button" class="pwa-no" onclick="dismissPwaBanner()">Not now</button>
+    <button type="button" class="pwa-no" data-on-click="dismissPwaBanner()">Not now</button>
   </div>
 </div>
 
 <div id="toast-stack" aria-live="polite" aria-relevant="additions"></div>
 
-<div id="search-modal" role="dialog" aria-modal="true" aria-label="Search" onclick="if(event.target===this)closeSearch()">
-  <div class="search-card" onclick="event.stopPropagation()">
+<div id="search-modal" role="dialog" aria-modal="true" aria-label="Search" data-on-click="if(event.target===this)closeSearch()">
+  <div class="search-card" data-on-click="event.stopPropagation()">
     <div class="pop-head">
       <div class="account-modal-top">
         <div class="account-brand">
@@ -1142,7 +1133,7 @@
           <span class="account-brand-caption">YOUR STUDY SPACE</span>
         </span>
       </div>
-        <button type="button" class="pop-close" aria-label="Close search" onclick="closeSearch()">×</button>
+        <button type="button" class="pop-close" aria-label="Close search" data-on-click="closeSearch()">×</button>
       </div>
       <div class="account-intro">
         <p class="account-eyebrow">SEARCH</p>
@@ -1151,7 +1142,7 @@
     </div>
     <div class="search-input-row">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="searchInput" type="search" placeholder="Search drug cards, topics, NCK…" aria-label="Search" autocomplete="off" oninput="runSearch(this.value)" />
+      <input id="searchInput" type="search" placeholder="Search drug cards, topics, NCK…" aria-label="Search" autocomplete="off" data-on-input="runSearch(this.value)" />
     </div>
     <div class="search-results" id="searchResults">
       <div class="search-empty">Type to search resources and NCK topics</div>
@@ -1177,67 +1168,20 @@
     <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
     Tools
   </a>
-  <button type="button" data-mn="cart" onclick="toggleCart()">
+  <button type="button" data-mn="cart" data-on-click="toggleCart()">
     <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
     Cart
     <span class="mn-badge" id="mn-cart-count">0</span>
   </button>
-  <button type="button" data-mn="account" onclick="openAccountModal()">
+  <button type="button" data-mn="account" data-on-click="openAccountModal()">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4-5 8-5s6.5 1.5 8 5"/></svg>
     Account
   </button>
 </nav>
 
-<script>
-  // Greets people who come back to the site after being away for a while (30+ minutes),
-  // styled for the time of day. Add ?welcome=1 to the address to preview it any time.
-  function dismissWelcome(){
-    var b = document.getElementById('welcome-back');
-    if (b) b.classList.remove('show');
-  }
-  (function(){
-    var AWAY_MS = 30 * 60 * 1000;
-    var preview = /[?&]welcome=1/.test(location.search);
-    var now = Date.now(), last = 0;
-    try {
-      last = Number(localStorage.getItem('nv-last-seen') || localStorage.getItem('nv-last-visit') || 0);
-      localStorage.setItem('nv-last-seen', String(now));
-    } catch(e){ if (!preview) return; }
-    // Keep "last seen" fresh while they browse, so leaving and coming back is measured correctly.
-    function touch(){ try { localStorage.setItem('nv-last-seen', String(Date.now())); } catch(e){} }
-    document.addEventListener('visibilitychange', touch);
-    window.addEventListener('pagehide', touch);
-    setInterval(touch, 60000);
-    if (!preview && (!last || now - last < AWAY_MS)) return;
-    var h = new Date().getHours();
-    var tone = (h < 5 || h >= 21) ? 'night' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
-    var head = { morning:'Good morning', afternoon:'Good afternoon', evening:'Good evening', night: h < 5 ? 'Studying late?' : 'Good evening' }[tone];
-    try {
-      if (typeof nvDisplayName === 'function') {
-        var nm = nvDisplayName();
-        if (nm) head = head + ', ' + nm;
-      }
-    } catch (e) {}
-    var sub = { morning:'A fresh start. Pick up where you left off.', afternoon:'Keep the momentum going with a few more questions.',
-                evening:'Wind down with a quick revision session.', night:'Welcome back to NurseVault. One more topic before bed?' }[tone];
-    var days = last ? Math.floor((now - last) / 86400000) : 0;
-    if (days >= 2) sub = 'It has been ' + days + ' days. Pick up where you left off.';
-    var icons = {
-      morning:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-      afternoon:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-      evening:'<path d="M17 18a5 5 0 00-10 0"/><path d="M12 9V2M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/>',
-      night:'<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>' };
-    var b = document.getElementById('welcome-back');
-    if (!b) return;
-    b.setAttribute('data-tone', tone);
-    document.getElementById('wbIcon').innerHTML = '<svg viewBox="0 0 24 24">' + icons[tone] + '</svg>';
-    document.getElementById('wbHead').textContent = head;
-    document.getElementById('wbText').textContent = sub;
-    b.classList.add('show');
-  })();
-</script>
+<script src="nv-welcome.js?v=3845883a"></script>
 <dialog id="notify-modal" aria-labelledby="nfTitle">
-  <form onsubmit="submitNotify(event)" novalidate>
+  <form data-on-submit="submitNotify(event)" novalidate>
     <h3 id="nfTitle">Get notified</h3>
     <p class="nf-sub">Enter your email and we'll send you one message when this is ready.</p>
     <input type="text" id="nfHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;">
@@ -1245,90 +1189,15 @@
     <input type="email" id="nfEmail" autocomplete="email" placeholder="you@example.com" required>
     <p id="nfMsg" role="status"></p>
     <div class="nf-actions">
-      <button type="button" class="nf-cancel" onclick="document.getElementById('notify-modal').close()">Close</button>
+      <button type="button" class="nf-cancel" data-on-click="document.getElementById('notify-modal').close()">Close</button>
       <button type="submit" id="nfSubmit" class="wb-go">Notify me</button>
     </div>
     <p class="nf-fine">We use your email only to tell you about this item. No spam.</p>
   </form>
 </dialog>
-<script>
-  function setNf(t, bad){ var m=document.getElementById('nfMsg'); m.textContent=t; m.style.color = bad ? 'var(--coral)' : 'var(--green-dark)'; }
-  function openNotify(id, name){
-    var d = document.getElementById('notify-modal');
-    d.dataset.item = id; d.dataset.name = decodeURIComponent(name || '');
-    document.getElementById('nfTitle').textContent = 'Get notified: ' + d.dataset.name;
-    document.getElementById('nfEmail').value = (typeof sessionInfo !== 'undefined' && sessionInfo.email) || '';
-    document.getElementById('nfSubmit').disabled = false;
-    setNf('');
-    d.showModal();
-  }
-  async function submitNotify(e){
-    e.preventDefault();
-    var d = document.getElementById('notify-modal'), btn = document.getElementById('nfSubmit');
-    var email = document.getElementById('nfEmail').value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setNf('Please enter a valid email address.', true); return; }
-    btn.disabled = true; setNf('Saving...');
-    try {
-      var r = await fetch(AUTH_URL + '/notify', { method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ email: email, itemId: d.dataset.item, itemName: d.dataset.name, website: document.getElementById('nfHp').value }), credentials: 'include' });
-      var j = await r.json().catch(function(){ return {}; });
-      if (r.ok && j.ok) { setNf("Done. We'll email you once when it's ready."); setTimeout(function(){ d.close(); }, 1800); }
-      else { setNf(j.error || 'Something went wrong. Please try again.', true); btn.disabled = false; }
-    } catch(err) { setNf('Could not connect. Please check your internet and try again.', true); btn.disabled = false; }
-  }
-</script>
-<script>
-  // Swaps the emoji icons in the NCK Prep area for line icons that match the rest of the site.
-  (function(){
-    var P = {
-      '\uD83D\uDD01':'<path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/>',
-      '\uD83E\uDDED':'<circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
-      '\uD83C\uDFAF':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
-      '\u23F1':'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
-      '\uD83D\uDCA1':'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 00-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0012 2z"/>',
-      '\uD83D\uDCC5':'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
-      '\uD83D\uDCDA':'<path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/>',
-      '\u2705':'<path d="M20 6L9 17l-5-5"/>'
-    };
-    var busy = false;
-    function run(){
-      if (busy) return; busy = true;
-      document.querySelectorAll('.nck-banner-ic,.nck-stat-ic,.nck-empty-ic').forEach(function(el){
-        if (el.querySelector('svg')) return;
-        var k = (el.textContent || '').replace(/\uFE0F/g, '').trim();
-        if (P[k]) el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + P[k] + '</svg>';
-      });
-      busy = false;
-    }
-    new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
-    run();
-  })();
-</script>
-<script src="tools.js?v=2d8d92f7"></script>
-<script>
-/* Preview-safe hash links: in embedded previews (srcdoc/sandboxed frames) a plain
-   <a href="#/..."> resolves against the parent page and reloads it inside the frame.
-   This only activates when the page's base URL differs from its own address, so it
-   does nothing on the live site. */
-(function(){
-  try {
-    if (document.baseURI.split('#')[0] === location.href.split('#')[0]) return;
-    document.addEventListener('click', function(e){
-      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
-      if (!a) return;
-      var h = a.getAttribute('href');
-      e.preventDefault();
-      if (h.length > 1 && h.charAt(1) !== '/') {
-        var el = document.getElementById(h.slice(1));
-        if (location.hash !== h) location.hash = h;
-        if (el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
-      } else if (location.hash !== h) {
-        location.hash = h;
-      }
-    });
-  } catch (e) {}
-})();
-</script>
+<script src="nv-notify.js?v=9808402b"></script>
+<script src="nv-icons.js?v=6e588351"></script>
+<script src="tools.js?v=afe877a0"></script>
+<script src="nv-preview.js?v=69e6dec3"></script>
 </body>
 </html>
