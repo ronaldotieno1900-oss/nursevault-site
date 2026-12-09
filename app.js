@@ -785,15 +785,27 @@ function nvTestModeMismatch(order){
   window.addEventListener("load",function(){setTimeout(check,1500)});
 })();
 
-/* Tells "server unreachable" apart from "server reachable but the browser refuses its answer".
-   A no-cors GET needs no CORS permission, so it succeeds whenever the host answers at all. */
+/* Pinpoints why the question-bank request fails. A "Failed to fetch" can mean: host unreachable, this site's
+   origin refused (ALLOWED_ORIGINS), the login header refused (old Worker), or a crash on /catalog itself.
+   Each step uses a request that only needs the permission it is testing. */
 function nvProbeNckHost(){
   try{
-    var base=String(NCK_BANK_API_URL).replace(/\/$/,"");
-    fetch(base+"/health",{mode:"no-cors",cache:"no-store"}).then(function(){
-      NCK.bankError+=" PROBE: the server IS reachable, so the browser is refusing its answer. Check ALLOWED_ORIGINS on the NCK Worker (it must list https://nursevault.co.ke), or whether the Worker is crashing (Cloudflare, Workers logs).";
+    var base=String(NCK_BANK_API_URL).replace(/\/$/,""),h=base+"/health";
+    var note=function(t){NCK.bankError+=" "+t;};
+    fetch(h,{mode:"no-cors",cache:"no-store"}).then(function(){
+      note("PROBE 1: the server IS reachable.");
+      return fetch(h,{mode:"cors",cache:"no-store"}).then(function(){
+        note("PROBE 2: it accepts requests from this site.");return true;
+      },function(){
+        note("PROBE 2 FAILED: the Worker refuses this site's address ("+location.origin+"). Fix: set ALLOWED_ORIGINS on the NCK Worker to https://nursevault.co.ke,https://www.nursevault.co.ke (no spaces, no trailing slash), or deploy the latest nursevault-nck.txt.");return false;});
+    }).then(function(ok){
+      if(ok!==true)return;
+      return fetch(h,{mode:"cors",cache:"no-store",headers:{"X-NV-Session":"probe"}}).then(function(){
+        note("PROBE 3: the Worker accepts the login header too, so the failure is on /catalog itself. The Worker is probably crashing there: open it in Cloudflare, Logs, and look at the error.");
+      },function(){
+        note("PROBE 3 FAILED: the Worker refuses the X-NV-Session login header. The deployed NCK Worker is an old version. Fix: deploy the latest nursevault-nck.txt.");});
     }).catch(function(){
-      NCK.bankError+=" PROBE: the server is NOT reachable at all. Check that nck.nursevault.co.ke is attached to the NCK Worker (Settings, Domains and Routes) and that the Worker is deployed.";
+      note("PROBE: the server is NOT reachable at all. Check that nck.nursevault.co.ke is attached to the NCK Worker (Settings, Domains and Routes) and that the Worker is deployed.");
     }).then(function(){try{nckRefresh()}catch(e){}});
   }catch(e){}
 }
