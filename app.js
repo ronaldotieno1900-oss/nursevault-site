@@ -761,8 +761,8 @@ function nvTestModeMismatch(order){
     if(clientTest===serverTest)return false;
     var shown=order&&order.chargeKES!=null?order.chargeKES:"?";
     var msg=clientTest
-      ?"Checkout stopped: the shop is in TEST MODE (KES 1) but the payment server would charge KES "+shown+". Set TEST_MODE to true on the Worker and deploy it, then try again."
-      :"Checkout stopped: the payment server is still in TEST MODE and would charge KES "+shown+" instead of the real price. Set TEST_MODE to false on the Worker, then try again.";
+      ?"Checkout stopped: the shop is in TEST MODE (KES 1) but the payment server would charge KES "+shown+". Deploy the latest Worker file and make sure that Worker has no GO_LIVE variable set to true, then try again."
+      :"Checkout stopped: the payment server is still in TEST MODE and would charge KES "+shown+" instead of the real price. Add the variable GO_LIVE with the value true on that Worker, then try again.";
     console.error("[NurseVault] "+msg);
     showToast(msg,"err");nvModeBanner(msg);
     var pb=document.getElementById("pay-btn");if(pb){pb.disabled=false;pb.textContent="Complete payment";}
@@ -778,7 +778,7 @@ function nvTestModeMismatch(order){
       fetch(String(s[1]).replace(/\/$/,"")+"/health",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
         if(d&&typeof d.testMode==="boolean"&&d.testMode!==!!TEST_MODE)bad.push(s[0]+(d.testMode?" is in TEST MODE":" is charging REAL prices"));
       }).catch(function(){}).then(function(){
-        if(--pending===0&&bad.length)nvModeBanner("Payment setup mismatch: the shop is "+(TEST_MODE?"in TEST MODE (KES 1)":"LIVE (real prices)")+" but the "+bad.join(" and the ")+". Fix TEST_MODE on that Worker before taking payments.");
+        if(--pending===0&&bad.length)nvModeBanner("Payment setup mismatch: the shop is "+(TEST_MODE?"in TEST MODE (KES 1)":"LIVE (real prices)")+" but the "+bad.join(" and the ")+". Fix the GO_LIVE variable on that Worker (test mode needs it absent, live needs GO_LIVE=true) before taking payments.");
       });
     });
   }
