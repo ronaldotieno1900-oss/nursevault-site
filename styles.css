@@ -6,7 +6,7 @@
 :root{--hdr-a:#0d3026;--hdr-b:#123e31;--hdr-c:#1a5941;--side-a:#0d3026;--side-b:#18513b;--foot-a:#0d3026;--foot-b:#164634;--hero-a:#12392f;--hero-b:#205b47;--hero-c:#32775b;--act-a:#174a38;--act-b:#1e6248;--bgphoto-op:.14;--bgphoto-sat:.78}
 :root[data-theme=dark]{--paper:#080d0b;--paper-alt:#0e1511;--surface:#111a15;--brand-deep:#040807;--line:#1d2922;--line-strong:#2c3c33;--thumb-shadow:rgba(0,0,0,.65);--fan-shadow:rgba(0,0,0,.7);--hdr-a:#050b08;--hdr-b:#08130f;--hdr-c:#0d2018;--side-a:#050b08;--side-b:#0c1e17;--foot-a:#050b08;--foot-b:#091610;--hero-a:#0a1a14;--hero-b:#10281f;--hero-c:#173a2d;--act-a:#0f3326;--act-b:#154634;--bgphoto-op:.02;--bgphoto-sat:.5}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#080d0b;--paper-alt:#0e1511;--surface:#111a15;--brand-deep:#040807;--line:#1d2922;--line-strong:#2c3c33;--thumb-shadow:rgba(0,0,0,.65);--fan-shadow:rgba(0,0,0,.7);--hdr-a:#050b08;--hdr-b:#08130f;--hdr-c:#0d2018;--side-a:#050b08;--side-b:#0c1e17;--foot-a:#050b08;--foot-b:#091610;--hero-a:#0a1a14;--hero-b:#10281f;--hero-c:#173a2d;--act-a:#0f3326;--act-b:#154634;--bgphoto-op:.02;--bgphoto-sat:.5}}
-body:after{opacity:var(--bgphoto-op);filter:saturate(var(--bgphoto-sat))}
+body:after{opacity:var(--bgphoto-op)}
 header{background:linear-gradient(108deg,var(--hdr-a),var(--hdr-b) 60%,var(--hdr-c))}
 .side-nav-title{background:linear-gradient(105deg,var(--side-a),var(--side-b))}
 footer{background:linear-gradient(110deg,var(--foot-a),var(--foot-b))}
@@ -26,3 +26,15 @@ footer{background:linear-gradient(110deg,var(--foot-a),var(--foot-b))}
 :root[data-theme=dark] .fx-vai b{color:var(--gold)}
 :root[data-theme=dark] .wt-chip.active,:root[data-theme=dark] .wt-tab.active{background:linear-gradient(110deg,#18533d,#2d805c)!important;color:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fx-vai b{color:var(--gold)}:root:not([data-theme=light]) .wt-chip.active,:root:not([data-theme=light]) .wt-tab.active{background:linear-gradient(110deg,#18533d,#2d805c)!important;color:#fff}}
+
+/* ===================== performance: no live blur, no live filter =====================
+   Measured at 4x slower CPU: full-screen backdrop-filter blur made the Log in modal ~40% slower, and a CSS
+   filter on the fixed full-page photo slowed page changes and the theme switch. The photo is now pre-faded
+   into nursing-bg-soft.jpg (same 0.78 saturation baked in), and the blurred panels get a little more opacity
+   so text stays just as readable. */
+*,*::before,*::after,::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body:after{background-image:url(nursing-bg-soft.jpg);filter:none!important}
+#account-modal,#cart-overlay,#support-overlay,#search-modal{background:#0a1915c7}
+.nck-sticky-progress{background:color-mix(in srgb,var(--paper) 97%,transparent)}
+.cp-actions{background:color-mix(in srgb,var(--surface) 97%,transparent)}
+#products-grid .dc-sys-art:after{background:color-mix(in srgb,var(--surface) 90%,transparent)}

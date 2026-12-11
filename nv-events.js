@@ -208,8 +208,6 @@
     }
   }
 
-  var TYPES = ["click", "keydown", "change", "input", "submit", "toggle", "load", "error", "mousemove"];
-  var SELECTOR = TYPES.map(function (t) { return "[data-on-" + t + "]"; }).join(",");
 
   // ------------------------------------------------------------------ parser
   function readString(s, i) {
@@ -355,38 +353,35 @@
     if (state.prevent && ev && ev.cancelable) ev.preventDefault();
   }
 
-  // ------------------------------------------------------------------ wiring
-  var wired = typeof WeakMap === "function" ? new WeakMap() : null;
-  function wire(el) {
-    var done = wired.get(el) || {};
-    for (var t = 0; t < TYPES.length; t++) {
-      var type = TYPES[t];
-      if (done[type] || !el.hasAttribute("data-on-" + type)) continue;
-      done[type] = true;
-      el.addEventListener(type, (function (ty) { return function (ev) { runHandler(ty, el, ev); }; })(type));
-    }
-    wired.set(el, done);
+  // ------------------------------------------------------------------ wiring (nothing is scanned or observed)
+  // A capture listener on the document sees every event before it reaches its target (even el.click() called
+  // from code) and attaches the handler to the data-on-* elements on that event's path just in time. Nothing
+  // is scanned or wired while the page is built or re-rendered, so drawing a long list costs the same as with
+  // plain HTML. The handler still lives on the element itself, so stopPropagation and ordering behave as before.
+  var wired = new WeakMap();
+  function wire(el, type) {
+    var done = wired.get(el);
+    if (!done) { done = {}; wired.set(el, done); }
+    if (done[type]) return;
+    done[type] = true;
+    el.addEventListener(type, function (ev) { runHandler(type, el, ev); });
   }
-  function sweep(node) {
-    if (!node || node.nodeType !== 1) return;
-    if (node.matches(SELECTOR)) wire(node);
-    var found = node.querySelectorAll(SELECTOR);
-    for (var i = 0; i < found.length; i++) wire(found[i]);
-  }
-
-  var observer = new MutationObserver(function (muts) {
-    for (var i = 0; i < muts.length; i++) {
-      var m = muts[i];
-      if (m.type === "attributes") { wire(m.target); continue; }
-      for (var j = 0; j < m.addedNodes.length; j++) sweep(m.addedNodes[j]);
-    }
+  ["click", "keydown", "change", "input", "submit", "mousemove"].forEach(function (type) {
+    var attr = "data-on-" + type;
+    document.addEventListener(type, function (ev) {
+      for (var el = ev.target; el && el.nodeType === 1; el = el.parentElement) {
+        if (el.hasAttribute(attr)) wire(el, type);
+      }
+    }, true);
   });
-  observer.observe(document.documentElement, {
-    childList: true, subtree: true, attributes: true,
-    attributeFilter: TYPES.map(function (t) { return "data-on-" + t; })
+  // these events do not bubble, so run them straight from the capture phase
+  ["toggle", "load", "error"].forEach(function (type) {
+    var attr = "data-on-" + type;
+    document.addEventListener(type, function (ev) {
+      var el = ev.target;
+      if (el && el.nodeType === 1 && el.hasAttribute(attr)) runHandler(type, el, ev);
+    }, true);
   });
-  document.addEventListener("DOMContentLoaded", function () { sweep(document.documentElement); });
-  if (document.readyState !== "loading") sweep(document.documentElement);
 
   // exposed only so the handler syntax can be tested
   window.__nvParse = parse;
