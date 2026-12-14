@@ -1,3 +1,25 @@
 {
-  "items": []
+  "items": [
+    {
+      "tag": "Drug cards",
+      "title": "Cardiovascular packs are live",
+      "text": "Beta-blockers, ACE/ARBs, calcium channel blockers, and diuretics — buy only the class you need.",
+      "link": "#/drug-cards",
+      "until": "2027-03-31"
+    },
+    {
+      "tag": "OSCE",
+      "title": "Interactive OSCE checklists",
+      "text": "Free on-site checklists for vitals, assessments, and common ward stations.",
+      "link": "#/osce",
+      "until": "2027-06-30"
+    },
+    {
+      "tag": "NCK Prep",
+      "title": "Topic practice & mock exams",
+      "text": "KRCHN and BScN question banks with progress tracking. Open NCK Prep from the menu.",
+      "link": "#/nck-prep",
+      "until": "2027-06-30"
+    }
+  ]
 }
