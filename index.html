@@ -22,10 +22,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=80e8b601">
+<link rel="stylesheet" href="styles.css?v=2b853423">
 
 <script src="nv-boot.js?v=7c7c43a5"></script>
-  <script src="nv-events.js?v=93f44341"></script>
+  <script src="nv-events.js?v=da6dab21"></script>
 
 </head>
 <body>
@@ -607,7 +607,7 @@
           <div class="dl-name">Display mode</div>
           <div class="settings-sub">Currently: <span id="themeLabel2">Light</span></div>
         </div>
-        <button class="dl-btn" data-on-click="cycleTheme()">Change</button>
+        <div class="theme-seg" role="group" aria-label="Display mode"><button type="button" class="dl-btn" data-theme-opt="light" aria-pressed="false" data-on-click="setThemeMode('light')">Light</button><button type="button" class="dl-btn" data-theme-opt="dark" aria-pressed="false" data-on-click="setThemeMode('dark')">Dark</button><button type="button" class="dl-btn" data-theme-opt="system" aria-pressed="false" data-on-click="setThemeMode('system')">System</button></div>
       </div>
     </div>
 
@@ -1098,7 +1098,7 @@
 <script src="https://accounts.google.com/gsi/client" async defer data-on-load="initGoogleSignIn()"></script>
 <script type="text/javascript" src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js" async defer data-on-load="initAppleSignIn()"></script>
 <script src="nv-lazy-tools.js?v=086ac3e1"></script>
-<script src="app.js?v=00fcad0d"></script>
+<script src="app.js?v=c4c94cb5"></script>
 
 <div id="preview-modal" data-on-click="if(event.target===this)closePreview()">
   <div class="preview-card" role="dialog" aria-modal="true" aria-labelledby="previewTitle" data-on-click="event.stopPropagation()">

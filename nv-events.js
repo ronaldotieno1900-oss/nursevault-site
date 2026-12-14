@@ -60,6 +60,7 @@
       case "confirmDeleteAccount": return typeof confirmDeleteAccount !== "undefined" ? confirmDeleteAccount : undefined;
       case "continueStudying": return typeof continueStudying !== "undefined" ? continueStudying : undefined;
       case "cycleTheme": return typeof cycleTheme !== "undefined" ? cycleTheme : undefined;
+      case "setThemeMode": return typeof setThemeMode !== "undefined" ? setThemeMode : undefined;
       case "dashContinueStudy": return typeof dashContinueStudy !== "undefined" ? dashContinueStudy : undefined;
       case "dashContinueStudyFromPage": return typeof dashContinueStudyFromPage !== "undefined" ? dashContinueStudyFromPage : undefined;
       case "dcOnSubsToggle": return typeof dcOnSubsToggle !== "undefined" ? dcOnSubsToggle : undefined;
