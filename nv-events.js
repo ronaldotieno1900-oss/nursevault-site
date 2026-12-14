@@ -374,6 +374,25 @@
       }
     }, true);
   });
+
+  /* Accessibility: activate data-on-click with Enter/Space when the element is
+     focused and is not a native control that already handles those keys.
+     Real <button>/<a> still get a native click; this covers role="button" divs etc. */
+  document.addEventListener("keydown", function (ev) {
+    var key = ev.key;
+    if (key !== "Enter" && key !== " ") return;
+    var el = ev.target;
+    if (!el || el.nodeType !== 1) return;
+    if (!el.hasAttribute("data-on-click")) return;
+    var tag = (el.tagName || "").toLowerCase();
+    if (tag === "button" || tag === "a" || tag === "summary") return;
+    if (tag === "input" || tag === "textarea" || tag === "select" || tag === "option") return;
+    if (el.isContentEditable) return;
+    // Prefer an explicit data-on-keydown if present
+    if (el.hasAttribute("data-on-keydown")) return;
+    ev.preventDefault();
+    el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+  }, true);
   // these events do not bubble, so run them straight from the capture phase
   ["toggle", "load", "error"].forEach(function (type) {
     var attr = "data-on-" + type;
