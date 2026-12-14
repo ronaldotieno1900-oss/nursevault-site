@@ -1,0 +1,55 @@
+/* NurseVault — load tools.js only when Ward Tools / OSCE / Care Plans are opened.
+   app.js stays whole. These stubs are overwritten after tools.js loads. */
+(function () {
+  "use strict";
+  var loading = null;
+  var TOOLS_SRC = "tools.js?v=083b376f";
+
+  function loadTools() {
+    if (window.__nvToolsReady) return Promise.resolve();
+    if (loading) return loading;
+    loading = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = TOOLS_SRC;
+      s.async = false;
+      s.onload = function () {
+        window.__nvToolsReady = true;
+        resolve();
+      };
+      s.onerror = function () {
+        loading = null;
+        reject(new Error("Could not load tools.js"));
+      };
+      document.head.appendChild(s);
+    });
+    return loading;
+  }
+
+  function callReal(name, arg) {
+    return loadTools().then(function () {
+      var fn = window["__" + name] || window[name];
+      // Avoid calling our own stub again
+      if (typeof fn === "function" && fn !== stubs[name]) return fn(arg);
+      fn = window[name];
+      if (typeof fn === "function" && fn !== stubs[name]) return fn(arg);
+    }).catch(function (e) {
+      console.error(e);
+      if (typeof showToast === "function") {
+        showToast("Could not load that section. Check your connection and try again.");
+      }
+    });
+  }
+
+  var stubs = {
+    openToolsPage: function (sub) { return callReal("openToolsPage", sub); },
+    openOscePage: function (sub) { return callReal("openOscePage", sub); },
+    openCareplanPage: function (sub) { return callReal("openCareplanPage", sub); }
+  };
+
+  window.openToolsPage = stubs.openToolsPage;
+  window.openOscePage = stubs.openOscePage;
+  window.openCareplanPage = stubs.openCareplanPage;
+
+  // tools.js sets window.openToolsPage = real; also mirror under __ for the stub
+  window.__nvLoadTools = loadTools;
+})();
