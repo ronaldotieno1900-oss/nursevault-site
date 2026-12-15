@@ -53,3 +53,28 @@ body:after{background-image:url(nursing-bg-soft.jpg);filter:none!important}
 .wb-emo{display:inline-block;margin-left:.3em;font-style:normal;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;animation:wbBob 2.4s ease-in-out 2}
 @keyframes wbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.wb-emo{animation:none}}
+
+
+/* Flashcards grouped by unit */
+.nvfc-wrap{display:flex;flex-direction:column;gap:22px}
+.nvfc-intro{margin:0;color:var(--muted,var(--ink));opacity:.8;font-size:.95rem}
+.nvfc-unit-h{background:none;box-shadow:none;border-radius:0;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;margin-bottom:12px;border-bottom:2px solid var(--gold)}
+.nvfc-unit-h h3{margin:0;font-family:Lora,serif;font-size:1.15rem;color:var(--ink)}
+.nvfc-unit-h span{font-size:.78rem;font-weight:600;color:var(--ink);opacity:.65;white-space:nowrap}
+.nvfc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.nvfc-deck{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper-alt);transition:transform .15s,box-shadow .15s}
+.nvfc-deck:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,63,53,.12)}
+.nvfc-deck.is-soon{opacity:.85}
+.nvfc-stack{position:relative;width:54px;height:40px}
+.nvfc-stack i{position:absolute;inset:0;border-radius:8px;border:1px solid var(--line);background:var(--paper,#fff)}
+.nvfc-stack i:nth-child(1){transform:rotate(-8deg);background:color-mix(in srgb,var(--gold) 35%,var(--paper,#fff))}
+.nvfc-stack i:nth-child(2){transform:rotate(-2deg);background:color-mix(in srgb,var(--green) 22%,var(--paper,#fff))}
+.nvfc-stack i:nth-child(3){transform:rotate(5deg)}
+.nvfc-body .soon-tag{white-space:nowrap}
+.nvfc-body h4{margin:0 0 4px;font-size:1rem;color:var(--ink)}
+.nvfc-body p{margin:0;font-size:.86rem;line-height:1.45;color:var(--ink);opacity:.75}
+.nvfc-buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.nvfc-price{font-weight:700;color:var(--ink)}
+.nvfc-more h3{margin:0 0 10px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:.65}
+.nvfc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.nvfc-chips span{padding:6px 12px;border:1px dashed var(--line);border-radius:999px;font-size:.8rem;color:var(--ink);opacity:.75}
