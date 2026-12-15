@@ -440,7 +440,7 @@
       if (!api || !message) return;
       fetch(api + "/log-error", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: Object.assign({ "Content-Type": "application/json" }, abGetKey() ? { "Authorization": "Bearer " + abGetKey() } : {}),
         body: JSON.stringify({
           message: String(message).slice(0, 500),
           detail: String(detail || "").slice(0, 400),

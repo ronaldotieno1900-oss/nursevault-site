@@ -18,7 +18,7 @@
       var r = await fetch(AUTH_URL + '/notify', { method:'POST', headers:{'Content-Type':'application/json'},
         body: JSON.stringify({ email: email, itemId: d.dataset.item, itemName: d.dataset.name, website: document.getElementById('nfHp').value }), credentials: 'include' });
       var j = await r.json().catch(function(){ return {}; });
-      if (r.ok && j.ok) { setNf("Done. We'll email you once when it's ready."); setTimeout(function(){ d.close(); }, 1800); }
+      if (r.ok && j.ok) { setNf(j.status === 'confirm_email_sent' ? "Almost done. Check your email and click the link to confirm." : "You're on the list. We'll email you once when it's ready."); setTimeout(function(){ d.close(); }, 4000); }
       else { setNf(j.error || 'Something went wrong. Please try again.', true); btn.disabled = false; }
     } catch(err) { setNf('Could not connect. Please check your internet and try again.', true); btn.disabled = false; }
   }
