@@ -1,8 +1,8 @@
-/* NurseVault offline shell (v9)
+/* NurseVault offline shell (v10)
    Opens the site quickly and keeps it working when the network is weak.
    Payments, login, downloads and AI still need internet.
    Change CACHE below whenever you want every visitor to refresh their saved copy. */
-const CACHE = "nursevault-shell-v9";
+const CACHE = "nursevault-shell-v10";
 
 /* Core shell: enough to paint home without waiting on the network.
    nck.js and tools.js are NOT pre-cached — they load on demand and are
@@ -22,7 +22,8 @@ const SHELL = [
   "./nv-notify.js",
   "./nv-icons.js",
   "./nv-preview.js",
-  "./nursing-bg-soft.jpg"
+  "./nursing-bg-soft.jpg",
+  "./whats-new.json"
 ];
 
 /* Optional samples — skip quietly if missing from this deploy */
@@ -99,12 +100,15 @@ self.addEventListener("fetch", (event) => {
   if (req.mode === "navigate") {
     event.respondWith((async () => {
       const network = fetch(req).then(async (res) => {
-        const copy = await clean(res.clone());
         if (res.ok && isHome(url)) {
-          caches.open(CACHE).then((c) => {
-            save(c, "./index.html", copy);
-            save(c, "./", copy.clone ? copy.clone() : copy);
-          }).catch(() => {});
+          // Make both copies up front: cache.put() uses up a body, so cloning after the first save throws
+          // and "./" would never refresh.
+          const copyIndex = await clean(res.clone());
+          const copyRoot = await clean(res.clone());
+          caches.open(CACHE).then((c) => Promise.all([
+            save(c, "./index.html", copyIndex),
+            save(c, "./", copyRoot)
+          ])).catch(() => {});
         }
         return res;
       });

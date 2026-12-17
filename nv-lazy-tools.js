@@ -43,12 +43,20 @@
   var stubs = {
     openToolsPage: function (sub) { return callReal("openToolsPage", sub); },
     openOscePage: function (sub) { return callReal("openOscePage", sub); },
-    openCareplanPage: function (sub) { return callReal("openCareplanPage", sub); }
+    openCareplanPage: function (sub) { return callReal("openCareplanPage", sub); },
+    // app.js calls nvMaybeOnboard() whenever NCK Prep opens, but the real one lives in tools.js. Without this stub
+    // it throws "not defined" (and cuts app start-up short) until tools.js has loaded. Same first check as the
+    // real function, so people who finished onboarding never download tools.js just for this.
+    nvMaybeOnboard: function () {
+      try { if (localStorage.getItem("nv-onboarded")) return; } catch (e) { return; }
+      return callReal("nvMaybeOnboard");
+    }
   };
 
   window.openToolsPage = stubs.openToolsPage;
   window.openOscePage = stubs.openOscePage;
   window.openCareplanPage = stubs.openCareplanPage;
+  window.nvMaybeOnboard = stubs.nvMaybeOnboard;
 
   // tools.js sets window.openToolsPage = real; also mirror under __ for the stub
   window.__nvLoadTools = loadTools;
