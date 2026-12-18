@@ -61,6 +61,10 @@
       case "continueStudying": return typeof continueStudying !== "undefined" ? continueStudying : undefined;
       case "cycleTheme": return typeof cycleTheme !== "undefined" ? cycleTheme : undefined;
       case "setThemeMode": return typeof setThemeMode !== "undefined" ? setThemeMode : undefined;
+      case "nvQotdPick": return typeof nvQotdPick !== "undefined" ? nvQotdPick : undefined;
+      case "nvQotdCadre": return typeof nvQotdCadre !== "undefined" ? nvQotdCadre : undefined;
+      case "nvQotdRetry": return typeof nvQotdRetry !== "undefined" ? nvQotdRetry : undefined;
+      case "nvQotdShare": return typeof nvQotdShare !== "undefined" ? nvQotdShare : undefined;
       case "dashContinueStudy": return typeof dashContinueStudy !== "undefined" ? dashContinueStudy : undefined;
       case "dashContinueStudyFromPage": return typeof dashContinueStudyFromPage !== "undefined" ? dashContinueStudyFromPage : undefined;
       case "dcOnSubsToggle": return typeof dcOnSubsToggle !== "undefined" ? dcOnSubsToggle : undefined;
