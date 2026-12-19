@@ -1,15 +1,19 @@
-/* NurseVault: Question of the Day card (home page).
+/* NurseVault: Question of the Day, a tab on the Dashboard (#/all).
    Reads the question from the NCK Worker (GET /qotd). Everything on the card is built with DOM calls and
    textContent, never innerHTML, so question text from the bank can never inject markup.
-   Buttons use data-on-click, which nv-events.js runs (CSP-safe), so the four nvQotd* functions are global. */
+   Buttons use data-on-click, which nv-events.js runs (CSP-safe), so the nvQotd* functions are global.
+   The dashboard is drawn by app.js into #products-grid. This file never edits app.js: it watches that grid and,
+   whenever a fresh dashboard appears, adds an "Overview | Question of the day" switch plus the card.
+   Deep link: #/all/qotd opens the dashboard on the question tab. */
 (function () {
   "use strict";
   var KEY = "nv-qotd-v1";
   var CADRES = ["KRCHN", "BScN"];
   var LETTERS = "ABCD";
   var SITE = "https://nursevault.co.ke/";
-  var card = null, tick = null, io = null, started = false;
-  var view = { cadre: "KRCHN", data: null, status: "idle" }; // status: idle | loading | ready | error
+  var DASH_HASH = "#/all", QOTD_HASH = "#/all/qotd";
+  var card = null, panel = null, tabs = null, dash = null, grid = null, tick = null;
+  var view = { cadre: null, data: null, status: "idle" }; // status: idle | loading | ready | error
 
   // ---------- storage (every access is guarded: private mode / blocked storage must never break the page) ----------
   function readStore() {
@@ -74,9 +78,10 @@
     var ctl = typeof AbortController === "function" ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : null;
     return fetch(base + "/qotd?cadre=" + encodeURIComponent(cadre), ctl ? { signal: ctl.signal } : undefined)
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function (x) {
         if (timer) clearTimeout(timer);
+        if (x.status === 404) { var none = new Error("no question yet"); none.none = true; throw none; }
         if (!x.ok || !validPayload(x.d)) throw new Error("bad response");
         var s = readStore(), cache = {};
         cache[cadre] = x.d; // only keep the newest question per cadre
@@ -109,7 +114,7 @@
     stopTick();
     card.setAttribute("data-state", state);
     while (card.firstChild) card.removeChild(card.firstChild);
-    kids.forEach(function (k) { card.appendChild(k); });
+    kids.forEach(function (k) { if (k) card.appendChild(k); }); // some slots are optional (null)
   }
   function header(date) {
     var s = readStore(), n = streakNow(s, date || eatToday());
@@ -134,10 +139,10 @@
     paint([header(null), h("div", { class: "qd-skel", "aria-hidden": "true" }, [h("i"), h("i"), h("i")]),
       h("p", { class: "qd-foot", text: "Loading today\u2019s question\u2026" })], "loading");
   }
-  function renderError(msg) {
+  function renderError(msg, canRetry) {
     paint([header(null),
-      h("p", { class: "qd-err", role: "alert", text: msg || "We couldn\u2019t load today\u2019s question. Check your connection and try again." }),
-      h("div", { class: "qd-actions" }, [h("button", { type: "button", class: "qd-btn", text: "Try again", "data-on-click": "nvQotdRetry()" })])], "error");
+      h("p", { class: canRetry === false ? "qd-note" : "qd-err", role: "alert", text: msg || "We couldn\u2019t load today\u2019s question. Check your connection and try again." }),
+      canRetry === false ? null : h("div", { class: "qd-actions" }, [h("button", { type: "button", class: "qd-btn", text: "Try again", "data-on-click": "nvQotdRetry()" })])], "error");
   }
   function renderQuestion() {
     var d = view.data, q = d.question, ans = savedAnswer(d.date, d.cadre), done = !!ans;
@@ -180,6 +185,7 @@
   function show(cadre) {
     view.cadre = cadre;
     var s = readStore(); s.cadre = cadre; writeStore(s);
+    updateDot();
     var date = eatToday(), c = cachedFor(cadre, date);
     if (c) { view.data = c; view.status = "ready"; renderQuestion(); return; }
     view.status = "loading"; renderLoading();
@@ -187,21 +193,16 @@
     fetchQotd(cadre).then(function (d) {
       if (view.cadre !== asked) return; // the student switched cadre while this was loading
       view.data = d; view.status = "ready"; renderQuestion();
-    }).catch(function () {
+    }).catch(function (e) {
       if (view.cadre !== asked) return;
-      view.status = "error"; renderError();
+      view.status = "error";
+      if (e && e.none) renderError("Today\u2019s question isn\u2019t ready yet. Please check back soon.", false); else renderError();
     });
   }
   function startCadre() {
     var s = readStore(), c = s.cadre;
     if (CADRES.indexOf(c) < 0) { try { c = localStorage.getItem("nv-nck-cadre"); } catch (e) { c = null; } }
     return CADRES.indexOf(c) >= 0 ? c : "KRCHN";
-  }
-  function begin() {
-    if (started) return;
-    started = true;
-    show(startCadre());
-    if (location.hash === "#qotd") setTimeout(function () { try { card.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { /* ignore */ } }, 500);
   }
 
   // ---------- handlers used by data-on-click ----------
@@ -213,6 +214,7 @@
     if (!(i >= 0 && i < 4)) return;
     recordAnswer(d.date, d.cadre, i, i === d.question.answer);
     renderQuestion();
+    updateDot();
   };
   window.nvQotdCadre = function (c) { if (CADRES.indexOf(c) >= 0 && c !== view.cadre) show(c); };
   window.nvQotdRetry = function () { show(view.cadre); };
@@ -221,30 +223,72 @@
     var ans = savedAnswer(d.date, d.cadre), n = streakNow(readStore(), d.date);
     var text = (ans && ans.correct ? "I got today\u2019s NurseVault Question of the Day right" : "Today\u2019s NurseVault Question of the Day got me") +
       (n > 1 ? " and I\u2019m on a " + n + "-day streak" : "") + ". Can you answer it?";
-    var url = SITE + "#qotd";
+    var url = SITE + QOTD_HASH;
     try {
       if (navigator.share) { navigator.share({ title: "NurseVault Question of the Day", text: text, url: url }).catch(function () {}); return; }
     } catch (e) { /* fall through to WhatsApp */ }
     try { window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank", "noopener"); } catch (e) { /* ignore */ }
   };
 
-  // ---------- start: only when the card is actually on screen (so inner pages never call the Worker) ----------
+  // ---------- the dashboard tab ----------
+  function wantsQotd() { return /^#\/all\/qotd\/?$/.test(location.hash); }
+  function updateDot() {
+    var dot = tabs && tabs.querySelector(".qd-dot");
+    if (!dot) return;
+    var cad = view.cadre || startCadre();
+    dot.hidden = !!savedAnswer(eatToday(), cad); // a coral dot means "today's question is still waiting"
+  }
+  function select(which, fromUser) {
+    if (!dash || !tabs) return;
+    var q = which === "qotd";
+    Array.prototype.forEach.call(tabs.querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-tab") === which ? "true" : "false");
+    });
+    if (q) dash.setAttribute("data-qd-tab", "qotd"); else dash.removeAttribute("data-qd-tab");
+    panel.hidden = !q;
+    if (fromUser) { // keep the address bar honest without firing hashchange (that would redraw the whole dashboard)
+      try { history.replaceState(null, "", q ? QOTD_HASH : DASH_HASH); } catch (e) { /* ignore */ }
+    }
+    if (q) {
+      if (!view.cadre) view.cadre = startCadre();
+      if (view.status === "ready" && view.data && view.data.date === eatToday() && view.data.cadre === view.cadre) renderQuestion();
+      else if (view.status === "loading") renderLoading(); // a request is already on its way; it will fill this card
+      else show(view.cadre);
+    } else stopTick();
+  }
+  function tabButton(which, label, extra) {
+    return h("button", { type: "button", "data-tab": which, "aria-pressed": "false", "data-on-click": "nvQotdTab('" + which + "')" }, [h("span", { text: label })].concat(extra || []));
+  }
+  function mount() {
+    var d = grid && grid.querySelector(".page-dash");
+    if (!d || d.getAttribute("data-qd")) return;
+    var banner = d.querySelector(".page-dash-banner");
+    if (!banner) return; // the dashboard layout changed: leave it exactly as app.js drew it
+    d.setAttribute("data-qd", "1");
+    stopTick(); // a redraw replaces the old card, so stop the old countdown
+    dash = d;
+    tabs = h("div", { class: "qd-tabs", role: "group", "aria-label": "Dashboard sections" }, [
+      tabButton("overview", "Overview"),
+      tabButton("qotd", "Question of the day", [h("i", { class: "qd-dot", "aria-hidden": "true", title: "Today\u2019s question is waiting" })])
+    ]);
+    card = h("div", { class: "qd-card", id: "qdCard", "data-state": "loading" });
+    panel = h("section", { class: "qd-panel", id: "dashQotd", "aria-label": "Question of the day", hidden: "" }, [card]);
+    d.insertBefore(tabs, d.firstChild);   // tabs stay put at the top while the banner below changes size
+    banner.insertAdjacentElement("afterend", panel);
+    if (!view.cadre) view.cadre = startCadre();
+    updateDot();
+    select(wantsQotd() ? "qotd" : "overview", false);
+  }
   function init() {
-    card = document.getElementById("qdCard");
-    if (!card) return;
-    if (typeof IntersectionObserver === "function") {
-      io = new IntersectionObserver(function (entries) {
-        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); begin(); }
-      }, { rootMargin: "400px" });
-      io.observe(card);
-    } else { begin(); }
+    grid = document.getElementById("products-grid");
+    if (!grid) return;
+    mount();
+    if (typeof MutationObserver === "function") new MutationObserver(mount).observe(grid, { childList: true }); // app.js redraws the dashboard from time to time
     // A tab left open past midnight shows yesterday's question: refresh when the student comes back to it.
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible" && started && view.data && view.data.date !== eatToday()) show(view.cadre);
-    });
-    window.addEventListener("hashchange", function () {
-      if (location.hash === "#qotd" && card.offsetParent !== null) { begin(); try { card.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { /* ignore */ } }
+      if (document.visibilityState === "visible" && panel && !panel.hidden && view.data && view.data.date !== eatToday()) show(view.cadre);
     });
   }
+  window.nvQotdTab = function (which) { if (which === "qotd" || which === "overview") select(which, true); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

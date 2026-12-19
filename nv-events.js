@@ -65,6 +65,7 @@
       case "nvQotdCadre": return typeof nvQotdCadre !== "undefined" ? nvQotdCadre : undefined;
       case "nvQotdRetry": return typeof nvQotdRetry !== "undefined" ? nvQotdRetry : undefined;
       case "nvQotdShare": return typeof nvQotdShare !== "undefined" ? nvQotdShare : undefined;
+      case "nvQotdTab": return typeof nvQotdTab !== "undefined" ? nvQotdTab : undefined;
       case "dashContinueStudy": return typeof dashContinueStudy !== "undefined" ? dashContinueStudy : undefined;
       case "dashContinueStudyFromPage": return typeof dashContinueStudyFromPage !== "undefined" ? dashContinueStudyFromPage : undefined;
       case "dcOnSubsToggle": return typeof dcOnSubsToggle !== "undefined" ? dcOnSubsToggle : undefined;

@@ -79,8 +79,7 @@ body:after{background-image:url(nursing-bg-soft.jpg);filter:none!important}
 .nvfc-chips{display:flex;flex-wrap:wrap;gap:8px}
 .nvfc-chips span{padding:6px 12px;border:1px dashed var(--line);border-radius:999px;font-size:.8rem;color:var(--ink);opacity:.75}
 
-/* ===== Question of the day (home page) ===== */
-.fx-qotd{padding:clamp(26px,4vw,44px) 0 clamp(4px,1.5vw,16px)}
+/* ===== Question of the day (a tab on the Dashboard) ===== */
 .qd-card{position:relative;max-width:860px;margin:0 auto;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--nv-shadow-sm)}
 .qd-card::before{content:"";position:absolute;left:22px;right:22px;top:-1px;height:3px;border-radius:0 0 4px 4px;background:var(--coral)}
 .qd-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
@@ -125,3 +124,21 @@ body:after{background-image:url(nursing-bg-soft.jpg);filter:none!important}
 @keyframes qdPulse{50%{opacity:.55}}
 @keyframes qdPop{from{transform:scale(.985)}to{transform:scale(1)}}
 @media(max-width:560px){.qd-card{border-radius:18px}.qd-next{margin-left:0;width:100%}}
+.qd-note{margin:6px 0 0;color:var(--ink-70);font-weight:600}
+/* dashboard tab bar: these are direct children of the 12-column .page-dash grid, so they span every column */
+.page-dash>.qd-tabs{grid-column:1/-1;display:inline-flex;justify-self:start;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--paper-alt)}
+.qd-tabs button{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 17px;border:0;border-radius:999px;background:transparent;color:var(--ink-70);font-family:inherit;font-size:.84rem;font-weight:700;line-height:1;cursor:pointer}
+.qd-tabs button:hover{color:var(--ink)}
+.qd-tabs button[aria-pressed=true]{background:var(--btn-fill);color:var(--btn-fill-ink)}
+.qd-tabs button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.qd-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 2px var(--paper-alt)}
+.qd-dot[hidden]{display:none}
+.qd-tabs button[aria-pressed=true] .qd-dot{box-shadow:0 0 0 2px var(--btn-fill)}
+.page-dash>.qd-panel{grid-column:1/-1;min-width:0}
+.qd-panel[hidden]{display:none}
+.qd-panel .qd-card{max-width:none;margin:0}
+/* on the question tab only the tabs, a slim greeting and the card are shown */
+.page-dash[data-qd-tab=qotd]>*:not(.qd-tabs):not(.page-dash-banner):not(.qd-panel){display:none!important}
+#products-grid .page-dash[data-qd-tab=qotd] .page-dash-banner{min-height:0;padding-top:18px;padding-bottom:18px}
+#products-grid .page-dash[data-qd-tab=qotd] .pdb-sub,#products-grid .page-dash[data-qd-tab=qotd] .pdb-actions{display:none}
+@media(max-width:560px){.page-dash>.qd-tabs{display:flex;justify-self:stretch}.qd-tabs button{flex:1;justify-content:center;padding:0 10px}}
