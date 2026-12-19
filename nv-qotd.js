@@ -127,7 +127,7 @@
         date ? h("span", { class: "qd-date", text: dateLabel(date) }) : null
       ]),
       h("div", { class: "qd-top-r" }, [
-        h("span", { class: "qd-streak", title: "Days in a row you have answered the daily question" }, [
+        h("span", { class: "qd-streak" }, [
           h("span", { "aria-hidden": "true", text: n > 0 ? "\uD83D\uDD25" : "\u2728" }),
           h("span", { text: n > 0 ? n + "-day streak" : "Start your streak" })
         ]),
@@ -166,9 +166,8 @@
       var s = readStore(), n = streakNow(s, d.date);
       var next = h("span", { class: "qd-next", text: "Next question in " + countdown(d.nextAt) });
       kids.push(h("div", { class: "qd-result", role: "status" }, [
-        h("p", { class: "qd-verdict" + (ans.correct ? " ok" : " no"), text: ans.correct ? "Correct! Well done." : "Not quite. The answer is " + LETTERS[q.answer] + "." }),
+        h("p", { class: "qd-verdict" + (ans.correct ? " ok" : " no"), text: ans.correct ? "Correct!" : "Not quite. The answer is " + LETTERS[q.answer] + "." }),
         q.explanation ? h("p", { class: "qd-expl", text: q.explanation }) : null,
-        h("p", { class: "qd-streakmsg", text: (n > 1 ? "\uD83D\uDD25 " + n + " days in a row. Come back tomorrow to keep it going." : "\uD83D\uDD25 Streak started. Come back tomorrow to build it.") }),
         h("div", { class: "qd-actions" }, [
           h("a", { class: "qd-btn", href: "#/nck-prep", text: "Practise more in NCK Prep \u2192" }),
           h("button", { type: "button", class: "qd-btn ghost", text: "Share", "data-on-click": "nvQotdShare()" }),
@@ -177,7 +176,6 @@
       ]));
       tick = setInterval(function () { next.textContent = "Next question in " + countdown(d.nextAt); }, 60000);
     }
-    kids.push(h("p", { class: "qd-foot", text: "Free for everyone. A new question appears every day at midnight (East Africa Time)." }));
     paint(kids, done ? "answered" : "ready");
   }
 
@@ -269,7 +267,7 @@
     dash = d;
     tabs = h("div", { class: "qd-tabs", role: "group", "aria-label": "Dashboard sections" }, [
       tabButton("overview", "Overview"),
-      tabButton("qotd", "Question of the day", [h("i", { class: "qd-dot", "aria-hidden": "true", title: "Today\u2019s question is waiting" })])
+      tabButton("qotd", "Question of the day", [h("i", { class: "qd-dot", "aria-hidden": "true" })])
     ]);
     card = h("div", { class: "qd-card", id: "qdCard", "data-state": "loading" });
     panel = h("section", { class: "qd-panel", id: "dashQotd", "aria-label": "Question of the day", hidden: "" }, [card]);

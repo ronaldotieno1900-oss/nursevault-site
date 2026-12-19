@@ -142,3 +142,5 @@ body:after{background-image:url(nursing-bg-soft.jpg);filter:none!important}
 #products-grid .page-dash[data-qd-tab=qotd] .page-dash-banner{min-height:0;padding-top:18px;padding-bottom:18px}
 #products-grid .page-dash[data-qd-tab=qotd] .pdb-sub,#products-grid .page-dash[data-qd-tab=qotd] .pdb-actions{display:none}
 @media(max-width:560px){.page-dash>.qd-tabs{display:flex;justify-self:stretch}.qd-tabs button{flex:1;justify-content:center;padding:0 10px}}
+/* the sign-in dialog's explanatory sub-line is hidden (app.js still writes to it, so it stays in the page) */
+#accountDialogSubtitle{display:none}
