@@ -257,11 +257,18 @@
       "  </div>" +
       "</div>";
 
-    // Insert after tools page if present, else before footer-ish content
+    // Must live inside .shell-main so existing page show/hide CSS works
+    const shell = document.querySelector(".shell-main");
     const tools = document.getElementById("tools-page");
     const nck = document.getElementById("nck-page");
     const anchor = tools || nck;
-    if (anchor && anchor.parentNode) {
+    if (shell) {
+      if (anchor && anchor.parentNode === shell) {
+        shell.insertBefore(page, anchor.nextSibling);
+      } else {
+        shell.appendChild(page);
+      }
+    } else if (anchor && anchor.parentNode) {
       anchor.parentNode.insertBefore(page, anchor.nextSibling);
     } else {
       document.body.appendChild(page);
@@ -274,16 +281,13 @@
     const style = document.createElement("style");
     style.id = "nv-ai-tutor-css";
     style.textContent = `
-      .ai-tutor-page{display:none;padding:0 0 40px}
-      body[data-page="ai-tutor"] .ai-tutor-page{display:block}
-      body[data-page="ai-tutor"] .categories-page,
-      body[data-page="ai-tutor"] .nck-page,
-      body[data-page="ai-tutor"] .tools-page,
-      body[data-page="ai-tutor"] .osce-page,
-      body[data-page="ai-tutor"] .care-page,
-      body[data-page="ai-tutor"] .shop-page,
-      body[data-page="ai-tutor"] #home-sections,
-      body[data-page="ai-tutor"] .fx{display:none!important}
+      /* Fit NurseVault page system: body.sub-page hides all shell-main sections unless matched */
+      .shell-main > section.ai-tutor-page{display:none}
+      body[data-page="ai-tutor"] .shell-main > section.ai-tutor-page{display:block!important}
+      body[data-page="ai-tutor"] .ai-tutor-page{padding:0 0 40px;min-height:60vh}
+      body[data-page="ai-tutor"] .catalog,
+      body[data-page="ai-tutor"] .fx,
+      body[data-page="ai-tutor"] #welcome-back{display:none!important}
 
       .ait-shell{
         max-width:820px;margin:0 auto;padding:18px 18px 0;
@@ -565,7 +569,7 @@
 
   // ---------- Routing + side nav (non-invasive) ----------
   function openAiTutorPage() {
-    ensurePage();
+    const page = ensurePage();
     injectStyles();
     // Prefer official setPage if available
     if (typeof setPage === "function") {
@@ -580,6 +584,13 @@
       document.body.dataset.page = "ai-tutor";
       document.body.classList.add("sub-page");
       document.title = "AI Tutor — NurseVault";
+    }
+    // Force show in case setPage does not know ai-tutor
+    document.body.dataset.page = "ai-tutor";
+    document.body.classList.add("sub-page");
+    if (page) {
+      page.style.display = "block";
+      page.style.visibility = "visible";
     }
     loadState();
     renderMessages();
