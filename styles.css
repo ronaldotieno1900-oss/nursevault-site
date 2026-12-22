@@ -144,3 +144,21 @@ body:after{background-image:url(nursing-bg-soft.jpg);filter:none!important}
 @media(max-width:560px){.page-dash>.qd-tabs{display:flex;justify-self:stretch}.qd-tabs button{flex:1;justify-content:center;padding:0 10px}}
 /* the sign-in dialog's explanatory sub-line is hidden (app.js still writes to it, so it stays in the page) */
 #accountDialogSubtitle{display:none}
+
+/* ===== Free trial: onboarding finish screen + small cards on the dashboard and NCK Prep home ===== */
+.ob-sum{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px;padding:0;list-style:none}
+.ob-sum li{padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper-alt);font-size:.84rem;font-weight:700;color:var(--ink)}
+.ob-trial{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1.5px solid var(--green);border-radius:12px;background:var(--paper-alt);background:color-mix(in srgb,var(--green) 10%,var(--surface))}
+.ob-trial b{display:block;color:var(--ink)}
+.ob-trial span{display:block;margin-top:2px;font-size:.8rem;color:var(--ink-70)}
+.nvt-card{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 14px;padding:13px 16px;border:1px solid var(--line);border-left:4px solid var(--coral);border-radius:14px;background:var(--surface);box-shadow:var(--nv-shadow-sm)}
+.page-dash>.nvt-card{grid-column:1/-1;margin:0}
+.nvt-ic{font-size:1.25rem;line-height:1}
+.nvt-t{flex:1 1 220px;margin:0;font-weight:600;color:var(--ink)}
+.nvt-btn{min-height:40px;padding:0 18px;border:1.5px solid var(--btn-fill);border-radius:999px;background:var(--btn-fill);color:var(--btn-fill-ink);font-family:inherit;font-size:.84rem;font-weight:700;line-height:1;cursor:pointer}
+.nvt-btn:hover{background:var(--btn-fill-hover);border-color:var(--btn-fill-hover)}
+.nvt-btn.ghost{background:transparent;color:var(--ink)}
+.nvt-btn.ghost:hover{background:var(--paper-alt);border-color:var(--green)}
+.nvt-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.nvt-btn[aria-disabled=true]{opacity:.6;pointer-events:none}
+@media(max-width:560px){.nvt-btn{width:100%}}

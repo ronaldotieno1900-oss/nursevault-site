@@ -66,6 +66,14 @@
       case "nvQotdRetry": return typeof nvQotdRetry !== "undefined" ? nvQotdRetry : undefined;
       case "nvQotdShare": return typeof nvQotdShare !== "undefined" ? nvQotdShare : undefined;
       case "nvQotdTab": return typeof nvQotdTab !== "undefined" ? nvQotdTab : undefined;
+      case "nvTrialStart": return typeof nvTrialStart !== "undefined" ? nvTrialStart : undefined;
+      case "nvTrialSignup": return typeof nvTrialSignup !== "undefined" ? nvTrialSignup : undefined;
+      case "nvTrialVerify": return typeof nvTrialVerify !== "undefined" ? nvTrialVerify : undefined;
+      case "nvTrialPlans": return typeof nvTrialPlans !== "undefined" ? nvTrialPlans : undefined;
+      case "obTrialStart": return typeof obTrialStart !== "undefined" ? obTrialStart : undefined;
+      case "obTrialSignup": return typeof obTrialSignup !== "undefined" ? obTrialSignup : undefined;
+      case "obTrialVerify": return typeof obTrialVerify !== "undefined" ? obTrialVerify : undefined;
+      case "obDone": return typeof obDone !== "undefined" ? obDone : undefined;
       case "dashContinueStudy": return typeof dashContinueStudy !== "undefined" ? dashContinueStudy : undefined;
       case "dashContinueStudyFromPage": return typeof dashContinueStudyFromPage !== "undefined" ? dashContinueStudyFromPage : undefined;
       case "dcOnSubsToggle": return typeof dcOnSubsToggle !== "undefined" ? dcOnSubsToggle : undefined;
