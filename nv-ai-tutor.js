@@ -382,16 +382,6 @@
       .ait-send:disabled{opacity:.45}
       .ait-hint{margin:8px 2px 0;text-align:center;font-size:.72rem;color:var(--ink-50)}
 
-      /* Side nav item */
-      .side-nav a.ait-nav-item,
-      #sideNavList a.ait-nav-item{
-        display:flex;align-items:center;gap:10px;
-      }
-      .ait-nav-dot{
-        width:8px;height:8px;border-radius:50%;
-        background:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent);
-      }
-
       @media(max-width:760px){
         .ait-shell{min-height:calc(100vh - 100px);padding:12px 12px 0}
         .ait-title{font-size:1.05rem}
@@ -592,6 +582,7 @@
       page.style.display = "block";
       page.style.visibility = "visible";
     }
+    injectSideNavLink();
     loadState();
     renderMessages();
     renderSuggestions();
@@ -606,17 +597,43 @@
   function injectSideNavLink() {
     const list = document.getElementById("sideNavList");
     if (!list) return;
-    if (list.querySelector('[data-ait-link="1"]')) return;
 
-    const a = document.createElement("a");
-    a.href = "#/ai-tutor";
-    a.className = "ait-nav-item";
-    a.setAttribute("data-ait-link", "1");
-    a.innerHTML =
-      '<span class="ait-nav-dot" aria-hidden="true"></span><span>AI Tutor</span>';
-    // Prefer near top (after Dashboard-ish items)
-    if (list.firstChild) list.insertBefore(a, list.firstChild.nextSibling || list.firstChild);
-    else list.appendChild(a);
+    // Match real sidebar items: div.cat-item > span.cat-icon > svg + label
+    const isActive = (document.body.dataset.page === "ai-tutor") ||
+      (location.hash || "").indexOf("ai-tutor") !== -1;
+
+    let el = list.querySelector('[data-ait-link="1"]');
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "cat-item";
+      el.setAttribute("data-ait-link", "1");
+      el.setAttribute("data-cat", "ai-tutor");
+      el.style.setProperty("--c", "var(--blue)");
+      el.setAttribute("data-on-click", "location.hash='#/ai-tutor'");
+      el.innerHTML =
+        '<span class="cat-icon">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M12 3l1.4 4.2L18 8.6l-4.2 1.4L12 14l-1.4-4.2L6 8.6l4.2-1.4L12 3z" fill="currentColor" fill-opacity=".28"/>' +
+        '<path d="M19 13.2l.7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7.7-2.1z" fill="currentColor" fill-opacity=".4"/>' +
+        '<path d="M4.5 14.5c1.2 2.8 3.8 4.5 7.5 4.5s6.3-1.7 7.5-4.5"/>' +
+        '<circle cx="9" cy="10.5" r=".9" fill="currentColor" stroke="none"/>' +
+        '<circle cx="15" cy="10.5" r=".9" fill="currentColor" stroke="none"/>' +
+        "</svg>" +
+        "</span>" +
+        "<span>AI Tutor</span>";
+      // Place after Dashboard (first item) when present
+      const first = list.querySelector(".cat-item");
+      if (first && first.nextSibling) list.insertBefore(el, first.nextSibling);
+      else if (first) list.appendChild(el);
+      else list.appendChild(el);
+
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        location.hash = "#/ai-tutor";
+      });
+    }
+
+    el.classList.toggle("active", !!isActive);
   }
 
   function onHash() {
