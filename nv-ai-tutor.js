@@ -192,8 +192,8 @@
       .ait-top-left{display:flex;align-items:center;gap:12px}
       .ait-badge{
         width:36px;height:36px;border-radius:12px;
-        background:color-mix(in srgb,var(--green) 16%,var(--surface));
-        color:var(--green-dark);display:flex;align-items:center;justify-content:center;
+        background:#B43C72;
+        color:#fff;display:flex;align-items:center;justify-content:center;
         border:1px solid var(--line);
       }
       .ait-title{font-family:Lora,serif;font-weight:700;font-size:1.15rem;color:var(--ink);line-height:1.2}
@@ -216,7 +216,8 @@
         display:flex;align-items:center;justify-content:center;
         font-size:.7rem;font-weight:700;
       }
-      .ait-avatar.bot{background:var(--green);color:var(--btn-fill-ink)}
+      .ait-avatar.bot{background:#B43C72;color:#fff}
+      .cat-item[data-ait-link].active .cat-icon{background:#B43C72;color:#fff}
       .ait-avatar.me{background:var(--paper-alt);color:var(--green-dark);border:1px solid var(--line)}
       .ait-bubble{
         max-width:min(92%,560px);padding:12px 14px;border-radius:16px;
@@ -552,7 +553,7 @@
       el.className = "cat-item";
       el.setAttribute("data-ait-link", "1");
       el.setAttribute("data-cat", "ai-tutor");
-      el.style.setProperty("--c", "var(--blue)");
+      el.style.setProperty("--c", "#B43C72");
       el.setAttribute("data-on-click", "location.hash='#/ai-tutor'");
       el.innerHTML =
         '<span class="cat-icon">' +
