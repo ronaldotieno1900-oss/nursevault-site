@@ -1,190 +1,64 @@
 /**
- * NurseVault AI Tutor
- * Free-form nursing tutor chat. Integrates with existing site routing + design system.
- * Uses https://ai.nursevault.co.ke when available; falls back to rich local answers.
+ * NurseVault Vault Tutor
+ * Lecturer-style nursing tutor: short overview, then expandable subtopics.
+ * Needs the AI worker's "tutor" mode (https://ai.nursevault.co.ke).
  */
 (function () {
   "use strict";
 
   const AI_URL = "https://ai.nursevault.co.ke";
-  const STORAGE_KEY = "nv-ai-tutor-v1";
+  const STORAGE_KEY = "nv-ai-tutor-v2";
   const MAX_HISTORY = 40;
 
-  // ---------- Local knowledge (fallback when API unavailable) ----------
-  function localAnswer(q) {
-    const lower = String(q || "").toLowerCase();
-
-    if (/stage[s]?\s+of\s+labou?r|labou?r\s+stage/.test(lower)) {
-      return (
-        "Labour has four stages:\n\n" +
-        "1. First stage — onset of true labour to full cervical dilation (10 cm). Latent then active phase.\n" +
-        "2. Second stage — full dilation to birth of the baby.\n" +
-        "3. Third stage — birth of the baby to delivery of the placenta.\n" +
-        "4. Fourth stage — first 1–2 hours after the placenta (immediate postpartum).\n\n" +
-        "Key point: second stage begins only at full dilatation (10 cm). Ask if you want assessments or interventions for any stage."
-      );
-    }
-    if (/true\s+labou?r|false\s+labou?r|braxton/.test(lower)) {
-      return (
-        "True labour vs false labour:\n\n" +
-        "True labour\n" +
-        "• Regular contractions that get stronger, longer and closer together\n" +
-        "• Progressive cervical dilation and effacement\n" +
-        "• Pain often starts in the back and moves forward\n" +
-        "• Not relieved by rest or walking\n\n" +
-        "False labour (Braxton Hicks)\n" +
-        "• Irregular contractions\n" +
-        "• No cervical change\n" +
-        "• Often eases with rest, hydration or position change\n\n" +
-        "Clinical rule: only progressive cervical change confirms true labour."
-      );
-    }
-    if (/pph|postpartum\s+h(a)?emorrhage|bleeding\s+after\s+birth|4\s*t'?s|four\s*t/.test(lower)) {
-      return (
-        "Postpartum haemorrhage (PPH)\n\n" +
-        "Usually defined as blood loss >500 mL after vaginal birth or >1000 mL after caesarean.\n\n" +
-        "4 T’s (causes):\n" +
-        "1. Tone — uterine atony (most common)\n" +
-        "2. Trauma — lacerations, haematoma, rupture\n" +
-        "3. Tissue — retained placenta or clots\n" +
-        "4. Thrombin — coagulopathy\n\n" +
-        "Immediate nursing priorities: call for help, continuous fundal massage, ensure oxytocin is running, monitor vitals, prepare for further intervention. Follow your facility emergency obstetric protocol."
-      );
-    }
-    if (/nclex|high[\s-]?yield|exam\s+point/.test(lower)) {
-      return (
-        "High-yield points for labour nursing:\n\n" +
-        "• Differentiate true vs false labour (cervical change is the key)\n" +
-        "• Know the four stages and expected progress\n" +
-        "• Fetal heart rate monitoring is a core assessment\n" +
-        "• Danger signs: prolonged labour, fetal distress, cord prolapse, PPH\n" +
-        "• Encourage mobility and upright positions in the first stage when safe\n" +
-        "• Never leave a mother unattended in the second stage\n\n" +
-        "Say “give me a practice question” if you want to test yourself."
-      );
-    }
-    if (/kenya|moh|guideline|partograph|amtsl|active\s+management/.test(lower)) {
-      return (
-        "Kenyan clinical context (labour):\n\n" +
-        "Management follows Ministry of Health reproductive health guidance.\n\n" +
-        "Core principles:\n" +
-        "• Skilled birth attendance in a health facility\n" +
-        "• Partograph to monitor progress of labour\n" +
-        "• Respectful maternity care and continuous support\n" +
-        "• Active management of the third stage of labour (AMTSL) to prevent PPH\n" +
-        "• Timely recognition and referral of complications\n\n" +
-        "Ask for the steps of AMTSL or partograph interpretation if you need them."
-      );
-    }
-    if (/quiz|practice\s+question|test\s+me|mcq/.test(lower)) {
-      return (
-        "Practice question:\n\n" +
-        "A nurse is caring for a client in the first stage of labour. Which finding indicates progression from the latent to the active phase?\n\n" +
-        "A. Contractions every 5–10 minutes lasting 30 seconds\n" +
-        "B. Cervical dilation of 4 cm with regular contractions every 3–5 minutes\n" +
-        "C. Strong urge to push and bearing-down efforts\n" +
-        "D. Delivery of the placenta\n\n" +
-        "Reply with A, B, C or D and I will explain."
-      );
-    }
-    if (/^b\b|option\s*b|answer\s*b/.test(lower.trim()) || lower.trim() === "b") {
-      return (
-        "Correct — B.\n\n" +
-        "Active phase of the first stage is marked by progressive cervical dilation (commonly from about 4–6 cm onward depending on the guideline used) with stronger, more regular contractions. " +
-        "A describes early/latent pattern, C is second stage, D is third stage."
-      );
-    }
-
-    return (
-      "I can help with nursing topics such as:\n\n" +
-      "• Labour & delivery (stages, true vs false labour, assessments)\n" +
-      "• Complications (PPH, fetal distress, cord prolapse)\n" +
-      "• NCLEX / NCK-style high-yield points and practice questions\n" +
-      "• Kenyan guidelines (partograph, AMTSL, respectful care)\n" +
-      "• Drug concepts, care planning and ward reasoning\n\n" +
-      "Ask a specific question, for example:\n" +
-      "“Explain the stages of labour simply”\n" +
-      "“What are the 4 T’s of PPH?”\n" +
-      "“Give me a practice question on labour”"
-    );
-  }
-
-  // ---------- API call (uses existing NurseVault AI worker) ----------
+  // ---------- API call ----------
   async function callVaultAI(userText, history) {
-    const prior = (history || [])
-      .filter((m) => m.role === "user" || m.role === "assistant")
-      .slice(-8)
-      .map((m) => ({
-        role: m.role === "assistant" ? "assistant" : "user",
-        content: String(m.content || "").slice(0, 1200),
-      }));
-
-    const body = {
-      mode: "explain",
-      isFollowUp: true,
+    const body = JSON.stringify({
+      mode: "tutor",
       userQuestion: String(userText || "").slice(0, 2000),
-      question: "General nursing tutoring session (NurseVault AI Tutor).",
-      options: [],
-      correctAnswer: "",
-      explanation: "",
-      history: prior,
-    };
-
-    const headers = {
-      "Content-Type": "application/json",
-    };
-
-    // Attach session if the main app exposed one
-    try {
-      if (typeof sessionInfo !== "undefined" && sessionInfo && sessionInfo.token) {
-        headers["Authorization"] = "Bearer " + sessionInfo.token;
-      }
-      const sess = localStorage.getItem("nv_session");
-      if (sess) headers["X-NV-Session"] = sess.slice(0, 500);
-    } catch (e) {}
-
-    const res = await fetch(AI_URL, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-      credentials: "include",
+      history: (history || [])
+        .filter((m) => !m.error)
+        .slice(-6)
+        .map((m) => ({ role: m.role, content: String(m.content || "").slice(0, 2500) })),
     });
-
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || "AI request failed (" + res.status + ")");
-    }
-    const data = await res.json();
-    const text =
-      data.answer ||
-      data.explanation ||
-      data.reply ||
-      data.text ||
-      data.content ||
-      "";
-    if (!String(text).trim()) throw new Error("Empty AI response");
-    return String(text).trim();
+    const opts = { method: "POST", headers: { "Content-Type": "application/json" }, body: body };
+    // Same login handling as the exam explanations
+    const res = typeof nvAuthFetch === "function"
+      ? await nvAuthFetch(AI_URL, opts)
+      : await fetch(AI_URL, Object.assign({ credentials: "include" }, opts));
+    const data = await res.json().catch(() => ({}));
+    const text = String(data.answer || "").trim();
+    if (res.ok && text) return text;
+    const err = new Error("tutor request failed");
+    err.code = data.code || "";
+    // Only show the worker's own student-facing messages, never technical errors
+    if (err.code || res.status === 429 || res.status === 502 || res.status === 503) err.friendly = String(data.error || "").replace(/Vault AI/g, "Vault Tutor");
+    throw err;
   }
 
   // ---------- State ----------
   let messages = [];
   let sending = false;
 
+  let loadedKey = "";
+
+  // One chat history per account, so a shared phone does not show someone else's chat
+  function storeKey() {
+    return typeof nvUserKey === "function" ? nvUserKey(STORAGE_KEY) : STORAGE_KEY;
+  }
+
   function loadState() {
+    loadedKey = storeKey();
+    messages = [];
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
+      localStorage.removeItem("nv-ai-tutor-v1");
+      const parsed = JSON.parse(localStorage.getItem(loadedKey) || "{}");
       if (Array.isArray(parsed.messages)) messages = parsed.messages.slice(-MAX_HISTORY);
     } catch (e) {}
   }
 
   function saveState() {
     try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({ messages: messages.slice(-MAX_HISTORY) })
-      );
+      localStorage.setItem(loadedKey || storeKey(), JSON.stringify({ messages: messages.slice(-MAX_HISTORY) }));
     } catch (e) {}
   }
 
@@ -197,29 +71,47 @@
   }
 
   function formatReply(text) {
-    // Light formatting: paragraphs + simple lists
-    const lines = String(text || "").split(/\n+/);
     let html = "";
-    let inList = false;
-    lines.forEach((line) => {
+    let list = "";
+    const closeList = () => { if (list) { html += "</" + list + ">"; list = ""; } };
+    String(text || "").split(/\n+/).forEach((line) => {
       const t = line.trim();
       if (!t) return;
-      if (/^[•\-\*]\s+/.test(t) || /^\d+[\.)]\s+/.test(t)) {
-        if (!inList) {
-          html += "<ul>";
-          inList = true;
+      const bullet = /^[•\-\*]\s+/.test(t);
+      const num = /^(\d+)[\.)]\s+/.exec(t);
+      if (bullet || num) {
+        const tag = bullet ? "ul" : "ol";
+        if (list !== tag) {
+          closeList();
+          html += num ? '<ol start="' + Number(num[1]) + '">' : "<ul>";
+          list = tag;
         }
-        html += "<li>" + esc(t.replace(/^[•\-\*]\s+/, "").replace(/^\d+[\.)]\s+/, "")) + "</li>";
+        html += "<li>" + esc(t.replace(/^([•\-\*]|\d+[\.)])\s+/, "")) + "</li>";
       } else {
-        if (inList) {
-          html += "</ul>";
-          inList = false;
-        }
+        closeList();
         html += "<p>" + esc(t) + "</p>";
       }
     });
-    if (inList) html += "</ul>";
+    closeList();
     return html || "<p>" + esc(text) + "</p>";
+  }
+
+  // Splits "intro ## Title body ## Title body" into an overview and expandable subtopics
+  function formatLecture(m, index) {
+    const parts = String(m.content || "").split(/^\s*#{2,4}\s+/m);
+    const intro = parts.shift().trim();
+    if (!parts.length) return formatReply(intro);
+    const open = m.open || [];
+    const sections = parts.map((part, i) => {
+      const lines = part.split("\n");
+      const title = lines.shift().trim();
+      return '<details class="ait-sec" data-msg="' + index + '" data-sec="' + i + '"' + (open.indexOf(i) !== -1 ? " open" : "") + ">" +
+        "<summary>" + esc(title) + "</summary>" +
+        '<div class="ait-sec-body">' + formatReply(lines.join("\n").trim()) + "</div></details>";
+    }).join("");
+    return (intro ? formatReply(intro) : "") +
+      '<div class="ait-secs"><button type="button" class="ait-toggle-all">' +
+      (open.length === parts.length ? "Close all" : "Open all") + "</button>" + sections + "</div>";
   }
 
   // ---------- UI ----------
@@ -237,7 +129,7 @@
       '      <div class="ait-badge" aria-hidden="true">' +
       '        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M19 13l.75 2.25L22 16l-2.25.75L19 19l-.75-2.25L16 16l2.25-.75L19 13z"/></svg>' +
       "      </div>" +
-      '      <div><div class="ait-title">AI Tutor</div><div class="ait-sub">Ask any nursing question · NCLEX / NCK · Kenya</div></div>' +
+      '      <div><div class="ait-title">Vault Tutor</div><div class="ait-sub">Ask any nursing topic · NCK / NCLEX</div></div>' +
       "    </div>" +
       '    <div class="ait-top-actions">' +
       '      <button type="button" class="ait-ghost" id="aitNewChat">New chat</button>' +
@@ -248,7 +140,7 @@
       '  <div class="ait-suggestions" id="aitSuggestions"></div>' +
       '  <div class="ait-composer">' +
       '    <div class="ait-input-wrap">' +
-      '      <textarea id="aitInput" rows="1" placeholder="Ask about labour, PPH, NCK topics, guidelines…"></textarea>' +
+      '      <textarea id="aitInput" rows="1" placeholder="Ask about any nursing topic…"></textarea>' +
       '      <button type="button" class="ait-send" id="aitSend" aria-label="Send">' +
       '        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>' +
       "      </button>" +
@@ -382,7 +274,21 @@
       .ait-send:disabled{opacity:.45}
       .ait-hint{margin:8px 2px 0;text-align:center;font-size:.72rem;color:var(--ink-50)}
 
+      .ait-row.user{scroll-margin-top:calc(var(--nv-header-h,80px) + 56px)}
+      .ait-secs{margin-top:10px;display:flex;flex-direction:column;gap:6px;min-width:min(70vw,480px)}
+      .ait-toggle-all{align-self:flex-end;border:0;background:none;color:var(--green-dark);font-size:.75rem;font-weight:600;padding:2px 0;text-decoration:underline}
+      .ait-sec{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+      .ait-sec summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;font-weight:600;color:var(--green-dark)}
+      .ait-sec summary::-webkit-details-marker{display:none}
+      .ait-sec summary::after{content:"+";font-size:1.15rem;line-height:1}
+      .ait-sec[open] summary::after{content:"\\2212"}
+      .ait-sec-body{padding:2px 12px 11px;border-top:1px solid var(--line)}
+      .ait-sec-body p:first-child{margin-top:8px}
+      .ait-bubble.bot ol{margin:.35rem 0 .55rem;padding-left:1.3rem}
+      .ait-bubble .ait-login,.ait-bubble .ait-retry{margin-top:8px}
+
       @media(max-width:760px){
+        .ait-composer{bottom:72px;background:var(--paper)}
         .ait-shell{min-height:calc(100vh - 100px);padding:12px 12px 0}
         .ait-title{font-size:1.05rem}
       }
@@ -398,33 +304,35 @@
         '<div class="ait-row">' +
         '<div class="ait-avatar bot">AI</div>' +
         '<div class="ait-bubble bot">' +
-        "<p><strong>Welcome to NurseVault AI Tutor.</strong></p>" +
-        "<p>Ask anything about nursing concepts, labour, complications, NCK/NCLEX points, or Kenyan clinical guidelines.</p>" +
+        "<p><strong>Welcome to NurseVault Vault Tutor.</strong></p>" +
+        "<p>Ask a nursing question. You will get a short answer, then subtopics you can tap to open.</p>" +
         "</div></div>";
       return;
     }
     box.innerHTML = messages
-      .map((m) => {
+      .map((m, index) => {
         if (m.role === "user") {
           return (
             '<div class="ait-row user">' +
-            '<div class="ait-bubble user">' +
-            esc(m.content) +
-            "</div>" +
+            '<div class="ait-bubble user">' + esc(m.content) + "</div>" +
             '<div class="ait-avatar me">You</div>' +
             "</div>"
           );
         }
-        return (
-          '<div class="ait-row">' +
-          '<div class="ait-avatar bot">AI</div>' +
-          '<div class="ait-bubble bot">' +
-          formatReply(m.content) +
-          "</div></div>"
-        );
+        let inner = formatLecture(m, index);
+        if (m.error) {
+          if (m.code === "LOGIN") inner += '<button type="button" class="ait-chip ait-login">Log in</button>';
+          else if (m.code !== "QUOTA" && m.code !== "VERIFY" && index === messages.length - 1) inner += '<button type="button" class="ait-chip ait-retry">Try again</button>';
+        }
+        return '<div class="ait-row"><div class="ait-avatar bot">AI</div><div class="ait-bubble bot">' + inner + "</div></div>";
       })
       .join("");
-    box.scrollTop = box.scrollHeight;
+  }
+
+  // Bring the newest question to the top so the answer reads from its start
+  function showLatest() {
+    const rows = document.querySelectorAll("#aitMessages .ait-row.user");
+    if (rows.length) rows[rows.length - 1].scrollIntoView({ block: "start" });
   }
 
   function renderSuggestions() {
@@ -435,11 +343,11 @@
       return;
     }
     const chips = [
-      "Explain the stages of labour",
-      "True vs false labour",
-      "4 T's of postpartum haemorrhage",
-      "NCLEX high-yield points for labour",
-      "Kenyan guidelines for third stage",
+      "Explain diabetic ketoacidosis",
+      "Nursing care for pneumonia",
+      "How does heparin work?",
+      "Stages of labour",
+      "Signs of dehydration in a child",
       "Give me a practice question",
     ];
     el.innerHTML = chips
@@ -477,40 +385,80 @@
     const sendBtn = document.getElementById("aitSend");
     if (sendBtn) sendBtn.disabled = true;
 
-    messages.push({ role: "user", content: q, at: Date.now() });
+    if (storeKey() !== loadedKey) loadState();
+    const chat = messages;
+    const prior = chat.slice();
+    chat.push({ role: "user", content: q, at: Date.now() });
     renderMessages();
     renderSuggestions();
     showTyping(true);
+    showLatest();
 
-    let reply = "";
+    let reply;
     try {
-      reply = await callVaultAI(q, messages);
+      reply = { role: "assistant", content: await callVaultAI(q, prior), at: Date.now() };
     } catch (e) {
-      // Graceful fallback — still useful offline / rate-limited
-      reply = localAnswer(q);
-      if (e && /429|Too many/i.test(String(e.message))) {
-        reply =
-          "You have reached the current AI limit for this network or account. Here is a local summary instead:\n\n" +
-          reply;
-      }
+      reply = {
+        role: "assistant",
+        content: (e && e.friendly) || "The tutor could not answer just now. Check your connection and try again.",
+        code: (e && e.code) || "",
+        error: true,
+        at: Date.now(),
+      };
     }
 
     showTyping(false);
-    messages.push({ role: "assistant", content: reply, at: Date.now() });
-    saveState();
-    renderMessages();
-    renderSuggestions();
+    // Ignore the reply if the chat was cleared or the account changed while waiting
+    if (chat === messages && storeKey() === loadedKey) {
+      messages.push(reply);
+      saveState();
+      renderMessages();
+      renderSuggestions();
+      showLatest();
+    }
 
     sending = false;
     if (sendBtn) sendBtn.disabled = false;
     const input = document.getElementById("aitInput");
     if (input) {
       input.value = "";
-      input.focus();
+      input.style.height = "auto";
     }
   }
 
+  let bound = false;
+
   function bindUI() {
+    if (bound) return;
+    bound = true;
+    const box = document.getElementById("aitMessages");
+    box.addEventListener("toggle", (e) => {
+      const d = e.target;
+      const m = messages[d.getAttribute && d.getAttribute("data-msg")];
+      if (!m) return;
+      const i = Number(d.getAttribute("data-sec"));
+      m.open = (m.open || []).filter((n) => n !== i);
+      if (d.open) m.open.push(i);
+      const wrap = d.parentNode;
+      const all = wrap.querySelectorAll("details");
+      wrap.querySelector(".ait-toggle-all").textContent = m.open.length === all.length ? "Close all" : "Open all";
+      saveState();
+    }, true);
+    box.addEventListener("click", (e) => {
+      const all = e.target.closest(".ait-toggle-all");
+      if (all) {
+        const items = all.parentNode.querySelectorAll("details");
+        const openIt = all.textContent === "Open all";
+        items.forEach((d) => { d.open = openIt; });
+        return;
+      }
+      if (e.target.closest(".ait-login") && typeof openAccountModal === "function") openAccountModal();
+      if (e.target.closest(".ait-retry") && !sending) {
+        const failed = messages.pop();
+        const asked = messages.pop();
+        if (failed && asked) sendText(asked.content);
+      }
+    });
     const input = document.getElementById("aitInput");
     const send = document.getElementById("aitSend");
     const clear = document.getElementById("aitClear");
@@ -559,29 +507,25 @@
 
   // ---------- Routing + side nav (non-invasive) ----------
   function openAiTutorPage() {
-    const page = ensurePage();
+    ensurePage();
     injectStyles();
     // Prefer official setPage if available
     if (typeof setPage === "function") {
       try {
-        setPage("ai-tutor", "AI Tutor — NurseVault");
+        setPage("ai-tutor", "Vault Tutor — NurseVault");
       } catch (e) {
         document.body.dataset.page = "ai-tutor";
         document.body.classList.add("sub-page");
-        document.title = "AI Tutor — NurseVault";
+        document.title = "Vault Tutor — NurseVault";
       }
     } else {
       document.body.dataset.page = "ai-tutor";
       document.body.classList.add("sub-page");
-      document.title = "AI Tutor — NurseVault";
+      document.title = "Vault Tutor — NurseVault";
     }
     // Force show in case setPage does not know ai-tutor
     document.body.dataset.page = "ai-tutor";
     document.body.classList.add("sub-page");
-    if (page) {
-      page.style.display = "block";
-      page.style.visibility = "visible";
-    }
     injectSideNavLink();
     loadState();
     renderMessages();
@@ -620,7 +564,7 @@
         '<circle cx="15" cy="10.5" r=".9" fill="currentColor" stroke="none"/>' +
         "</svg>" +
         "</span>" +
-        "<span>AI Tutor</span>";
+        "<span>Vault Tutor</span>";
       // Place after Dashboard (first item) when present
       const first = list.querySelector(".cat-item");
       if (first && first.nextSibling) list.insertBefore(el, first.nextSibling);
@@ -650,6 +594,15 @@
     onHash();
 
     window.addEventListener("hashchange", onHash);
+
+    // Swap the visible chat if someone logs in or out while the tutor is open
+    setInterval(() => {
+      if (document.body.dataset.page === "ai-tutor" && !sending && storeKey() !== loadedKey) {
+        loadState();
+        renderMessages();
+        renderSuggestions();
+      }
+    }, 1000);
 
     // Re-inject nav link when main app re-renders sidebar
     const list = document.getElementById("sideNavList");
