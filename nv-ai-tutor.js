@@ -129,7 +129,7 @@
       '      <div class="ait-badge" aria-hidden="true">' +
       '        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M19 13l.75 2.25L22 16l-2.25.75L19 19l-.75-2.25L16 16l2.25-.75L19 13z"/></svg>' +
       "      </div>" +
-      '      <div><div class="ait-title">Vault Tutor</div><div class="ait-sub">Ask any nursing topic · NCK / NCLEX</div></div>' +
+      '      <div><div class="ait-title">Vault Tutor</div><div class="ait-sub">Ask any nursing topic</div></div>' +
       "    </div>" +
       '    <div class="ait-top-actions">' +
       '      <button type="button" class="ait-ghost" id="aitNewChat">New chat</button>' +
@@ -581,6 +581,24 @@
     el.classList.toggle("active", !!isActive);
   }
 
+  // Tile on the "Resource library" (Categories) page
+  function injectCategoryTile() {
+    const grid = document.getElementById("categoriesGrid");
+    if (!grid || !grid.firstElementChild || grid.querySelector("[data-ait-tile]")) return;
+    const tile = document.createElement("a");
+    tile.className = "cat-tile";
+    tile.href = "#/ai-tutor";
+    tile.setAttribute("data-ait-tile", "1");
+    tile.style.setProperty("--c", "#B43C72");
+    tile.innerHTML =
+      '<span class="cat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M19 13l.75 2.25L22 16l-2.25.75L19 19l-.75-2.25L16 16l2.25-.75L19 13z"/></svg></span>' +
+      "<h3>Vault Tutor</h3>" +
+      "<p>Ask any nursing topic and get a short answer, then subtopics you can open like a lecture.</p>" +
+      '<span class="cat-tile-count">Ask a question</span>';
+    grid.insertBefore(tile, grid.firstElementChild.nextSibling);
+  }
+
   function onHash() {
     const h = (location.hash || "").replace(/^#/, "");
     if (h === "/ai-tutor" || h === "ai-tutor") {
@@ -595,6 +613,12 @@
     onHash();
 
     window.addEventListener("hashchange", onHash);
+
+    injectCategoryTile();
+    const grid = document.getElementById("categoriesGrid");
+    if (grid && typeof MutationObserver !== "undefined") {
+      new MutationObserver(injectCategoryTile).observe(grid, { childList: true });
+    }
 
     // Swap the visible chat if someone logs in or out while the tutor is open
     setInterval(() => {
