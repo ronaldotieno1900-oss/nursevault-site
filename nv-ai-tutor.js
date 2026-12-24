@@ -10,29 +10,43 @@
   const STORAGE_KEY = "nv-ai-tutor-v2";
   const MAX_HISTORY = 40;
 
+  const NCK_URL = typeof NCK_BANK_API_URL === "string" && NCK_BANK_API_URL && !NCK_BANK_API_URL.includes("REPLACE")
+    ? NCK_BANK_API_URL.replace(/\/$/, "") : "https://nck.nursevault.co.ke";
+
+  // Same login handling as the exam explanations
+  function authPost(url, payload) {
+    const opts = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) };
+    return typeof nvAuthFetch === "function"
+      ? nvAuthFetch(url, opts)
+      : fetch(url, Object.assign({ credentials: "include" }, opts));
+  }
+
   // ---------- API call ----------
-  async function callVaultAI(userText, history) {
-    const body = JSON.stringify({
+  async function callVaultAI(userText, history, extra) {
+    const res = await authPost(AI_URL, {
       mode: "tutor",
       userQuestion: String(userText || "").slice(0, 2000),
+      task: extra.task || "ask",
+      topic: String(extra.topic || "").slice(0, 500),
+      cadre: cadre(),
       history: (history || [])
         .filter((m) => !m.error)
         .slice(-6)
-        .map((m) => ({ role: m.role, content: String(m.content || "").slice(0, 2500) })),
+        .map((m) => ({ role: m.role, content: String(m.content || "").slice(0, m.role === "user" ? 2000 : 4000) })),
     });
-    const opts = { method: "POST", headers: { "Content-Type": "application/json" }, body: body };
-    // Same login handling as the exam explanations
-    const res = typeof nvAuthFetch === "function"
-      ? await nvAuthFetch(AI_URL, opts)
-      : await fetch(AI_URL, Object.assign({ credentials: "include" }, opts));
     const data = await res.json().catch(() => ({}));
     const text = String(data.answer || "").trim();
-    if (res.ok && text) return text;
+    if (res.ok && (text || (data.quiz && data.quiz.length))) return data;
     const err = new Error("tutor request failed");
     err.code = data.code || "";
     // Only show the worker's own student-facing messages, never technical errors
     if (err.code || res.status === 429 || res.status === 502 || res.status === 503) err.friendly = String(data.error || "").replace(/Vault AI/g, "Vault Tutor");
     throw err;
+  }
+
+  // ---------- Cadre ----------
+  function cadre() {
+    try { return localStorage.getItem("nv-ai-cadre") === "BScN" ? "BScN" : "KRCHN"; } catch (e) { return "KRCHN"; }
   }
 
   // ---------- State ----------
@@ -161,6 +175,138 @@
       (open.length === parts.length ? "Close all" : "Open all") + "</button>" + sections + "</div>";
   }
 
+  // ---------- Related NurseVault resources (only ones that are published) ----------
+  const RELATED = [
+    ["dc-cv", /heart|cardiac|hypertens|blood pressure|angina|arrhythm|shock/],
+    ["dc-resp", /asthma|copd|pneumonia|respirat|airway|oxygen/],
+    ["dc-gi", /diarrh|vomit|ulcer|liver|bowel|gastr|constipat/],
+    ["dc-endo", /diabet|insulin|thyroid|ketoacidosis|glucose|hormone/],
+    ["dc-cns", /seizure|epilep|eclampsia|psych|depress|schizo|stroke|meningitis/],
+    ["dc-pain", /pain|analges|inflamm|arthrit|fever/],
+    ["dc-infect", /infect|antibiotic|tuberculosis|\btb\b|malaria|hiv|sepsis/],
+    ["dc-blood", /anaemi|anemi|haemorrh|hemorrh|clot|heparin|warfarin|platelet|thrombo/],
+    ["dc-gu", /kidney|renal|urin|fluid|dehydrat|electrolyte/],
+    ["dc-em", /emergenc|anaphyla|arrest|antidote|overdose|poison/],
+    [201, /asthma|copd|pneumonia|respirat|airway|oxygen/],
+    [202, /vital signs|assessment|hand hygiene|fundamental|wound/],
+    ["medsurg-notes", /heart|kidney|diabet|pneumonia|surg|stroke|liver/],
+    ["patho-notes", /pathophysiolog/],
+    ["maternity-notes", /labour|labor|pregnan|eclampsia|partograph|newborn|neonat|postpartum|antenatal|pph/],
+    [501, /injection|wound|vital signs|history taking|hand hygiene|osce/],
+  ];
+
+  function relatedFor(topic) {
+    const links = [];
+    const t = String(topic || "").toLowerCase();
+    if (typeof catalog !== "undefined") {
+      const items = [];
+      catalog.forEach((p) => (p.isParent ? p.subItems : [p]).forEach((x) => items.push({ item: x, cat: p.category })));
+      RELATED.forEach(([id, re]) => {
+        const hit = items.find((x) => x.item.id === id && x.item.ready);
+        if (hit && re.test(t) && links.length < 3) links.push([hit.item.name, "#/" + hit.cat]);
+      });
+    }
+    links.push(["NCK practice questions", "#/nck-prep"]);
+    return '<div class="ait-related"><span>Study next:</span>' +
+      links.map(([name, href]) => '<a href="' + href + '">' + esc(name) + "</a>").join("") + "</div>";
+  }
+
+  // ---------- Quiz ----------
+  function formatQuiz(m, index) {
+    const picks = m.picks || {};
+    const done = Object.keys(picks).length;
+    const score = m.quiz.filter((q, i) => picks[i] === q.answer).length;
+    const body = m.quiz.map((q, i) => {
+      const picked = picks[i];
+      const answered = picked !== undefined;
+      return '<div class="ait-q"><p><strong>' + (m.start + i) + ".</strong> " + esc(q.stem) + ' <span class="ait-tag">' + esc(m.cadre) + "</span></p>" +
+        q.options.map((o, k) => {
+          const cls = !answered ? "" : k === q.answer ? " right" : k === picked ? " wrong" : "";
+          const mark = cls === " right" ? " &#10003;" : cls === " wrong" ? " &#10007;" : "";
+          return '<button type="button" class="ait-opt' + cls + '" data-q="' + i + '" data-o="' + k + '"' + (answered ? " disabled" : "") + ">" +
+            "ABCD"[k] + ". " + esc(o) + mark + "</button>";
+        }).join("") +
+        (answered ? '<p class="ait-why">' + esc(q.reason) + "</p>" : "") + "</div>";
+    }).join("");
+    return "<p><strong>Quiz: " + esc(m.topic) + "</strong></p>" + body +
+      (done === m.quiz.length ? '<p class="ait-score">You scored ' + score + " of " + m.quiz.length + ".</p>" : "");
+  }
+
+  // Question numbers carry on from one quiz to the next
+  function takeNumbers(count) {
+    const key = loadedKey + "-qn";
+    let start = 1;
+    try {
+      start = Number(localStorage.getItem(key)) || 1;
+      localStorage.setItem(key, String(start + count));
+    } catch (e) {}
+    return start;
+  }
+
+  // ---------- Buttons under an answer ----------
+  function extrasFor(m, index) {
+    const lecture = !m.quiz && /^\s*##/m.test(m.content);
+    const btn = (act, label) => '<button type="button" class="ait-chip" data-act="' + act + '">' + label + "</button>";
+    let html = "";
+    if (m.sources && m.sources.length) html += '<p class="ait-source">Uses NurseVault notes: ' + esc(m.sources.join(", ")) + "</p>";
+    if (lecture) html += relatedFor((m.topic || "") + " " + m.content.split(/^\s*##/m)[0]);
+    html += '<div class="ait-actions" data-msg="' + index + '">' +
+      (lecture ? btn("quiz", "Quiz me on this") + btn("simpler", "Explain simpler") + btn("case", "Case scenario") : "") +
+      btn("save", "Save / print") +
+      (m.reported ? '<span class="ait-sent">Report sent</span>' : btn("report", "Report an error")) + "</div>";
+    if (m.reporting && !m.reported) {
+      html += '<div class="ait-report" data-msg="' + index + '"><textarea rows="3" maxlength="180" placeholder="What is wrong?"></textarea>' +
+        '<button type="button" class="ait-chip" data-act="send-report">Send report</button><span class="ait-report-status"></span></div>';
+    }
+    return html;
+  }
+
+  // Goes to the same list as flagged exam questions in your Admin page
+  async function sendReport(m, box) {
+    const note = box.querySelector("textarea").value.trim();
+    const status = box.querySelector(".ait-report-status");
+    if (!note) { status.textContent = "Say what is wrong first."; return; }
+    status.textContent = "Sending…";
+    const answer = m.quiz
+      ? m.quiz.map((q, i) => (m.start + i) + ". " + q.stem + " [" + q.options[q.answer] + "]").join(" ")
+      : m.content;
+    try {
+      const res = await authPost(NCK_URL + "/report-question", {
+        questionText: ("[Vault Tutor] WRONG: " + note + " | ASKED: " + (m.topic || "") + " | ANSWER: " + answer).slice(0, 800),
+        questionId: "vault-tutor",
+        subject: "Vault Tutor",
+        cadre: cadre(),
+        reason: note,
+      });
+      if (!res.ok) {
+        status.textContent = res.status === 401 ? "Please log in to send a report." : "Could not send. Please try again later.";
+        return;
+      }
+      m.reported = true;
+      saveState();
+      renderMessages();
+    } catch (e) {
+      status.textContent = "Could not send. Check your connection.";
+    }
+  }
+
+  function printAnswer(m, index) {
+    const old = document.getElementById("aitPrint");
+    if (old) old.remove();
+    const sheet = document.createElement("div");
+    sheet.id = "aitPrint";
+    const bubble = document.querySelectorAll("#aitMessages > .ait-row")[index].querySelector(".ait-bubble").cloneNode(true);
+    bubble.querySelectorAll(".ait-actions,.ait-report,.ait-related,.ait-toggle-all").forEach((el) => el.remove());
+    bubble.querySelectorAll("details").forEach((d) => { d.open = true; });
+    sheet.innerHTML = "<h1>NurseVault Vault Tutor</h1><h2>" + esc(m.topic || "") + "</h2>" + bubble.innerHTML +
+      "<p><small>Educational use only. Confirm doses and protocols with your facility guidelines.</small></p>";
+    document.body.appendChild(sheet);
+    document.body.classList.add("ait-printing");
+    const done = () => { document.body.classList.remove("ait-printing"); sheet.remove(); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    window.print();
+  }
+
   // ---------- UI ----------
   function ensurePage() {
     let page = document.getElementById("ai-tutor-page");
@@ -183,6 +329,7 @@
       '      <button type="button" class="ait-ghost" id="aitClear">Clear</button>' +
       "    </div>" +
       "  </div>" +
+      '  <label class="ait-cadre">I am studying <select id="aitCadre"><option value="KRCHN">KRCHN</option><option value="BScN">BScN</option></select></label>' +
       '  <div class="ait-messages" id="aitMessages" role="log" aria-live="polite"></div>' +
       '  <div class="ait-suggestions" id="aitSuggestions"></div>' +
       '  <div class="ait-composer">' +
@@ -341,6 +488,36 @@
       .ait-pic img{display:block;width:100%;max-width:520px;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
       .ait-pic figcaption{font-size:.75rem;color:var(--ink-70);margin-top:5px}
       .ait-pic small{display:block;color:var(--ink-50)}
+      .ait-cadre{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px 2px 0;font-size:.78rem;color:var(--ink-70)}
+      .ait-cadre select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 10px;font:inherit;font-weight:600}
+      .ait-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);align-items:center}
+      .ait-actions .ait-chip{padding:6px 10px}
+      .ait-sent,.ait-report-status{font-size:.75rem;color:var(--ink-50)}
+      .ait-report{margin-top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+      .ait-report textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
+      .ait-source{margin-top:8px;font-size:.75rem;color:var(--ink-50)}
+      .ait-related{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:.8rem}
+      .ait-related span{color:var(--ink-50)}
+      .ait-related a{color:var(--green-dark);font-weight:600;text-decoration:underline}
+      .ait-q{margin:12px 0}
+      .ait-tag{font-size:.68rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--ink-50);white-space:nowrap}
+      .ait-opt{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:.86rem}
+      .ait-opt.right{border-color:#1d7a46;background:color-mix(in srgb,#1d7a46 14%,var(--surface))}
+      .ait-opt.wrong{border-color:#c0392b;background:color-mix(in srgb,#c0392b 12%,var(--surface))}
+      .ait-why{font-size:.84rem;color:var(--ink-70)}
+      .ait-score{font-weight:700}
+      #aitPrint{display:none}
+      @media print{
+        body.ait-printing > *:not(#aitPrint){display:none!important}
+        body.ait-printing{background:#fff!important;padding:0!important}
+        body.ait-printing::before,body.ait-printing::after{display:none!important}
+        body.ait-printing #aitPrint{display:block!important;color:#000;font-size:11pt;line-height:1.45}
+        #aitPrint h1{font-size:14pt} #aitPrint h2{font-size:13pt}
+        #aitPrint summary{font-weight:700;list-style:none;margin-top:10px}
+        #aitPrint img{max-width:100%}
+        #aitPrint .ait-node{border:1px solid #555;padding:4px;margin:2px;text-align:center;flex:1}
+        #aitPrint .ait-flow-row{display:flex} #aitPrint .ait-arrow{text-align:center}
+      }
       .ait-bubble.bot ol{margin:.35rem 0 .55rem;padding-left:1.3rem}
       .ait-bubble .ait-login,.ait-bubble .ait-retry{margin-top:8px}
 
@@ -376,8 +553,9 @@
             "</div>"
           );
         }
-        let inner = formatLecture(m, index);
+        let inner = m.quiz ? formatQuiz(m, index) : formatLecture(m, index);
         if (!m.error && messages[index - 1]) inner = picturesFor(messages[index - 1].content) + inner;
+        if (!m.error) inner += extrasFor(m, index);
         if (m.error) {
           if (m.code === "LOGIN") inner += '<button type="button" class="ait-chip ait-login">Log in</button>';
           else if (m.code !== "QUOTA" && m.code !== "VERIFY" && index === messages.length - 1) inner += '<button type="button" class="ait-chip ait-retry">Try again</button>';
@@ -436,8 +614,9 @@
     box.scrollTop = box.scrollHeight;
   }
 
-  async function sendText(text) {
+  async function sendText(text, extra) {
     const q = String(text || "").trim();
+    extra = extra || {};
     if (!q || sending) return;
     sending = true;
     const sendBtn = document.getElementById("aitSend");
@@ -446,7 +625,7 @@
     if (storeKey() !== loadedKey) loadState();
     const chat = messages;
     const prior = chat.slice();
-    chat.push({ role: "user", content: q, at: Date.now() });
+    chat.push({ role: "user", content: q, task: extra.task, topic: extra.topic, at: Date.now() });
     renderMessages();
     renderSuggestions();
     showTyping(true);
@@ -454,7 +633,19 @@
 
     let reply;
     try {
-      reply = { role: "assistant", content: await callVaultAI(q, prior), at: Date.now() };
+      const data = await callVaultAI(q, prior, extra);
+      const topic = extra.topic || q;
+      reply = { role: "assistant", topic: topic, sources: data.sources || [], at: Date.now() };
+      if (data.quiz) {
+        reply.quiz = data.quiz;
+        reply.picks = {};
+        reply.cadre = data.cadre;
+        reply.start = takeNumbers(data.quiz.length);
+        // What the tutor remembers of the quiz for follow-up questions
+        reply.content = data.quiz.map((x, i) => (reply.start + i) + ". " + x.stem + " Answer: " + x.options[x.answer]).join("\n");
+      } else {
+        reply.content = String(data.answer).trim();
+      }
     } catch (e) {
       reply = {
         role: "assistant",
@@ -510,11 +701,42 @@
         items.forEach((d) => { d.open = openIt; });
         return;
       }
+      const opt = e.target.closest(".ait-opt");
+      if (opt) {
+        const row = opt.closest(".ait-row");
+        const m = messages[Array.prototype.indexOf.call(box.children, row)];
+        if (m && m.quiz) {
+          m.picks[opt.getAttribute("data-q")] = Number(opt.getAttribute("data-o"));
+          saveState();
+          const y = window.scrollY;
+          renderMessages();
+          window.scrollTo(0, y);
+        }
+        return;
+      }
+      const act = e.target.closest("[data-act]");
+      if (act) {
+        const holder = act.closest("[data-msg]");
+        const index = Number(holder.getAttribute("data-msg"));
+        const m = messages[index];
+        if (!m) return;
+        const what = act.getAttribute("data-act");
+        const labels = { quiz: "Quiz me on this", simpler: "Explain that more simply", case: "Give me a case scenario on this" };
+        if (labels[what]) sendText(labels[what], { task: what, topic: m.topic });
+        else if (what === "save") printAnswer(m, index);
+        else if (what === "report") {
+          m.reporting = !m.reporting;
+          const y = window.scrollY;
+          renderMessages();
+          window.scrollTo(0, y);
+        } else if (what === "send-report") sendReport(m, holder);
+        return;
+      }
       if (e.target.closest(".ait-login") && typeof openAccountModal === "function") openAccountModal();
       if (e.target.closest(".ait-retry") && !sending) {
         const failed = messages.pop();
         const asked = messages.pop();
-        if (failed && asked) sendText(asked.content);
+        if (failed && asked) sendText(asked.content, { task: asked.task, topic: asked.topic });
       }
     });
     const input = document.getElementById("aitInput");
@@ -522,6 +744,11 @@
     const clear = document.getElementById("aitClear");
     const neu = document.getElementById("aitNewChat");
     const sug = document.getElementById("aitSuggestions");
+    const level = document.getElementById("aitCadre");
+    if (level) {
+      level.value = cadre();
+      level.onchange = () => { try { localStorage.setItem("nv-ai-cadre", level.value); } catch (e) {} };
+    }
 
     if (send) send.onclick = () => sendText(input && input.value);
     if (input) {

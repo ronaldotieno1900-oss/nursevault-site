@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vault Tutor notes (admin)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;background:#F6F5F1;color:#1c2b26}
+h1{color:#173F35;font-size:1.3rem}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:.9rem}
+input,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit}
+button{margin:10px 8px 0 0;padding:9px 16px;border:0;border-radius:8px;background:#173F35;color:#fff;font:inherit;cursor:pointer}
+li{margin:10px 0;background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px;list-style:none}
+ul{padding:0}
+small{color:#666;display:block}
+</style>
+</head>
+<body>
+<h1>Vault Tutor: your checked notes</h1>
+<p>When a student's question contains one of a note's keywords, the tutor bases its answer on that note.</p>
+<label for="key">Admin key</label>
+<input id="key" type="password" autocomplete="off">
+<button type="button" id="load">Open my notes</button>
+<p id="status" role="status"></p>
+<label for="title">Title (students see this)</label>
+<input id="title" maxlength="120">
+<label for="keywords">Keywords, separated by commas</label>
+<input id="keywords" placeholder="eclampsia, magnesium sulphate">
+<label for="text">Note (up to 8,000 characters)</label>
+<textarea id="text" rows="10" maxlength="8000"></textarea>
+<button type="button" id="save">Save note</button>
+<button type="button" id="reset">Clear form</button>
+<ul id="list"></ul>
+<script src="tutor-notes.js"></script>
+</body>
+</html>
