@@ -70,13 +70,29 @@
       .replace(/"/g, "&quot;");
   }
 
+  // A diagram block: each line is a step, "a | b" puts boxes side by side
+  function formatDiagram(title, rows) {
+    const steps = rows.map((row) =>
+      '<div class="ait-flow-row">' +
+      row.split("|").map((c) => c.trim()).filter(Boolean).map((c) => '<div class="ait-node">' + esc(c) + "</div>").join("") +
+      "</div>"
+    ).join('<div class="ait-arrow" aria-hidden="true">&#8595;</div>');
+    return '<figure class="ait-flow">' + (title ? "<figcaption>" + esc(title) + "</figcaption>" : "") + steps + "</figure>";
+  }
+
   function formatReply(text) {
     let html = "";
     let list = "";
+    let flow = null;
+    const endFlow = () => { if (flow && flow.rows.length) html += formatDiagram(flow.title, flow.rows); flow = null; };
     const closeList = () => { if (list) { html += "</" + list + ">"; list = ""; } };
     String(text || "").split(/\n+/).forEach((line) => {
       const t = line.trim();
       if (!t) return;
+      const start = /^\[flow\]\s*(.*)$/i.exec(t);
+      if (start) { endFlow(); closeList(); flow = { title: start[1], rows: [] }; return; }
+      if (/^\[\/flow\]/i.test(t)) { endFlow(); return; }
+      if (flow) { flow.rows.push(t.replace(/^([•\-\*]|\d+[\.)]|↓|->|→)\s*/, "")); return; }
       const bullet = /^[•\-\*]\s+/.test(t);
       const num = /^(\d+)[\.)]\s+/.exec(t);
       if (bullet || num) {
@@ -93,7 +109,38 @@
       }
     });
     closeList();
+    endFlow();
     return html || "<p>" + esc(text) + "</p>";
+  }
+
+  // ---------- Diagram library (diagrams/list.json) ----------
+  let library = [];
+
+  function loadLibrary() {
+    fetch("diagrams/list.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => {
+        library = Array.isArray(list) ? list : [];
+        if (document.body.dataset.page === "ai-tutor" && !sending) renderMessages();
+      })
+      .catch(() => {});
+  }
+
+  // Pictures whose keywords appear, as whole words, in the student's question (2 at most)
+  function picturesFor(question) {
+    const words = (t) => " " + String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
+    const q = words(question);
+    return library
+      .filter((d) => d && /^[\w .()-]+\.(png|jpe?g|svg|webp)$/i.test(d.file) &&
+        (d.keywords || []).some((k) => words(k).trim() && q.indexOf(words(k)) !== -1))
+      .slice(0, 2)
+      .map((d) => {
+        const src = "diagrams/" + encodeURIComponent(d.file);
+        return '<figure class="ait-pic"><a href="' + src + '" target="_blank" rel="noopener">' +
+          '<img src="' + src + '" alt="' + esc(d.title) + '"></a><figcaption>' + esc(d.title) +
+          (d.credit ? "<small>" + esc(d.credit) + "</small>" : "") + "</figcaption></figure>";
+      })
+      .join("");
   }
 
   // Splits "intro ## Title body ## Title body" into an overview and expandable subtopics
@@ -285,6 +332,15 @@
       .ait-sec[open] summary::after{content:"\\2212"}
       .ait-sec-body{padding:2px 12px 11px;border-top:1px solid var(--line)}
       .ait-sec-body p:first-child{margin-top:8px}
+      .ait-flow{margin:10px 0;display:flex;flex-direction:column;align-items:stretch;gap:2px}
+      .ait-flow figcaption{font-size:.75rem;font-weight:700;color:var(--ink-70);text-align:center;margin-bottom:6px}
+      .ait-flow-row{display:flex;gap:6px;justify-content:center}
+      .ait-node{flex:1;min-width:0;overflow-wrap:break-word;text-align:center;padding:8px 9px;border-radius:10px;font-size:.82rem;line-height:1.35;border:1.5px solid #B43C72;background:color-mix(in srgb,#B43C72 9%,var(--surface));color:var(--ink)}
+      .ait-arrow{text-align:center;color:#B43C72;font-weight:700;line-height:1.1}
+      .ait-pic{margin:0 0 10px}
+      .ait-pic img{display:block;width:100%;max-width:520px;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+      .ait-pic figcaption{font-size:.75rem;color:var(--ink-70);margin-top:5px}
+      .ait-pic small{display:block;color:var(--ink-50)}
       .ait-bubble.bot ol{margin:.35rem 0 .55rem;padding-left:1.3rem}
       .ait-bubble .ait-login,.ait-bubble .ait-retry{margin-top:8px}
 
@@ -321,6 +377,7 @@
           );
         }
         let inner = formatLecture(m, index);
+        if (!m.error && messages[index - 1]) inner = picturesFor(messages[index - 1].content) + inner;
         if (m.error) {
           if (m.code === "LOGIN") inner += '<button type="button" class="ait-chip ait-login">Log in</button>';
           else if (m.code !== "QUOTA" && m.code !== "VERIFY" && index === messages.length - 1) inner += '<button type="button" class="ait-chip ait-retry">Try again</button>';
@@ -607,6 +664,7 @@
   }
 
   function boot() {
+    loadLibrary();
     injectStyles();
     ensurePage();
     injectSideNavLink();

@@ -1,0 +1,18 @@
+HOW TO ADD PICTURES TO VAULT TUTOR
+
+1. Put the picture in this folder (png, jpg or svg). Use a simple name, e.g. female-pelvis.png
+2. Open list.json and add a block for it. Put a comma between blocks:
+
+  {
+    "file": "female-pelvis.png",
+    "title": "Diameters of the female pelvis",
+    "keywords": ["pelvis", "pelvic diameters"],
+    "credit": "Name of author or source, and licence"
+  }
+
+3. Upload the whole diagrams folder with the rest of the site.
+
+The picture appears when a student's question contains one of the keywords (whole words,
+capitals do not matter). Include other spellings, e.g. "labour" and "labor".
+File names are case-sensitive. A missing comma in list.json hides ALL pictures.
+Only use pictures you made or are licensed to use, and fill in the credit.
