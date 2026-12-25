@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var loading = null;
-  var TOOLS_SRC = "tools.js?v=e4689c36";
+  var TOOLS_SRC = "tools.js?v=8049352b";
 
   function loadTools() {
     if (window.__nvToolsReady) return Promise.resolve();

@@ -162,3 +162,32 @@ body:after{background-image:url(nursing-bg-soft.jpg);filter:none!important}
 .nvt-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .nvt-btn[aria-disabled=true]{opacity:.6;pointer-events:none}
 @media(max-width:560px){.nvt-btn{width:100%}}
+
+/* OSCE station list and checklist */
+#osce-page{overflow:clip}#osceRoot{max-width:720px}.ox-count{margin:0 0 10px;color:var(--ink);opacity:.7;font-size:.9rem}
+.ox-search{width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.ox-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}.ox-chips::-webkit-scrollbar{display:none}
+.ox-chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 15px;font:inherit;font-size:.85rem;cursor:pointer}.ox-chip.on{background:#173F35;color:#fff;border-color:#173F35}
+.ox-list{display:flex;flex-direction:column;gap:10px}
+.ox-card{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.ox-card:hover{border-color:var(--green)}
+.ox-ring{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) var(--p),var(--line) 0)}.ox-ring b{width:36px;height:36px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:.72rem}.ox-card.full .ox-ring b{font-size:1rem;color:var(--green)}
+.ox-card-t{flex:1;min-width:0}.ox-card-t strong{display:block;font-family:Lora,serif;font-size:1rem}.ox-card-t small{opacity:.65}.ox-go{font-size:1.4rem;opacity:.45}
+.ox-empty,.ox-hint{opacity:.75;font-size:.9rem}
+.ox-circuits{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper-alt);color:var(--ink)}.ox-circuits>summary{padding:14px;cursor:pointer}.ox-circuits>summary span{display:inline-grid;vertical-align:top}.ox-circuits small{opacity:.65}.ox-circuits .osce-coach-panel{margin:0 10px 10px!important}
+.ox-station{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink)}
+.ox-top{position:sticky;top:var(--ox-top,60px);z-index:5;background:var(--surface);border-radius:15px 15px 0 0}.ox-head{background:#173F35;color:#fff;padding:13px 16px;border-radius:15px 15px 0 0}.ox-head h3{margin:4px 0 2px;font-family:Lora,serif;font-size:1.2rem;color:#fff}.ox-head p{margin:0;font-size:.82rem;opacity:.85;color:#fff}
+.ox-back{background:none;border:0;color:#fff;font:inherit;font-size:.85rem;padding:4px 0;cursor:pointer}
+.ox-bar{height:7px;border-radius:9px;background:rgba(255,255,255,.22);margin-top:9px;overflow:hidden}.ox-bar i{display:block;height:100%;background:#8FD3B0}
+.ox-tabs{display:flex;border-bottom:1px solid var(--line)}.ox-tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:13px 4px;font:inherit;font-size:.85rem;color:var(--ink);opacity:.65;cursor:pointer}.ox-tabs button[aria-selected=true]{opacity:1;font-weight:700;border-bottom-color:var(--coral)}
+.ox-body{padding:12px}.ox-panel{display:none}.ox-panel.on{display:block}.ox-coach:not(:empty){padding:12px 12px 0}.ox-station>.osce-coach-panel{margin:12px 12px 0!important}
+.ox-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.ox-steps label{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;cursor:pointer;line-height:1.4;font-size:.93rem}
+.ox-steps input{flex:none;width:24px;height:24px;margin:0;accent-color:#2C795A}.ox-steps label:has(input:checked){background:var(--paper-alt)}
+.ox-link{background:none;border:0;padding:14px 2px 4px;font:inherit;font-size:.85rem;color:var(--green-dark);text-decoration:underline;cursor:pointer}
+.ox-foot{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;padding:11px;border-top:1px solid var(--line);background:var(--surface);border-radius:0 0 15px 15px}
+.ox-btn{flex:1;border:1px solid #173F35;border-radius:12px;padding:13px 10px;background:#173F35;color:#fff;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}.ox-btn.ghost{background:var(--surface);color:var(--green-dark)}
+.ox-body>.ox-btn{display:block;width:100%;margin-top:12px}
+.ox-exam{text-align:center}.ox-exam .ox-btn{display:block;width:100%;margin-top:10px}.ox-clock{font-size:3.4rem;font-weight:700;font-variant-numeric:tabular-nums;margin:18px 0}
+.ox-result{display:flex;justify-content:space-between;align-items:center;padding:16px;border-radius:12px;background:var(--paper-alt);font-size:1.2rem;margin-bottom:12px}.ox-missed{padding-left:26px;line-height:1.45}.ox-missed li{margin-bottom:8px}
+.osce-page.ox-in-station .page-title,.osce-page.ox-in-station .page-crumb{display:none}
+@media (max-width:860px){.ox-foot{bottom:64px}}
+@media print{.ox-top{position:static}.ox-panel{display:block!important}.ox-tabs,.ox-foot,.ox-back,.ox-link,.ox-bar{display:none!important}}
