@@ -201,3 +201,11 @@ body:after{background-image:url(nursing-bg-soft.jpg);filter:none!important}
 .ox-input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
 .ox-row{display:flex;gap:10px;margin-top:10px}
 .ox-done{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:var(--coral);color:#fff;font:inherit;font-weight:700;cursor:pointer}.ox-done:disabled{opacity:.4;cursor:default}
+
+/* OSCE: wider page on computers, clearer back button */
+.ox-back{display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;padding:10px 18px;border-radius:999px;background:#fff;color:#173F35;font-weight:700;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}.ox-back:hover{background:#E4572E;color:#fff}
+#osce-page .wrap{max-width:1480px}#osceRoot{max-width:none}
+.ox-station,.ox-top,.ox-card,.ox-chip,.ox-search,.ox-foot,.ox-circuits{background-color:var(--paper)}.ox-chip.on{background-color:#173F35}
+@media (min-width:1000px){.ox-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ox-empty{grid-column:1/-1}.ox-card{padding:18px}.ox-card-t strong{font-size:1.1rem}.ox-chips{flex-wrap:wrap}.ox-head{padding:18px 24px}.ox-head h3{font-size:1.5rem}.ox-tabs button{font-size:1rem;padding:16px 4px}.ox-body{padding:20px 24px}.ox-steps label{font-size:1.05rem;padding:16px 18px}.ox-foot{padding:14px 24px}.ox-log{max-height:52vh}.ox-msg{font-size:1rem}}
+/* no background photo over the OSCE page */
+body[data-page="osce"]::after{display:none}
