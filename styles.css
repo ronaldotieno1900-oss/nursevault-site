@@ -191,3 +191,13 @@ body:after{background-image:url(nursing-bg-soft.jpg);filter:none!important}
 .osce-page.ox-in-station .page-title,.osce-page.ox-in-station .page-crumb{display:none}
 @media (max-width:860px){.ox-foot{bottom:64px}}
 @media print{.ox-top{position:static}.ox-panel{display:block!important}.ox-tabs,.ox-foot,.ox-back,.ox-link,.ox-bar{display:none!important}}
+
+/* OSCE patient practice */
+.ox-station.coaching .ox-tabs,.ox-station.coaching>.ox-body{display:none}.ox-station.coaching>.ox-coach{padding:14px}
+.ox-coachtop{display:flex;align-items:center;gap:10px}.ox-coachtop strong{flex:1;font-family:Lora,serif;font-size:1.05rem}.ox-coachtop span{font-variant-numeric:tabular-nums;font-weight:700}.ox-x{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:50%;width:34px;height:34px;cursor:pointer}
+.ox-how{display:flex;gap:6px;list-style:none;margin:12px 0;padding:0}.ox-how li{flex:1;text-align:center;font-size:.72rem;line-height:1.3;opacity:.5}.ox-how i{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-weight:700}.ox-how li.on{opacity:1;font-weight:700}.ox-how li.on i{background:#173F35;border-color:#173F35;color:#fff}.ox-how li.done{opacity:.8}
+.ox-example{display:block;width:100%;margin-bottom:10px;padding:11px;border:1px dashed var(--green);border-radius:12px;background:none;color:var(--green-dark);font:inherit;font-size:.85rem;cursor:pointer}
+.ox-log{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;margin-bottom:10px;position:relative}.ox-msg{padding:10px 12px;border-radius:14px;line-height:1.45;font-size:.92rem;border:1px solid var(--line);background:var(--paper-alt);max-width:88%}.ox-msg b:first-child{display:block;font-size:.72rem;opacity:.65}.ox-msg.student{align-self:flex-end;background:#173F35;border-color:#173F35;color:#fff}.ox-msg.examiner,.ox-msg.tutor{max-width:100%;background:var(--surface)}.ox-msg.wait{opacity:.6}
+.ox-input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.ox-row{display:flex;gap:10px;margin-top:10px}
+.ox-done{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:var(--coral);color:#fff;font:inherit;font-weight:700;cursor:pointer}.ox-done:disabled{opacity:.4;cursor:default}
