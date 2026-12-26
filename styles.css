@@ -209,3 +209,8 @@ body:after{background-image:url(nursing-bg-soft.jpg);filter:none!important}
 @media (min-width:1000px){.ox-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ox-empty{grid-column:1/-1}.ox-card{padding:18px}.ox-card-t strong{font-size:1.1rem}.ox-chips{flex-wrap:wrap}.ox-head{padding:18px 24px}.ox-head h3{font-size:1.5rem}.ox-tabs button{font-size:1rem;padding:16px 4px}.ox-body{padding:20px 24px}.ox-steps label{font-size:1.05rem;padding:16px 18px}.ox-foot{padding:14px 24px}.ox-log{max-height:52vh}.ox-msg{font-size:1rem}}
 /* no background photo over the OSCE page */
 body[data-page="osce"]::after{display:none}
+
+/* homepage unfold on scroll (nv-unfold.js) */
+.nv-fold{opacity:0}
+.nv-fold.nv-open{animation:nv-unfold .8s cubic-bezier(.2,.7,.2,1) var(--nv-delay,0ms) both;transform-origin:50% 0;backface-visibility:hidden}
+@keyframes nv-unfold{from{opacity:0;transform:perspective(900px) translateY(36px) rotateX(-55deg)}60%{opacity:1}to{opacity:1;transform:perspective(900px) translateY(0) rotateX(0)}}
