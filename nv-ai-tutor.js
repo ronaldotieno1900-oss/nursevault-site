@@ -523,6 +523,7 @@
 
       /* ---- visual polish ---- */
       body[data-page="ai-tutor"]::after{display:none}
+      body[data-page="ai-tutor"] .shell-main{background:linear-gradient(color-mix(in srgb,var(--paper) 78%,transparent),color-mix(in srgb,var(--paper) 78%,transparent)),url(nursing-bg-soft.jpg) center/cover no-repeat fixed;min-height:100vh}
       .ait-shell{max-width:920px;padding-top:22px}
       .ait-top{background:var(--surface);border:1px solid var(--line);border-top:4px solid #B43C72;border-radius:18px;padding:14px 18px;box-shadow:var(--nv-shadow-sm);flex-wrap:wrap}
       .ait-badge{width:46px;height:46px;border-radius:14px;border:0;background:linear-gradient(140deg,#c94d85,#8f2a58)}
@@ -555,7 +556,7 @@
       .ait-actions [data-act="save"]:hover,.ait-actions [data-act="report"]:hover{text-decoration:underline}
       .ait-input-wrap{border-radius:999px;padding:8px 8px 8px 22px;align-items:center;box-shadow:0 8px 28px rgba(16,48,38,.11)}
       .ait-input-wrap .ait-send,.ait-input-wrap button{border-radius:999px}
-      .ait-composer{z-index:5}
+      .ait-composer{z-index:5;background:none}
       .ait-shell:not(.ait-empty) .ait-suggestions{display:none}
 
       /* empty chat: greeting, question box, then starter cards */
