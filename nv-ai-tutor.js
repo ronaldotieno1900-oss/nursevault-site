@@ -325,11 +325,11 @@
       '      <div><div class="ait-title">Vault Tutor</div><div class="ait-sub">Ask any nursing topic</div></div>' +
       "    </div>" +
       '    <div class="ait-top-actions">' +
+      '  <label class="ait-cadre"><span>I am studying</span> <select id="aitCadre"><option value="KRCHN">KRCHN</option><option value="BScN">BScN</option></select></label>' +
       '      <button type="button" class="ait-ghost" id="aitNewChat">New chat</button>' +
       '      <button type="button" class="ait-ghost" id="aitClear">Clear</button>' +
       "    </div>" +
       "  </div>" +
-      '  <label class="ait-cadre">I am studying <select id="aitCadre"><option value="KRCHN">KRCHN</option><option value="BScN">BScN</option></select></label>' +
       '  <div class="ait-messages" id="aitMessages" role="log" aria-live="polite"></div>' +
       '  <div class="ait-suggestions" id="aitSuggestions"></div>' +
       '  <div class="ait-composer">' +
@@ -521,10 +521,71 @@
       .ait-bubble.bot ol{margin:.35rem 0 .55rem;padding-left:1.3rem}
       .ait-bubble .ait-login,.ait-bubble .ait-retry{margin-top:8px}
 
+      /* ---- visual polish ---- */
+      body[data-page="ai-tutor"]::after{display:none}
+      .ait-shell{max-width:920px;padding-top:22px}
+      .ait-top{background:var(--surface);border:1px solid var(--line);border-top:4px solid #B43C72;border-radius:18px;padding:14px 18px;box-shadow:var(--nv-shadow-sm);flex-wrap:wrap}
+      .ait-badge{width:46px;height:46px;border-radius:14px;border:0;background:linear-gradient(140deg,#c94d85,#8f2a58)}
+      .ait-badge svg{width:22px;height:22px}
+      .ait-title{font-size:1.3rem}
+      .ait-sub{font-size:.82rem}
+      .ait-top-actions{align-items:center;flex-wrap:wrap}
+      .ait-cadre{padding:0;margin-right:6px}
+      .ait-ghost{padding:8px 14px}
+      .ait-messages{padding:22px 0 14px;gap:18px;overflow:visible}
+      .ait-avatar.me{display:none}
+      .ait-avatar.bot{width:34px;height:34px;background:linear-gradient(140deg,#c94d85,#8f2a58)}
+      .ait-bubble{font-size:.95rem;line-height:1.65}
+      .ait-bubble.user{max-width:min(85%,620px);padding:11px 17px}
+      .ait-bubble.bot{flex:1;min-width:0;max-width:100%;padding:18px 20px;border-radius:18px;border-top-left-radius:6px}
+      .ait-secs{min-width:0;gap:8px;counter-reset:aitsec}
+      .ait-sec{counter-increment:aitsec;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+      .ait-sec:hover{border-color:#B43C72}
+      .ait-sec summary{justify-content:flex-start;padding:12px 14px;color:var(--ink)}
+      .ait-sec summary::before{content:counter(aitsec);flex:none;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.78rem;background:color-mix(in srgb,#B43C72 13%,var(--surface));color:var(--ink)}
+      .ait-sec summary::after{margin-left:auto;color:#B43C72;font-weight:600}
+      .ait-sec[open]{border-color:color-mix(in srgb,#B43C72 55%,var(--line));box-shadow:var(--nv-shadow-sm)}
+      .ait-sec[open] summary{background:color-mix(in srgb,#B43C72 7%,var(--surface))}
+      .ait-sec[open] summary::before{background:#B43C72;color:#fff}
+      .ait-sec-body{padding:4px 16px 14px}
+      .ait-actions{gap:8px;margin-top:14px;padding-top:14px}
+      .ait-actions .ait-chip{padding:8px 13px}
+      .ait-actions [data-act="quiz"]{background:var(--btn-fill);border-color:var(--btn-fill);color:var(--btn-fill-ink)}
+      .ait-actions [data-act="save"],.ait-actions [data-act="report"]{border-color:transparent;background:transparent;color:var(--ink-70);font-weight:500}
+      .ait-actions [data-act="save"]:hover,.ait-actions [data-act="report"]:hover{text-decoration:underline}
+      .ait-input-wrap{border-radius:999px;padding:8px 8px 8px 22px;align-items:center;box-shadow:0 8px 28px rgba(16,48,38,.11)}
+      .ait-input-wrap .ait-send,.ait-input-wrap button{border-radius:999px}
+      .ait-composer{z-index:5}
+      .ait-shell:not(.ait-empty) .ait-suggestions{display:none}
+
+      /* empty chat: greeting, question box, then starter cards */
+      .ait-shell.ait-empty{min-height:0}
+      .ait-empty .ait-messages{flex:none;padding:34px 0 18px}
+      .ait-hero{text-align:center;max-width:520px;margin:0 auto}
+      .ait-hero-icon{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,#B43C72 12%,var(--surface));color:#B43C72}
+      .ait-hero h2{font-family:Lora,serif;font-size:1.55rem;line-height:1.3;margin:0 0 8px;color:var(--ink)}
+      .ait-hero p{margin:0;color:var(--ink-70);font-size:.92rem;line-height:1.6}
+      .ait-empty .ait-composer{position:static;background:none;padding:0}
+      .ait-empty .ait-suggestions{order:5;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:22px 0 0}
+      .ait-empty .ait-suggestions .ait-chip{text-align:left;border-radius:14px;padding:13px 15px;font-size:.86rem;line-height:1.4;color:var(--ink);box-shadow:var(--nv-shadow-sm)}
+      .ait-empty .ait-suggestions .ait-chip:hover{border-color:#B43C72;transform:translateY(-2px)}
+      .ait-suggestions small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#B43C72;margin-bottom:5px}
+
       @media(max-width:760px){
         .ait-composer{bottom:72px;background:var(--paper)}
         .ait-shell{min-height:calc(100vh - 100px);padding:12px 12px 0}
-        .ait-title{font-size:1.05rem}
+        .ait-title{font-size:1.1rem}
+        .ait-top{padding:12px;gap:10px}
+        .ait-badge{width:40px;height:40px}
+        .ait-top-actions{width:100%}
+        .ait-cadre{margin-right:auto}
+        .ait-cadre span{display:none}
+        .ait-row:not(.user) .ait-avatar{display:none}
+        .ait-bubble.bot{padding:14px}
+        .ait-empty .ait-messages{padding:24px 0 16px}
+        .ait-hero h2{font-size:1.25rem}
+        .ait-empty .ait-composer{position:static;background:none}
+        .ait-empty .ait-suggestions{grid-template-columns:1fr 1fr;gap:8px;padding-bottom:90px}
       }
     `;
     document.head.appendChild(style);
@@ -533,14 +594,14 @@
   function renderMessages() {
     const box = document.getElementById("aitMessages");
     if (!box) return;
+    box.parentNode.classList.toggle("ait-empty", !messages.length);
     if (!messages.length) {
       box.innerHTML =
-        '<div class="ait-row">' +
-        '<div class="ait-avatar bot">AI</div>' +
-        '<div class="ait-bubble bot">' +
-        "<p><strong>Welcome to NurseVault Vault Tutor.</strong></p>" +
-        "<p>Ask a nursing question. You will get a short answer, then subtopics you can tap to open.</p>" +
-        "</div></div>";
+        '<div class="ait-hero">' +
+        '<div class="ait-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M19 13l.75 2.25L22 16l-2.25.75L19 19l-.75-2.25L16 16l2.25-.75L19 13z"/></svg></div>' +
+        "<h2>What would you like to understand?</h2>" +
+        "<p>Ask any nursing question. You get a short answer, then subtopics you can tap to open.</p>" +
+        "</div>";
       return;
     }
     box.innerHTML = messages
@@ -579,22 +640,15 @@
       return;
     }
     const chips = [
-      "Explain diabetic ketoacidosis",
-      "Nursing care for pneumonia",
-      "How does heparin work?",
-      "Stages of labour",
-      "Signs of dehydration in a child",
-      "Give me a practice question",
+      ["Medicine", "Explain diabetic ketoacidosis"],
+      ["Nursing care", "Nursing care for pneumonia"],
+      ["Pharmacology", "How does heparin work?"],
+      ["Midwifery", "Stages of labour"],
+      ["Paediatrics", "Signs of dehydration in a child"],
+      ["Exam practice", "Give me a practice question"],
     ];
     el.innerHTML = chips
-      .map(
-        (c) =>
-          '<button type="button" class="ait-chip" data-ait-q="' +
-          esc(c) +
-          '">' +
-          esc(c) +
-          "</button>"
-      )
+      .map(([topic, q]) => '<button type="button" class="ait-chip" data-ait-q="' + esc(q) + '"><small>' + esc(topic) + "</small>" + esc(q) + "</button>")
       .join("");
   }
 
