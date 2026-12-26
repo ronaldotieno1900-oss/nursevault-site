@@ -46,7 +46,8 @@
 
   // ---------- Cadre ----------
   function cadre() {
-    try { return localStorage.getItem("nv-ai-cadre") === "BScN" ? "BScN" : "KRCHN"; } catch (e) { return "KRCHN"; }
+    // The level the student chose for their account (welcome setup or NCK Prep). Empty if not chosen yet.
+    try { return typeof nckLoad === "function" ? nckLoad("nv-nck-cadre", "") : ""; } catch (e) { return ""; }
   }
 
   // ---------- State ----------
@@ -219,7 +220,7 @@
     const body = m.quiz.map((q, i) => {
       const picked = picks[i];
       const answered = picked !== undefined;
-      return '<div class="ait-q"><p><strong>' + (m.start + i) + ".</strong> " + esc(q.stem) + ' <span class="ait-tag">' + esc(m.cadre) + "</span></p>" +
+      return '<div class="ait-q"><p><strong>' + (m.start + i) + ".</strong> " + esc(q.stem) + (m.cadre ? ' <span class="ait-tag">' + esc(m.cadre) + "</span>" : "") + "</p>" +
         q.options.map((o, k) => {
           const cls = !answered ? "" : k === q.answer ? " right" : k === picked ? " wrong" : "";
           const mark = cls === " right" ? " &#10003;" : cls === " wrong" ? " &#10007;" : "";
@@ -325,7 +326,6 @@
       '      <div><div class="ait-title">Vault Tutor</div><div class="ait-sub">Ask any nursing topic</div></div>' +
       "    </div>" +
       '    <div class="ait-top-actions">' +
-      '  <label class="ait-cadre"><span>I am studying</span> <select id="aitCadre"><option value="KRCHN">KRCHN</option><option value="BScN">BScN</option></select></label>' +
       '      <button type="button" class="ait-ghost" id="aitNewChat">New chat</button>' +
       '      <button type="button" class="ait-ghost" id="aitClear">Clear</button>' +
       "    </div>" +
@@ -488,8 +488,6 @@
       .ait-pic img{display:block;width:100%;max-width:520px;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
       .ait-pic figcaption{font-size:.75rem;color:var(--ink-70);margin-top:5px}
       .ait-pic small{display:block;color:var(--ink-50)}
-      .ait-cadre{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px 2px 0;font-size:.78rem;color:var(--ink-70)}
-      .ait-cadre select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 10px;font:inherit;font-weight:600}
       .ait-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);align-items:center}
       .ait-actions .ait-chip{padding:6px 10px}
       .ait-sent,.ait-report-status{font-size:.75rem;color:var(--ink-50)}
@@ -531,7 +529,6 @@
       .ait-title{font-size:1.3rem}
       .ait-sub{font-size:.82rem}
       .ait-top-actions{align-items:center;flex-wrap:wrap}
-      .ait-cadre{padding:0;margin-right:6px}
       .ait-ghost{padding:8px 14px}
       .ait-messages{padding:22px 0 14px;gap:18px;overflow:visible}
       .ait-avatar.me{display:none}
@@ -579,8 +576,6 @@
         .ait-top{padding:12px;gap:10px}
         .ait-badge{width:40px;height:40px}
         .ait-top-actions{width:100%}
-        .ait-cadre{margin-right:auto}
-        .ait-cadre span{display:none}
         .ait-row:not(.user) .ait-avatar{display:none}
         .ait-bubble.bot{padding:14px}
         .ait-empty .ait-messages{padding:24px 0 16px}
@@ -799,11 +794,6 @@
     const clear = document.getElementById("aitClear");
     const neu = document.getElementById("aitNewChat");
     const sug = document.getElementById("aitSuggestions");
-    const level = document.getElementById("aitCadre");
-    if (level) {
-      level.value = cadre();
-      level.onchange = () => { try { localStorage.setItem("nv-ai-cadre", level.value); } catch (e) {} };
-    }
 
     if (send) send.onclick = () => sendText(input && input.value);
     if (input) {
