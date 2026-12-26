@@ -1,4 +1,4 @@
-/* Homepage sections unfold as you scroll. Content stays visible if this file fails to load. */
+/* Homepage sections unfold each time you scroll down from the top. Content stays visible if this file fails to load. */
 (function () {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var SELECTOR = [".fx-hero-grid>*", ".fx-trust>*", ".fx-head", ".fx-h2", "#fx-final-h", ".fx-res-grid>*", ".fx-nck-grid>*",
@@ -26,10 +26,22 @@
     });
   }, { rootMargin: "0px 0px -40px 0px" });
 
-  document.querySelectorAll(SELECTOR).forEach(function (el) {
-    el.classList.add("nv-fold");
-    seen.observe(el);
-  });
+  var items = document.querySelectorAll(SELECTOR);
+
+  /* Fold only what is below the screen, so nothing animates just because the page opened. */
+  function fold() {
+    items.forEach(function (el) {
+      if (el.classList.contains("nv-fold") || el.getBoundingClientRect().top <= window.innerHeight) return;
+      el.classList.add("nv-fold");
+      seen.observe(el);
+    });
+  }
+  fold();
+
+  /* Back at the top: fold again, so the next scroll down replays it. */
+  window.addEventListener("scroll", function () {
+    if (window.scrollY < 80) fold();
+  }, { passive: true });
 
   window.addEventListener("beforeprint", function () {
     document.querySelectorAll(".nv-fold").forEach(settle);
