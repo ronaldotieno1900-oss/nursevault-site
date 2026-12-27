@@ -214,3 +214,21 @@ body[data-page="osce"]::after{display:none}
 .nv-fold{opacity:0}
 .nv-fold.nv-open{animation:nv-unfold .8s cubic-bezier(.2,.7,.2,1) var(--nv-delay,0ms) both;transform-origin:50% 0;backface-visibility:hidden}
 @keyframes nv-unfold{from{opacity:0;transform:perspective(900px) translateY(36px) rotateX(-55deg)}60%{opacity:1}to{opacity:1;transform:perspective(900px) translateY(0) rotateX(0)}}
+
+/* OSCE station flashcards */
+.ox-fc{display:flex;flex-direction:column;gap:12px;max-width:620px;margin:0 auto}
+.ox-fc-count{margin:0;text-align:center;font-size:.82rem;color:var(--ink-70)}
+.ox-fc-card{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:14px;min-height:240px;padding:20px;text-align:center;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:18px;box-shadow:var(--nv-shadow-sm);cursor:pointer}
+.ox-fc-card.back{border-color:var(--btn-fill)}
+.ox-fc-card small{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-70)}
+.ox-fc-card span{font-size:1.12rem;line-height:1.5}
+.ox-fc-card em{display:block;margin-top:10px;font-size:.9rem;color:var(--ink-70)}
+.ox-fc-card ul{margin:0;padding-left:18px;text-align:left;font-size:.95rem}
+.ox-fc-card i{font-style:normal;font-size:.74rem;color:var(--ink-70)}
+.ox-fc .ox-row{display:flex;gap:10px}.ox-fc .ox-row .ox-btn{flex:1}
+.ox-fc-done{text-align:center;padding:30px 10px}
+.ox-fc-suggest{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;padding:14px 16px;border:1px solid var(--btn-fill);border-radius:14px;background:var(--surface)}
+.ox-fc-suggest small{display:block;color:var(--ink-70);font-size:.8rem}
+@media print{.ox-fc,.ox-fc-suggest{display:none}}
+.ox-station:has([data-panel="fc"].on) .ox-foot{display:none}
+.ox-fc-suggest .ox-btn{flex:0 0 auto;width:auto;padding-left:22px;padding-right:22px}
