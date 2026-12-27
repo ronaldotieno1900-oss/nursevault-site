@@ -217,3 +217,5 @@ body[data-page="osce"]::after{display:none}
 
 .ox-fclink{display:block;width:max-content;max-width:100%;margin:14px 0;font-weight:700;font-size:.92rem;color:var(--ink);text-decoration:underline}
 #osceRoot .ox-station .ox-back,#osceRoot .ox-station .ox-back:hover{background:#D4532F;border-color:#D4532F;color:#fff}
+
+@media (min-width:1000px){.fx-foot-grid{grid-template-columns:1.5fr repeat(4,minmax(0,1fr))}}
