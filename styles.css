@@ -239,3 +239,7 @@ body[data-page="osce"]::after{display:none}
 html.nv-theme-switching *,html.nv-theme-switching *:before,html.nv-theme-switching *:after{transition:none!important}
 html{scroll-behavior:auto!important}
 a,button,summary,select,input,label,[role=button]{touch-action:manipulation}
+/* One page-title style everywhere */
+html body .page-title,html body .wt-title,html body #catalogTitle,html body .catalog-head h2,html body .cp-hero h2,html body #nck-page #nckRoot .nck-welcome .page-title,html body .ait-top .ait-title{font-family:Lora,Georgia,serif!important;font-size:clamp(2.1rem,4vw,3rem)!important;font-weight:600!important;line-height:1.15!important;letter-spacing:-.04em!important}
+@media (max-width:600px){html body .ait-top{flex-wrap:wrap}}
+html body .ait-top .ait-title{color:var(--green-dark)!important}
