@@ -2,7 +2,7 @@
    Opens the site quickly and keeps it working when the network is weak.
    Payments, login, downloads and AI still need internet.
    Change CACHE below whenever you want every visitor to refresh their saved copy. */
-const CACHE = "nursevault-shell-v30";
+const CACHE = "nursevault-shell-v31";
 
 /* Core shell: enough to paint home without waiting on the network.
    nck.js and tools.js are NOT pre-cached — they load on demand and are
@@ -15,6 +15,7 @@ const SHELL = [
   "./icon-512.png",
   "./styles.css",
   "./app.js",
+  "./nv-plan.js",
   "./nv-boot.js",
   "./nv-events.js",
   "./nv-page.js",
