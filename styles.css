@@ -326,3 +326,39 @@ ul.sp-card.sp-list{padding:4px 14px}
 .cd span{display:flex;flex-direction:column;align-items:center;padding:8px 2px;border-radius:10px;background:var(--paper-alt)}
 .cd b{font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
 .cd small{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-50)}
+
+/* Clear graphs: labelled values, a target to aim at, and a key */
+.ch-key,.ch-ends{display:flex;gap:22px;flex-wrap:wrap;margin:4px 4px 10px}
+.ch-key span{display:flex;flex-direction:column;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-50)}
+.ch-key b{font-size:1.5rem;letter-spacing:0;color:var(--ink);line-height:1.2}
+html body #nck-page #nckRoot .nck-chart{max-width:none}
+.nck-chart .ch-val{fill:var(--ink);font-weight:800;font-size:14px}
+.nck-chart .ch-goal{fill:var(--green);font-weight:700;font-size:12px}
+.ch-band{fill:color-mix(in srgb,var(--green) 9%,transparent)}
+.ch-target{stroke:var(--green);stroke-width:1.5;stroke-dasharray:6 5}
+.ch-pt{cursor:pointer}
+.ch-hit{fill:transparent}
+.ch-read{margin:6px 4px 2px;text-align:center;font-size:.8rem;font-weight:600;color:var(--ink-70)}
+.ch-head{margin:2px 0 10px;font-size:.84rem;color:var(--ink-70)}
+.ch-head b{color:var(--ink);font-size:1rem}
+#products-grid .dash-today .dt-bars{height:150px;gap:10px}
+#products-grid .dash-today .dt-num{color:var(--ink);font-size:.74rem}
+#products-grid .dash-today .dt-track{position:relative;max-width:40px;background:none;border-radius:0;border-bottom:2px solid var(--line)}
+#products-grid .dash-today .dt-track i,#products-grid .dash-today .dt-col.is-today .dt-track i{border-radius:4px 4px 0 0;background:var(--blue)}
+#products-grid .dash-today .dt-col.is-hit .dt-track i{background:var(--green)}
+#products-grid .dash-today .dt-track u{position:absolute;left:-5px;right:-5px;border-top:2px dashed var(--coral);z-index:1}
+#products-grid .dash-today .dt-day{font-size:.68rem}
+.ch-legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 0;font-size:.72rem;color:var(--ink-70)}
+.ch-legend span{display:inline-flex;align-items:center;gap:6px}
+.ch-legend span:before{content:"";width:10px;height:10px;border-radius:2px;background:var(--blue)}
+.ch-legend .k-hit:before{background:var(--green)}
+.ch-legend .k-goal:before{width:16px;height:0;background:none;border-top:2px dashed var(--coral)}
+.ch-ends{justify-content:space-between;margin:0 0 6px;font-size:.74rem;color:var(--ink-70)}
+.ch-ends b{color:var(--ink)}
+#products-grid .dash-today .dt-spark{height:64px}
+.nck-bar-row .nck-bar{position:relative;height:14px}
+.nck-bar-row .nck-bar:after{content:"";position:absolute;left:75%;top:0;bottom:0;width:2px;background:var(--ink-50)}
+/* Graph pages: the photo sits behind the cards, never across a chart */
+body[data-page="nck"]::after,body:has(#products-grid .page-dash)::after{display:none!important}
+body[data-page="nck"] .shell-main,body:has(#products-grid .page-dash) .shell-main{background:linear-gradient(color-mix(in srgb,var(--paper) 78%,transparent),color-mix(in srgb,var(--paper) 78%,transparent)),url(nursing-bg-soft.jpg) center/cover no-repeat fixed}
+#nck-page .nck-chart-card,#products-grid .dash-today .dt-card{background-color:var(--surface)}
