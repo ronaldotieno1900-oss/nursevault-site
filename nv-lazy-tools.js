@@ -60,4 +60,16 @@
 
   // tools.js sets window.openToolsPage = real; also mirror under __ for the stub
   window.__nvLoadTools = loadTools;
+
+  // Download tools.js quietly once the page has settled, so the first visit to those sections does not wait.
+  window.addEventListener("load", function () {
+    if (navigator.connection && navigator.connection.saveData) return;
+    setTimeout(function () {
+      var l = document.createElement("link");
+      l.rel = "prefetch";
+      l.as = "script";
+      l.href = TOOLS_SRC;
+      document.head.appendChild(l);
+    }, 2500);
+  });
 })();

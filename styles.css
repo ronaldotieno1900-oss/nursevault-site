@@ -235,3 +235,7 @@ body[data-page="osce"]::after{display:none}
 .ob-opts .ob-opt{flex:1 1 100%}
 .nvfc-stack i:nth-child(3){background:color-mix(in srgb,var(--gold) 55%,var(--surface));border-color:var(--gold)}
 .tools-page .wt-cat:first-child .wt-cat-h{margin-top:0}
+/* Smoothness: instant theme swap, no slow scroll between pages, no tap delay */
+html.nv-theme-switching *,html.nv-theme-switching *:before,html.nv-theme-switching *:after{transition:none!important}
+html{scroll-behavior:auto!important}
+a,button,summary,select,input,label,[role=button]{touch-action:manipulation}
