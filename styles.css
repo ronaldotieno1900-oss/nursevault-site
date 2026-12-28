@@ -309,3 +309,20 @@ ul.sp-card.sp-list{padding:4px 14px}
 .sp-dash h4{margin:6px 0 2px;font-size:1.05rem}
 .sp-note{margin:0;font-size:.85rem;color:var(--ink-70)}
 .sp-link{display:inline-flex;align-items:center;text-decoration:none;padding:9px 18px;border-radius:999px;background:var(--btn-fill);color:var(--btn-fill-ink);font-weight:700;font-size:.85rem}
+/* Dashboard: progress sits level with "Continue studying" */
+#products-grid .page-dash>.dash-progress{grid-column:8/-1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dash-progress .dp-label{margin:0;display:flex;align-items:center;gap:12px;font-size:.84rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.dash-progress .dp-label:before{content:"";width:4px;height:1.15em;border-radius:3px;background:var(--green)}
+#products-grid .page-dash>.dash-progress>.dash-stats{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0}
+#products-grid .page-dash>.dash-progress>.dash-empty-box{flex:1}
+#products-grid .dash-progress .dash-stat{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-width:0;padding:15px 9px;border:1px solid var(--line);border-top:3px solid var(--green);border-radius:17px;background:var(--surface)}
+#products-grid .dash-progress .dash-stat:nth-child(2){border-top-color:var(--blue)}
+#products-grid .dash-progress .dash-stat:nth-child(3){border-top-color:var(--gold)}
+#products-grid .dash-progress .dash-stat b{font-size:clamp(1.4rem,2.4vw,2.2rem)}
+#products-grid .dash-progress .dash-stat span{color:var(--ink-70);font-size:.74rem;font-weight:750;text-transform:uppercase;letter-spacing:.06em}
+#products-grid .page-dash>span.dc-section-label.dc-section-label:nth-of-type(n){grid-column:1/-1;align-self:auto;margin:4px 0 -7px}
+@media(max-width:1000px){#products-grid .page-dash>.dash-progress{grid-column:1/-1}}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 8px}
+.cd span{display:flex;flex-direction:column;align-items:center;padding:8px 2px;border-radius:10px;background:var(--paper-alt)}
+.cd b{font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cd small{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-50)}

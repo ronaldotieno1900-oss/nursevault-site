@@ -190,7 +190,28 @@
     };
   }
 
+  /* Live exam countdown: days, hours, minutes and seconds on the dashboard. */
+  function tick() {
+    [].forEach.call(document.querySelectorAll("[data-countdown]"), function (el) {
+      var left = Math.floor((new Date(el.getAttribute("data-countdown")) - Date.now()) / 1000);
+      if (!(left > 0)) return; /* exam day: keep the "Today" text */
+      if (!el.classList.contains("cd")) {
+        el.className = "cd";
+        el.setAttribute("role", "timer");
+        el.innerHTML = ["days", "hours", "mins", "secs"].map(function (u) { return "<span><b></b><small>" + u + "</small></span>"; }).join("");
+      }
+      var parts = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
+      [].forEach.call(el.querySelectorAll("b"), function (b, i) {
+        var v = i ? String(parts[i]).padStart(2, "0") : String(parts[i]);
+        if (b.textContent !== v) b.textContent = v;
+      });
+    });
+  }
+  setInterval(tick, 1000);
+  new MutationObserver(tick).observe(document.getElementById("products-grid") || document.body, { childList: true });
+
   /* app.js may already have drawn the page before this file ran. */
   if (document.body.dataset.page === "nck" && NCK.tab === "plan") renderNck();
   else if (document.getElementById("dashReviews") && typeof renderProducts === "function") renderProducts("all");
+  tick();
 })();
