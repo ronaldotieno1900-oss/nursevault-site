@@ -35,7 +35,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=b3f46bee">
+<link rel="stylesheet" href="styles.css?v=08b24a3f">
 
 <script src="nv-boot.js?v=7c7c43a5"></script>
   <script src="nv-events.js?v=b6ccdd43"></script>
@@ -709,7 +709,7 @@
 <p class="legal-meta">Last updated: December 2026</p>
 <div class="legal-glance"><b>Summary</b><ul><li>NurseVault does not sell personal information and does not display advertising.</li><li>NurseVault does not receive card or mobile money PIN details.</li><li>The camera is never recorded.</li><li>Voice and artificial intelligence features are optional. Requests made to them are sent to an AI provider to generate a response.</li><li>You may delete your account and turn off optional emails at any time.</li></ul></div>
 <h4>1. Who we are</h4><p>NurseVault is an online study platform for nursing students in Kenya and is responsible for the personal information described in this Policy, which it processes in accordance with the Data Protection Act, 2019. Contact: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=support%40nursevault.co.ke" target="_blank" rel="noopener">support@nursevault.co.ke</a>.</p>
-<h4>2. Information collected</h4><ul><li><b>Account details:</b> name and email address. Passwords are stored only in hashed and salted form. Where Google sign-in is used, your name and email address are received from Google; your Google password is not.</li><li><b>Purchases and subscriptions:</b> items bought, payment reference, plan and expiry date.</li><li><b>Study records:</b> programme (for example KRCHN or BScN), practice and mock attempts and scores, goals, examination dates, study plan, flashcard review schedule and OSCE checklist progress.</li><li><b>Artificial intelligence features:</b> text typed or dictated to Vault Tutor, OSCE patient practice and similar tools, recent messages in the same conversation, the topic and your programme, and any answer you report.</li><li><b>Reviews:</b> rating, text, display name and your email address, which is visible only to NurseVault.</li><li><b>Availability requests:</b> your email address and the item requested.</li><li><b>Messages and reports:</b> support correspondence, question reports and error reports.</li><li><b>Technical and security data:</b> sign-up and sign-in records and network address.</li></ul>
+<h4>2. Information collected</h4><ul><li><b>Account details:</b> name and email address. Passwords are stored only in hashed and salted form. Where Google sign-in is used, your name and email address are received from Google; your Google password is not.</li><li><b>Purchases and subscriptions:</b> items bought, payment reference, plan and expiry date.</li><li><b>Study records:</b> programme (for example KRCHN or BScN), practice and mock attempts and scores, goals, examination dates, study plan, flashcard review schedule and OSCE checklist progress.</li><li><b>Artificial intelligence features:</b> text typed or dictated to Vault Tutor, OSCE patient practice and similar tools, recent messages in the same conversation, the topic and your programme, and any answer you report.</li><li><b>Reviews:</b> rating, text, display name and your email address, which is visible only to NurseVault.</li><li><b>Availability requests:</b> your email address and the item requested.</li><li><b>Messages and reports:</b> support correspondence, question reports and error reports.</li><li><b>Technical and security data:</b> sign-up and sign-in records, the date and version of the Terms you accepted and network address.</li></ul>
 <h4>3. Camera and microphone</h4><p>Both are optional and require your permission through the browser. During a mock examination the camera picture is shown on your own device and is not recorded, stored or transmitted.</p><p>The microphone is used only when you select a voice button. Your browser converts speech to text, and some browsers, including Chrome, send the audio to their own speech service (such as Google) for this purpose. NurseVault does not receive or store the audio. It receives only the text you submit.</p>
 <h4>4. Purposes and legal grounds</h4><p>Information is used to create and secure accounts; process purchases and provide access; send receipts and download links; operate study tools and reminders; respond to enquiries; prevent fraud and enforce the Terms; and improve content.</p><p>Processing is based on the performance of the service you request; your consent (for example for camera, microphone, optional emails and reviews), which you may withdraw; NurseVault's legitimate interest in security and improvement; and compliance with legal obligations.</p>
 <h4>5. Emails</h4><p>Essential messages, such as sign-up confirmations, receipts and password resets, are always sent. Study prompts, examination reminders and subscription expiry reminders are optional and may be turned off under "Email reminders" in the account panel.</p>
@@ -825,8 +825,9 @@
         </div>
         <p class="account-hint">Use at least 8 characters. You can also sign up with Google or Apple above.</p>
         <p class="account-error" id="signupError" role="alert" aria-live="polite"></p>
+        <label class="nv-terms-row"><input type="checkbox" id="signupTerms" required /><span>I agree to the <a href="#" data-terms="terms">Terms of Service</a> and <a href="#" data-terms="privacy">Privacy Policy</a>.</span></label>
         <button class="btn-solid" type="submit" id="signupSubmitBtn">Create Account</button>
-        <p class="account-legal-note">By creating an account, including with Google, you agree to our <a href="#" data-on-click="event.preventDefault();closeAccountModal(false);openLegal('terms')">Terms of Service</a> and <a href="#" data-on-click="event.preventDefault();closeAccountModal(false);openLegal('privacy')">Privacy Policy</a>.</p>
+        
       </form>
       <form class="account-form" id="forgotForm" data-on-submit="event.preventDefault(); doForgotPassword();">
         <p class="account-hint">Enter the email on your account. If it exists, we’ll send a reset link.</p>
@@ -968,7 +969,8 @@
 <script src="https://accounts.google.com/gsi/client" async defer data-on-load="initGoogleSignIn()"></script>
 <script type="text/javascript" src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js" async defer data-on-load="initAppleSignIn()"></script>
 <script src="nv-lazy-tools.js?v=733e87f8"></script>
-<script src="app.js?v=ea33a8c4"></script>
+<script src="nv-terms.js?v=57d7eb4a"></script>
+<script src="app.js?v=164ebd2d"></script>
 <script src="nv-plan.js?v=b3e0384b"></script>
 <script src="nv-ai-tutor.js?v=b41aa798"></script>
 <script src="nv-voice.js?v=1b000001"></script>
