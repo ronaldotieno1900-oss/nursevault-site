@@ -388,3 +388,6 @@ html body[data-page="nck"] .shell,html body:has(#products-grid .page-dash) .shel
 #legal-modal{z-index:100001!important}
 html body #account-modal .account-form label.nv-terms-row{display:flex;flex-direction:row;align-items:flex-start;text-transform:none}
 html body #account-modal .account-form .nv-terms-row input[type=checkbox]{width:20px!important;height:20px!important;min-height:0!important;flex:0 0 20px;margin:0;padding:0;appearance:auto;-webkit-appearance:checkbox;box-shadow:none}
+
+/* Care plan fields: the green card border already shows focus, so no inner gold box */
+.careplan-page .cp-field :is(input,select,textarea):focus,.careplan-page .cp-f :is(input,select,textarea):focus,.careplan-page .cp-vit input:focus{outline:none}
