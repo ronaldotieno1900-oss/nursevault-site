@@ -1,0 +1,9 @@
+const API="https://accounts.nursevault.co.ke",KEY="pk_live_bd6b9ed504d55a0d1555c9ec28c6eeaf60c9fa8e";
+const $=(s)=>document.querySelector(s);
+async function post(path,body){const r=await fetch(API+path,{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Something went wrong. Try again.");return d}
+async function confirmGift(reference){const m=$("#msg");m.textContent="Confirming payment…";try{const d=await post("/activate-gift",{reference});m.textContent="Paid. Gift code: "+d.code+" (also emailed to "+d.to+"). Keep a copy."}catch(e){m.textContent=e.message+" If you were charged, keep this reference: "+reference+" ";const b=document.createElement("button");b.textContent="Check again";b.onclick=()=>confirmGift(reference);m.append(b)}}
+$("#gift").onsubmit=async(ev)=>{ev.preventDefault();const f=ev.target,data=Object.fromEntries(new FormData(f)),btn=f.querySelector("button");btn.disabled=true;$("#msg").textContent="Opening payment…";
+try{const o=await post("/create-gift-order",data);if(o.testMode)$("#msg").textContent="Test mode: you pay KES "+o.chargeKES+".";
+new PaystackPop().newTransaction({key:KEY,email:data.giverEmail.trim().toLowerCase(),amount:o.chargeKES*100,currency:"KES",reference:o.reference,channels:["card","mobile_money"],onSuccess:()=>{btn.disabled=false;confirmGift(o.reference)},onCancel:()=>{btn.disabled=false;$("#msg").textContent="Payment cancelled."}})}
+catch(e){btn.disabled=false;$("#msg").textContent=e.message}};
+$("#redeem").onsubmit=async(ev)=>{ev.preventDefault();const m=$("#rmsg");m.textContent="Checking…";try{const d=await post("/redeem-gift",{code:ev.target.code.value});m.textContent="Done. Your subscription runs until "+new Date(d.subscriptionExpiry).toDateString()+"."}catch(e){m.textContent=e.message}};

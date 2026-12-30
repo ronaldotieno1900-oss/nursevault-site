@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gift a NurseVault subscription</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;max-width:440px;margin:0 auto;padding:24px}label{display:block;margin-top:12px}input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #8888;margin-top:4px}button{background:#d9583b;color:#fff;border:0;margin-top:16px;cursor:pointer}#msg,#rmsg{font-weight:600;overflow-wrap:anywhere}</style></head><body>
+<p><a href="/">&larr; NurseVault</a></p><h1>Gift a subscription</h1><p>Pay for a student. We email them a one-time code.</p>
+<form id="gift"><label>Plan<select name="plan"><option value="monthly">Monthly, KES 900</option><option value="weekly">Weekly, KES 300</option></select></label>
+<label>Your name<input name="giverName" maxlength="40"></label><label>Your email<input name="giverEmail" type="email" required></label><label>Student’s email<input name="recipientEmail" type="email" required></label><button>Pay with M-Pesa or card</button></form><p id="msg" role="status"></p>
+<h2>Have a code?</h2><p>Log in on NurseVault first, then enter it here.</p><form id="redeem"><input name="code" required placeholder="NVGIFT-XXXX-XXXX-XXXX" aria-label="Gift code"><button>Redeem</button></form><p id="rmsg" role="status"></p>
+<script src="https://js.paystack.co/v2/inline.js"></script><script src="/gift.js?v=1"></script></body></html>
