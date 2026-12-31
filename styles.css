@@ -391,3 +391,6 @@ html body #account-modal .account-form .nv-terms-row input[type=checkbox]{width:
 
 /* Care plan fields: the green card border already shows focus, so no inner gold box */
 .careplan-page .cp-field :is(input,select,textarea):focus,.careplan-page .cp-f :is(input,select,textarea):focus,.careplan-page .cp-vit input:focus{outline:none}
+
+/* Greeting banner sits flush on the page below it */
+body.sub-page #welcome-back.show+.hero{padding-top:0}
