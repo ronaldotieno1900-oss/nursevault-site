@@ -402,3 +402,6 @@ body.sub-page .hero{padding-top:0!important}
   html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
   #support-sidebar,#account-modal{box-sizing:border-box;max-width:100vw}
 }
+
+/* Give the breadcrumb room below the top bar without reopening the strip */
+body.sub-page :has(> .cat-crumb){padding-top:24px}
