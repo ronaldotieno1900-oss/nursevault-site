@@ -393,4 +393,4 @@ html body #account-modal .account-form .nv-terms-row input[type=checkbox]{width:
 .careplan-page .cp-field :is(input,select,textarea):focus,.careplan-page .cp-f :is(input,select,textarea):focus,.careplan-page .cp-vit input:focus{outline:none}
 
 /* Greeting banner sits flush on the page below it */
-body.sub-page #welcome-back.show+.hero{padding-top:0}
+body.sub-page .hero{padding-top:0!important}
