@@ -405,3 +405,10 @@ body.sub-page .hero{padding-top:0!important}
 
 /* Give the breadcrumb room below the top bar without reopening the strip */
 body.sub-page :has(> .cat-crumb){padding-top:24px}
+
+/* Soft shades of the site colours on tabs and dashboard tiles. The selected tab keeps its solid style. */
+.nck-tabs>.nck-tab:not(.active):nth-child(4n+1),.catalog-filters>.cat-filter:not(.active):nth-child(4n+1),.ox-chips>.ox-chip:not(.on):nth-child(4n+1),.dash-stats>.dash-stat:nth-child(4n+1),.dash-actions>.dash-action:nth-child(4n+1){--shade:#2f8f6f}
+.nck-tabs>.nck-tab:not(.active):nth-child(4n+2),.catalog-filters>.cat-filter:not(.active):nth-child(4n+2),.ox-chips>.ox-chip:not(.on):nth-child(4n+2),.dash-stats>.dash-stat:nth-child(4n+2),.dash-actions>.dash-action:nth-child(4n+2){--shade:#2b8a9d}
+.nck-tabs>.nck-tab:not(.active):nth-child(4n+3),.catalog-filters>.cat-filter:not(.active):nth-child(4n+3),.ox-chips>.ox-chip:not(.on):nth-child(4n+3),.dash-stats>.dash-stat:nth-child(4n+3),.dash-actions>.dash-action:nth-child(4n+3){--shade:#c99a3b}
+.nck-tabs>.nck-tab:not(.active):nth-child(4n+0),.catalog-filters>.cat-filter:not(.active):nth-child(4n+0),.ox-chips>.ox-chip:not(.on):nth-child(4n+0),.dash-stats>.dash-stat:nth-child(4n+0),.dash-actions>.dash-action:nth-child(4n+0){--shade:#d9583b}
+.nck-tabs>.nck-tab:not(.active),.catalog-filters>.cat-filter:not(.active),.ox-chips>.ox-chip:not(.on),.dash-stats>.dash-stat,.dash-actions>.dash-action{background:color-mix(in srgb,var(--shade) 13%,transparent)!important;border:1px solid color-mix(in srgb,var(--shade) 34%,transparent)!important}
