@@ -390,7 +390,7 @@
         color:#fff;display:flex;align-items:center;justify-content:center;
         border:1px solid var(--line);
       }
-      .ait-title{font-family:Lora,serif;font-weight:700;font-size:1.15rem;color:var(--ink);line-height:1.2}
+      .ait-title{font-family:NvNum,Lora,serif;font-weight:700;font-size:1.15rem;color:var(--ink);line-height:1.2}
       .ait-sub{font-size:.78rem;color:var(--ink-50);margin-top:2px}
       .ait-top-actions{display:flex;gap:8px}
       .ait-ghost{
@@ -561,7 +561,7 @@
       .ait-empty .ait-messages{flex:none;padding:34px 0 18px}
       .ait-hero{text-align:center;max-width:520px;margin:0 auto}
       .ait-hero-icon{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,#B43C72 12%,var(--surface));color:#B43C72}
-      .ait-hero h2{font-family:Lora,serif;font-size:1.55rem;line-height:1.3;margin:0 0 8px;color:var(--ink)}
+      .ait-hero h2{font-family:NvNum,Lora,serif;font-size:1.55rem;line-height:1.3;margin:0 0 8px;color:var(--ink)}
       .ait-hero p{margin:0;color:var(--ink-70);font-size:.92rem;line-height:1.6}
       .ait-empty .ait-composer{position:static;background:none;padding:0}
       .ait-empty .ait-suggestions{order:5;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:22px 0 0}

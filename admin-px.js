@@ -1011,7 +1011,7 @@ function pxCss(){
   const st = document.createElement("style"); st.id = "px-css";
   st.textContent = `
   .px-box{background:var(--surface,#fcfaf5);border:1px solid var(--line,#d9d4c7);border-radius:14px;padding:16px 18px;margin:0 0 14px;}
-  .px-box h3{margin:0 0 8px;font-family:Lora,Georgia,serif;color:var(--green,#173f35);font-size:1.05rem;}
+  .px-box h3{margin:0 0 8px;font-family:NvNum,Lora,Georgia,serif;color:var(--green,#173f35);font-size:1.05rem;}
   .px-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0;}
   .px-box label{display:block;font-size:.78rem;font-weight:700;color:var(--ink,#21382f);margin:0 0 3px;}
   .px-box input,.px-box select,.px-box textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#d9d4c7);border-radius:9px;padding:8px 10px;font:inherit;font-size:.9rem;background:#fff;color:var(--ink,#21382f);}
