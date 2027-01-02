@@ -436,3 +436,7 @@ body.sub-page .fx-footer .fx-foot-brand,body.sub-page .fx-footer .fx-foot-col:no
 body.sub-page .fx-footer .fx-foot-col:last-child{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 20px;order:2;margin:0}
 body.sub-page .fx-footer .fx-foot-col a{margin:0;padding:6px 0;font-size:.9rem}
 body.sub-page .fx-footer .fx-foot-bottom{order:1;border:0;margin:0;padding:0}
+
+/* Short pages: the footer always sits at the very bottom */
+body.sub-page .shell-main{flex-direction:column}
+body.sub-page .shell-main>.fx-footer{margin-top:auto!important;flex-shrink:0;width:100%}
