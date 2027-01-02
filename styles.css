@@ -412,3 +412,20 @@ body.sub-page :has(> .cat-crumb){padding-top:24px}
 .nck-tabs>.nck-tab:not(.active):nth-child(4n+3),.catalog-filters>.cat-filter:not(.active):nth-child(4n+3),.ox-chips>.ox-chip:not(.on):nth-child(4n+3),.dash-stats>.dash-stat:nth-child(4n+3),.dash-actions>.dash-action:nth-child(4n+3){--shade:#c99a3b}
 .nck-tabs>.nck-tab:not(.active):nth-child(4n+0),.catalog-filters>.cat-filter:not(.active):nth-child(4n+0),.ox-chips>.ox-chip:not(.on):nth-child(4n+0),.dash-stats>.dash-stat:nth-child(4n+0),.dash-actions>.dash-action:nth-child(4n+0){--shade:#d9583b}
 .nck-tabs>.nck-tab:not(.active),.catalog-filters>.cat-filter:not(.active),.ox-chips>.ox-chip:not(.on),.dash-stats>.dash-stat,.dash-actions>.dash-action{background:color-mix(in srgb,var(--shade) 13%,transparent)!important;border:1px solid color-mix(in srgb,var(--shade) 34%,transparent)!important}
+
+/* Dashboard cards: a light wash of the site colours */
+.dt-card.dt-exam{--wash:#d9583b}
+.dt-card.dt-focus{--wash:#c99a3b}
+.dt-card.dt-goal{--wash:#2f8f6f}
+.dt-card.dt-plan{--wash:#2f8f6f}
+.dt-card.dt-ready{--wash:#2b8a9d}
+.dt-card.dt-week{--wash:#2b8a9d}
+.dt-card{background-image:linear-gradient(160deg,color-mix(in srgb,var(--wash,#2f8f6f) 14%,transparent),color-mix(in srgb,var(--wash,#2f8f6f) 4%,transparent))!important;border-color:color-mix(in srgb,var(--wash,#2f8f6f) 30%,transparent)}
+.sp-card.sp-dash{background-image:linear-gradient(160deg,color-mix(in srgb,#c99a3b 14%,transparent),color-mix(in srgb,#c99a3b 4%,transparent))!important}
+
+/* Light washes of the site colours on card lists */
+.cats-grid>.cat-tile:nth-of-type(4n+1),.wt-cat:nth-of-type(4n+1),.ox-list>.ox-card:nth-of-type(4n+1),.shop-grid>.shop-card:nth-of-type(4n+1),.nck-grid>.nck-card:nth-of-type(4n+1),.nck-stats>.nck-stat:nth-of-type(4n+1),.ait-suggestions>.ait-chip:nth-of-type(4n+1){--wash:#2f8f6f}
+.cats-grid>.cat-tile:nth-of-type(4n+2),.wt-cat:nth-of-type(4n+2),.ox-list>.ox-card:nth-of-type(4n+2),.shop-grid>.shop-card:nth-of-type(4n+2),.nck-grid>.nck-card:nth-of-type(4n+2),.nck-stats>.nck-stat:nth-of-type(4n+2),.ait-suggestions>.ait-chip:nth-of-type(4n+2){--wash:#2b8a9d}
+.cats-grid>.cat-tile:nth-of-type(4n+3),.wt-cat:nth-of-type(4n+3),.ox-list>.ox-card:nth-of-type(4n+3),.shop-grid>.shop-card:nth-of-type(4n+3),.nck-grid>.nck-card:nth-of-type(4n+3),.nck-stats>.nck-stat:nth-of-type(4n+3),.ait-suggestions>.ait-chip:nth-of-type(4n+3){--wash:#c99a3b}
+.cats-grid>.cat-tile:nth-of-type(4n+0),.wt-cat:nth-of-type(4n+0),.ox-list>.ox-card:nth-of-type(4n+0),.shop-grid>.shop-card:nth-of-type(4n+0),.nck-grid>.nck-card:nth-of-type(4n+0),.nck-stats>.nck-stat:nth-of-type(4n+0),.ait-suggestions>.ait-chip:nth-of-type(4n+0){--wash:#d9583b}
+.cats-grid>.cat-tile,.wt-cat,.ox-list>.ox-card,.shop-grid>.shop-card,.nck-grid>.nck-card,.nck-stats>.nck-stat,.ait-suggestions>.ait-chip{background-image:linear-gradient(160deg,color-mix(in srgb,var(--wash,#2f8f6f) 12%,transparent),color-mix(in srgb,var(--wash,#2f8f6f) 3%,transparent))!important;border-color:color-mix(in srgb,var(--wash,#2f8f6f) 30%,transparent)!important}
