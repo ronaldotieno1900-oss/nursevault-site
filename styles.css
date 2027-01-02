@@ -427,3 +427,12 @@ body.sub-page :has(> .cat-crumb){padding-top:24px}
 
 /* Numbers: equal-width digits so scores and countdowns do not shift */
 .dt-card b,.nck-stat b,.fx-plans b{font-variant-numeric:lining-nums tabular-nums}
+
+/* Inner pages get a one-line footer; the home page keeps the full one */
+body.sub-page .fx-footer{padding:14px 0!important;min-height:0}
+body.sub-page .fx-footer .fx-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px}
+body.sub-page .fx-footer .fx-foot-grid{display:contents}
+body.sub-page .fx-footer .fx-foot-brand,body.sub-page .fx-footer .fx-foot-col:not(:last-child),body.sub-page .fx-footer .fx-foot-col h4,body.sub-page .fx-footer .fx-foot-bottom>span:last-child{display:none}
+body.sub-page .fx-footer .fx-foot-col:last-child{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 20px;order:2;margin:0}
+body.sub-page .fx-footer .fx-foot-col a{margin:0;padding:6px 0;font-size:.9rem}
+body.sub-page .fx-footer .fx-foot-bottom{order:1;border:0;margin:0;padding:0}
