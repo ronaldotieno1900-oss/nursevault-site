@@ -440,3 +440,5 @@ body.sub-page .fx-footer .fx-foot-bottom{order:1;border:0;margin:0;padding:0}
 /* Short pages: the footer always sits at the very bottom */
 body.sub-page .shell-main{flex-direction:column}
 body.sub-page .shell-main>.fx-footer{margin-top:auto!important;flex-shrink:0;width:100%}
+
+#account-modal .account-form select{width:100%;min-height:47px;padding:11px 13px;border:1px solid var(--line-strong);border-radius:10px;font:inherit;font-size:.9rem;background:var(--paper);color:var(--ink)}.nv-cadre-ask{width:min(420px,92vw);padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}.nv-cadre-ask::backdrop{background:#0008}.nv-cadre-ask div{display:flex;flex-wrap:wrap;gap:8px}

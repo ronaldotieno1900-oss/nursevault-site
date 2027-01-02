@@ -118,9 +118,7 @@
   }
   function header(date) {
     var s = readStore(), n = streakNow(s, date || eatToday());
-    var cad = h("div", { class: "qd-cadre", role: "group", "aria-label": "Choose your cadre" }, CADRES.map(function (c) {
-      return h("button", { type: "button", text: c, "aria-pressed": c === view.cadre ? "true" : "false", "data-on-click": "nvQotdCadre('" + c + "')" });
-    }));
+    var cad = h("span", { class: "qd-date", text: view.cadre });
     return h("div", { class: "qd-top" }, [
       h("div", { class: "qd-eyebrow-row" }, [
         h("span", { class: "qd-eyebrow", text: "Question of the day" }),
@@ -184,6 +182,7 @@
     view.cadre = cadre;
     var s = readStore(); s.cadre = cadre; writeStore(s);
     updateDot();
+    if (CADRES.indexOf(cadre) < 0) { view.data = null; view.status = "error"; renderError("There\u2019s no Question of the Day for " + cadre + " yet.", false); return; }
     var date = eatToday(), c = cachedFor(cadre, date);
     if (c) { view.data = c; view.status = "ready"; renderQuestion(); return; }
     view.status = "loading"; renderLoading();
@@ -197,11 +196,13 @@
       if (e && e.none) renderError("Today\u2019s question isn\u2019t ready yet. Please check back soon.", false); else renderError();
     });
   }
+  // The account's programme wins; visitors who aren't signed in get the one saved on this device.
   function startCadre() {
-    var s = readStore(), c = s.cadre;
-    if (CADRES.indexOf(c) < 0) { try { c = localStorage.getItem("nv-nck-cadre"); } catch (e) { c = null; } }
-    return CADRES.indexOf(c) >= 0 ? c : "KRCHN";
+    var c = typeof nvAccountCadre === "function" ? nvAccountCadre() : "";
+    if (!c && typeof nckLoad === "function") c = nckLoad("nv-nck-cadre", "");
+    return c || "KRCHN";
   }
+  document.addEventListener("nv-cadre", function () { if (card && view.cadre && startCadre() !== view.cadre) show(startCadre()); });
 
   // ---------- handlers used by data-on-click ----------
   window.nvQotdPick = function (i) {
@@ -214,7 +215,6 @@
     renderQuestion();
     updateDot();
   };
-  window.nvQotdCadre = function (c) { if (CADRES.indexOf(c) >= 0 && c !== view.cadre) show(c); };
   window.nvQotdRetry = function () { show(view.cadre); };
   window.nvQotdShare = function () {
     var d = view.data; if (!d) return;
